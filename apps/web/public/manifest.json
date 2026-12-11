@@ -1,0 +1,17 @@
+{
+  "name": "سَنجه | هوشمندی تصمیم‌گیری شبکه توزیع و قیمت‌گذاری",
+  "short_name": "سَنجه",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#090F1E",
+  "theme_color": "#FF6B4A",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    {
+      "src": "/sanjeh-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "decision_id": "DEC-1403-801",
+    "org_id": "00000000-0000-4000-8000-000000000001",
+    "actor_user_id": "00000000-0000-4000-8000-000000000010",
+    "actor_role": "cfo",
+    "actor_label_fa": "مدیر مالی (CFO)",
+    "source_module": "M8",
+    "entity_type": "SKU",
+    "entity_id": "SKU-4021",
+    "entity_name_fa": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+    "scenario_id": null,
+    "model_recommended_json": {
+      "price_change_pct": 12.0,
+      "min_margin_pct": 20.0
+    },
+    "human_decision_json": {
+      "price_change_pct": 12.0,
+      "locked": true
+    },
+    "model_recommended_fa": "رشد قیمت +12.0% با حفظ کف سود ۲۰٪",
+    "human_decision_fa": "تایید کامل پیشنهاد M8 و قفل قیمت در سطح بهینه",
+    "decision_action": "APPROVED",
+    "why_tags": [
+      "بهای جایگزینی ارز",
+      "حفظ کف سود نقدی"
+    ],
+    "rationale_fa": "با توجه به ثبات تقاضا در خوشه C0 و حاشیه بالای کالای لنگر، پیشنهاد M8 بدون تعدیل تایید شد.",
+    "expected_margin_delta": 142500000.0,
+    "expected_margin_delta_m": 142.5,
+    "actual_margin_30d": 148200000.0,
+    "actual_margin_30d_m": 148.2,
+    "actual_margin_60d": 156900000.0,
+    "actual_margin_60d_m": 156.9,
+    "outcome_status": "EVALUATED_60D",
+    "created_jalali": "1403/09/12",
+    "created_at": "2024-12-02T09:00:00+00:00",
+    "evaluated_at": "2025-01-31T09:00:00+00:00"
+  },
+  {
+    "decision_id": "DEC-1403-802",
+    "org_id": "00000000-0000-4000-8000-000000000001",
+    "actor_user_id": "00000000-0000-4000-8000-000000000011",
+    "actor_role": "sales_manager",
+    "actor_label_fa": "مدیر فروش مویرگی",
+    "source_module": "M8",
+    "entity_type": "SKU",
+    "entity_id": "SKU-4022",
+    "entity_name_fa": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+    "scenario_id": null,
+    "model_recommended_json": {
+      "bundle_discount_pct": 8.0
+    },
+    "human_decision_json": {
+      "bundle_discount_pct": 5.0,
+      "check_days": 45
+    },
+    "model_recommended_fa": "تخفیف باندل ۸٪ برای رفع رسوب",
+    "human_decision_fa": "تعدیل دستی تخفیف از ۸٪ به ۵٪ همراه با چک ۴۵روزه",
+    "decision_action": "MODIFIED",
+    "why_tags": [
+      "حساسیت مغازه‌دار",
+      "محدودیت نقدینگی چک"
+    ],
+    "rationale_fa": "در منطقه اصفهان رقابت قیمتی شدید بود؛ تخفیف با سررسید چک کوتاه‌تر جبران شد.",
+    "expected_margin_delta": 84000000.0,
+    "expected_margin_delta_m": 84.0,
+    "actual_margin_30d": 79400000.0,
+    "actual_margin_30d_m": 79.4,
+    "actual_margin_60d": null,
+    "actual_margin_60d_m": null,
+    "outcome_status": "EVALUATED_30D",
+    "created_jalali": "1403/10/03",
+    "created_at": "2024-12-23T10:15:00+00:00",
+    "evaluated_at": "2025-01-22T10:15:00+00:00"
+  },
+  {
+    "decision_id": "DEC-1403-803",
+    "org_id": "00000000-0000-4000-8000-000000000001",
+    "actor_user_id": "00000000-0000-4000-8000-000000000012",
+    "actor_role": "category_manager",
+    "actor_label_fa": "مدیر دسته‌کالا",
+    "source_module": "M4",
+    "entity_type": "NODE",
+    "entity_id": "SHP-1872",
+    "entity_name_fa": "هایپرپخش خراسان #972",
+    "scenario_id": null,
+    "model_recommended_json": {
+      "offer": "cash_discount_5pct"
+    },
+    "human_decision_json": {
+      "offer": "dairy_bundle"
+    },
+    "model_recommended_fa": "سرکشی فوری ویزیتور + آفر بازگشت M4",
+    "human_decision_fa": "رد آفر تخفیف نقدی؛ جایگزینی با باندل لبنیات",
+    "decision_action": "REJECTED",
+    "why_tags": [
+      "فشار رقابتی",
+      "گارد ضدتخفیف هرز"
+    ],
+    "rationale_fa": "علت وقفه خرید، تغییر چیدمان انبار مشتری بود و نیاز به تخفیف نقدی نداشت.",
+    "expected_margin_delta": 31200000.0,
+    "expected_margin_delta_m": 31.2,
+    "actual_margin_30d": null,
+    "actual_margin_30d_m": null,
+    "actual_margin_60d": null,
+    "actual_margin_60d_m": null,
+    "outcome_status": "PENDING_30D",
+    "created_jalali": "1403/10/18",
+    "created_at": "2025-01-07T11:30:00+00:00",
+    "evaluated_at": null
+  }
+]

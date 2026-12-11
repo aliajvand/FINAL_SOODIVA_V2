@@ -1,0 +1,3411 @@
+{
+  "version": "1.0.0-p16",
+  "zero_leakage_vault_protocol": true,
+  "vault_summary": {
+    "audit_protocol": "P16-A Forensic Zero-Leakage Expanding Walk-Forward + Blind Final-Month Vault",
+    "models_verified": [
+      "CANNIBALIZATION",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M5_MULTI_HORIZON",
+      "M6",
+      "M7",
+      "M8",
+      "M9"
+    ],
+    "total_models_verified": 11
+  },
+  "models": {
+    "M1": {
+      "model_key": "M1",
+      "model_name_fa": "بخش‌بندی رفتاری و مناطق قیمتی (M1)",
+      "dataset_source": "dunnhumby/dunnhumby.parquet",
+      "champion_model": "UMAP+KMeans-K5",
+      "primary_metric_name": "retention_rate_pct",
+      "vault_window": {
+        "vault_cutoff": "98",
+        "max_date": "102",
+        "vault_days": 4,
+        "vault_seal_sha256": "54d495fdf239e0ceaf3fe07070172eaa822bb4943696b76405e6f6abf65d86cf",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "blind_silhouette": 0.4848,
+        "blind_pricing_zone_r2": 0.6857,
+        "stability_ari": 0.8333,
+        "monthly_retention_rate_pct": 92.42
+      },
+      "residual_summary": {
+        "wape": 0.0036,
+        "mae": 0.332,
+        "rmse": 0.381,
+        "r2": -0.1348,
+        "bias": -0.0001,
+        "pinball_p50": 0.166,
+        "residual_mean": 0.0125,
+        "residual_std": 0.3811,
+        "n_points": 4
+      },
+      "learning_curve": [
+        {
+          "fold_index": 1,
+          "cutoff_date": "72",
+          "metric_name": "silhouette_score",
+          "metric_value": 0.4817,
+          "baseline_value": 0.2425
+        },
+        {
+          "fold_index": 2,
+          "cutoff_date": "75",
+          "metric_name": "silhouette_score",
+          "metric_value": 0.4812,
+          "baseline_value": 0.2425
+        },
+        {
+          "fold_index": 3,
+          "cutoff_date": "78",
+          "metric_name": "silhouette_score",
+          "metric_value": 0.4813,
+          "baseline_value": 0.2425
+        },
+        {
+          "fold_index": 4,
+          "cutoff_date": "81",
+          "metric_name": "silhouette_score",
+          "metric_value": 0.4757,
+          "baseline_value": 0.2425
+        },
+        {
+          "fold_index": 5,
+          "cutoff_date": "84",
+          "metric_name": "silhouette_score",
+          "metric_value": 0.4787,
+          "baseline_value": 0.2425
+        },
+        {
+          "fold_index": 6,
+          "cutoff_date": "87",
+          "metric_name": "silhouette_score",
+          "metric_value": 0.4744,
+          "baseline_value": 0.2425
+        },
+        {
+          "fold_index": 7,
+          "cutoff_date": "90",
+          "metric_name": "silhouette_score",
+          "metric_value": 0.4793,
+          "baseline_value": 0.2425
+        },
+        {
+          "fold_index": 8,
+          "cutoff_date": "93",
+          "metric_name": "silhouette_score",
+          "metric_value": 0.475,
+          "baseline_value": 0.2425
+        },
+        {
+          "fold_index": 9,
+          "cutoff_date": "96",
+          "metric_name": "silhouette_score",
+          "metric_value": 0.4795,
+          "baseline_value": 0.2425
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "هفته 99",
+          "date": "W099",
+          "actual": 93.28,
+          "predicted": 92.98,
+          "residual": 0.3
+        },
+        {
+          "label": "هفته 100",
+          "date": "W100",
+          "actual": 93.29,
+          "predicted": 93.04,
+          "residual": 0.25
+        },
+        {
+          "label": "هفته 101",
+          "date": "W101",
+          "actual": 92.46,
+          "predicted": 93.1,
+          "residual": -0.64
+        },
+        {
+          "label": "هفته 102",
+          "date": "W102",
+          "actual": 93.29,
+          "predicted": 93.15,
+          "residual": 0.14
+        }
+      ],
+      "notes_fa": "ارزیابی کور روی ۴ هفته پایانی دیتاست با ماتریس انتقال مارکوف آموزش‌دیده پیش از برش قفل‌شده."
+    },
+    "M2": {
+      "model_key": "M2",
+      "model_name_fa": "بازسازی تقاضای سانسورشده و سفارش‌های ردشده (M2)",
+      "dataset_source": "freshretailnet_50k + benchmark_iran_36m",
+      "champion_model": "Stacked-MNAR-Ensemble",
+      "primary_metric_name": "mnar_wape",
+      "vault_window": {
+        "vault_cutoff": "2024-05-26",
+        "max_date": "2024-06-25",
+        "vault_days": 30,
+        "vault_seal_sha256": "1c2ae1598094c33a467b52735d7aff2031b79650257027b80d405474194027ce",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "blind_mnar_wape": 0.1894,
+        "wf_mnar_wape": 0.1927,
+        "aggregate_daily_wape": 0.0722,
+        "wpe": -0.0512,
+        "benchmark_unfulfilled_wape": 0.0574
+      },
+      "residual_summary": {
+        "wape": 0.1056,
+        "mae": 11.752,
+        "rmse": 14.535,
+        "r2": 0.5204,
+        "bias": -0.003,
+        "pinball_p50": 5.876,
+        "residual_mean": 0.3337,
+        "residual_std": 14.5313,
+        "n_points": 30
+      },
+      "learning_curve": [
+        {
+          "fold_index": 1,
+          "cutoff_date": "2024-05-06",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.1945,
+          "baseline_value": 0.2633
+        },
+        {
+          "fold_index": 2,
+          "cutoff_date": "2024-05-07",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.1538,
+          "baseline_value": 0.1415
+        },
+        {
+          "fold_index": 3,
+          "cutoff_date": "2024-05-08",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.171,
+          "baseline_value": 0.2363
+        },
+        {
+          "fold_index": 4,
+          "cutoff_date": "2024-05-09",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.153,
+          "baseline_value": 0.3176
+        },
+        {
+          "fold_index": 5,
+          "cutoff_date": "2024-05-10",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.1837,
+          "baseline_value": 0.2403
+        },
+        {
+          "fold_index": 6,
+          "cutoff_date": "2024-05-11",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.1846,
+          "baseline_value": 0.2831
+        },
+        {
+          "fold_index": 7,
+          "cutoff_date": "2024-05-12",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.0843,
+          "baseline_value": 0.1221
+        },
+        {
+          "fold_index": 8,
+          "cutoff_date": "2024-05-13",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.1947,
+          "baseline_value": 0.2653
+        },
+        {
+          "fold_index": 9,
+          "cutoff_date": "2024-05-14",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.2262,
+          "baseline_value": 0.2458
+        },
+        {
+          "fold_index": 10,
+          "cutoff_date": "2024-05-15",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.2221,
+          "baseline_value": 0.3259
+        },
+        {
+          "fold_index": 11,
+          "cutoff_date": "2024-05-16",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.2375,
+          "baseline_value": 0.242
+        },
+        {
+          "fold_index": 12,
+          "cutoff_date": "2024-05-17",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.2236,
+          "baseline_value": 0.3446
+        },
+        {
+          "fold_index": 13,
+          "cutoff_date": "2024-05-18",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.3363,
+          "baseline_value": 0.296
+        },
+        {
+          "fold_index": 14,
+          "cutoff_date": "2024-05-19",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.1465,
+          "baseline_value": 0.2551
+        },
+        {
+          "fold_index": 15,
+          "cutoff_date": "2024-05-20",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.2317,
+          "baseline_value": 0.4103
+        },
+        {
+          "fold_index": 16,
+          "cutoff_date": "2024-05-21",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.2137,
+          "baseline_value": 0.2113
+        },
+        {
+          "fold_index": 17,
+          "cutoff_date": "2024-05-22",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.1554,
+          "baseline_value": 0.2527
+        },
+        {
+          "fold_index": 18,
+          "cutoff_date": "2024-05-23",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.1269,
+          "baseline_value": 0.1916
+        },
+        {
+          "fold_index": 19,
+          "cutoff_date": "2024-05-24",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.1808,
+          "baseline_value": 0.2963
+        },
+        {
+          "fold_index": 20,
+          "cutoff_date": "2024-05-25",
+          "metric_name": "mnar_recensoring_wape",
+          "metric_value": 0.1413,
+          "baseline_value": 0.2158
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "2024-05-27",
+          "date": "2024-05-27",
+          "actual": 110.57,
+          "predicted": 96.84,
+          "residual": 13.73
+        },
+        {
+          "label": "2024-05-28",
+          "date": "2024-05-28",
+          "actual": 97.72,
+          "predicted": 105.61,
+          "residual": -7.89
+        },
+        {
+          "label": "2024-05-29",
+          "date": "2024-05-29",
+          "actual": 84.12,
+          "predicted": 99.05,
+          "residual": -14.93
+        },
+        {
+          "label": "2024-05-30",
+          "date": "2024-05-30",
+          "actual": 94.12,
+          "predicted": 88.99,
+          "residual": 5.13
+        },
+        {
+          "label": "2024-05-31",
+          "date": "2024-05-31",
+          "actual": 102.52,
+          "predicted": 100.93,
+          "residual": 1.59
+        },
+        {
+          "label": "2024-06-01",
+          "date": "2024-06-01",
+          "actual": 135.57,
+          "predicted": 142.7,
+          "residual": -7.13
+        },
+        {
+          "label": "2024-06-02",
+          "date": "2024-06-02",
+          "actual": 149.7,
+          "predicted": 147.16,
+          "residual": 2.54
+        },
+        {
+          "label": "2024-06-03",
+          "date": "2024-06-03",
+          "actual": 95.77,
+          "predicted": 96.84,
+          "residual": -1.07
+        },
+        {
+          "label": "2024-06-04",
+          "date": "2024-06-04",
+          "actual": 109.14,
+          "predicted": 105.61,
+          "residual": 3.53
+        },
+        {
+          "label": "2024-06-05",
+          "date": "2024-06-05",
+          "actual": 88.59,
+          "predicted": 99.05,
+          "residual": -10.46
+        },
+        {
+          "label": "2024-06-06",
+          "date": "2024-06-06",
+          "actual": 76.97,
+          "predicted": 88.99,
+          "residual": -12.02
+        },
+        {
+          "label": "2024-06-07",
+          "date": "2024-06-07",
+          "actual": 93.21,
+          "predicted": 100.93,
+          "residual": -7.72
+        },
+        {
+          "label": "2024-06-08",
+          "date": "2024-06-08",
+          "actual": 119.29,
+          "predicted": 142.7,
+          "residual": -23.41
+        },
+        {
+          "label": "2024-06-09",
+          "date": "2024-06-09",
+          "actual": 115.31,
+          "predicted": 147.16,
+          "residual": -31.85
+        },
+        {
+          "label": "2024-06-10",
+          "date": "2024-06-10",
+          "actual": 129.84,
+          "predicted": 96.84,
+          "residual": 33.0
+        },
+        {
+          "label": "2024-06-11",
+          "date": "2024-06-11",
+          "actual": 119.08,
+          "predicted": 105.61,
+          "residual": 13.47
+        },
+        {
+          "label": "2024-06-12",
+          "date": "2024-06-12",
+          "actual": 90.2,
+          "predicted": 99.05,
+          "residual": -8.85
+        },
+        {
+          "label": "2024-06-13",
+          "date": "2024-06-13",
+          "actual": 76.21,
+          "predicted": 88.99,
+          "residual": -12.78
+        },
+        {
+          "label": "2024-06-14",
+          "date": "2024-06-14",
+          "actual": 95.04,
+          "predicted": 100.93,
+          "residual": -5.89
+        },
+        {
+          "label": "2024-06-15",
+          "date": "2024-06-15",
+          "actual": 132.45,
+          "predicted": 142.7,
+          "residual": -10.25
+        },
+        {
+          "label": "2024-06-16",
+          "date": "2024-06-16",
+          "actual": 130.14,
+          "predicted": 147.16,
+          "residual": -17.02
+        },
+        {
+          "label": "2024-06-17",
+          "date": "2024-06-17",
+          "actual": 100.73,
+          "predicted": 96.84,
+          "residual": 3.89
+        },
+        {
+          "label": "2024-06-18",
+          "date": "2024-06-18",
+          "actual": 107.19,
+          "predicted": 105.61,
+          "residual": 1.58
+        },
+        {
+          "label": "2024-06-19",
+          "date": "2024-06-19",
+          "actual": 115.36,
+          "predicted": 99.05,
+          "residual": 16.31
+        },
+        {
+          "label": "2024-06-20",
+          "date": "2024-06-20",
+          "actual": 105.4,
+          "predicted": 88.99,
+          "residual": 16.41
+        },
+        {
+          "label": "2024-06-21",
+          "date": "2024-06-21",
+          "actual": 119.93,
+          "predicted": 100.93,
+          "residual": 19.0
+        },
+        {
+          "label": "2024-06-22",
+          "date": "2024-06-22",
+          "actual": 159.41,
+          "predicted": 142.7,
+          "residual": 16.71
+        },
+        {
+          "label": "2024-06-23",
+          "date": "2024-06-23",
+          "actual": 147.58,
+          "predicted": 147.16,
+          "residual": 0.42
+        },
+        {
+          "label": "2024-06-24",
+          "date": "2024-06-24",
+          "actual": 104.42,
+          "predicted": 96.84,
+          "residual": 7.58
+        },
+        {
+          "label": "2024-06-25",
+          "date": "2024-06-25",
+          "actual": 132.0,
+          "predicted": 105.61,
+          "residual": 26.39
+        }
+      ],
+      "notes_fa": "ارزیابی کور روی روزهای پایانی قفل‌شده بدون دسترسی آموزش به منحنی ساعتی یا لنگرهای همتای دوره کور."
+    },
+    "M3": {
+      "model_key": "M3",
+      "model_name_fa": "پیش‌خرید تورمی و تفکیک موج فصلی/موقت (M3)",
+      "dataset_source": "iran_macro_aligned + favorita_storable + benchmark_iran_36m",
+      "champion_model": "XGBoost-H7-LogResidual",
+      "primary_metric_name": "wape",
+      "vault_window": {
+        "vault_cutoff": "2017-07-16",
+        "max_date": "2017-08-15",
+        "vault_days": 30,
+        "vault_seal_sha256": "f694502476a190d178f5005b04594ed210025eef551b3fe5f1a17a196a53089c",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "blind_30d_wape": 0.0903,
+        "wf_h7_wape": 0.0839,
+        "placebo_calm_lift_pct": 3.25,
+        "benchmark_fad_recall_pct": 98.85,
+        "benchmark_fad_precision_pct": 16.32
+      },
+      "residual_summary": {
+        "wape": 0.0903,
+        "mae": 48575.173,
+        "rmse": 62699.528,
+        "r2": 0.5192,
+        "bias": -0.0688,
+        "pinball_p50": 24287.587,
+        "residual_mean": 36999.082,
+        "residual_std": 50619.1541,
+        "n_points": 30
+      },
+      "learning_curve": [
+        {
+          "fold_index": 1,
+          "cutoff_date": "2017-02-17",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0563,
+          "baseline_value": 0.098
+        },
+        {
+          "fold_index": 2,
+          "cutoff_date": "2017-02-20",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0809,
+          "baseline_value": 0.0681
+        },
+        {
+          "fold_index": 3,
+          "cutoff_date": "2017-02-23",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.1163,
+          "baseline_value": 0.1293
+        },
+        {
+          "fold_index": 4,
+          "cutoff_date": "2017-02-26",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.1341,
+          "baseline_value": 0.1531
+        },
+        {
+          "fold_index": 5,
+          "cutoff_date": "2017-03-01",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.1083,
+          "baseline_value": 0.2008
+        },
+        {
+          "fold_index": 6,
+          "cutoff_date": "2017-03-04",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0879,
+          "baseline_value": 0.2265
+        },
+        {
+          "fold_index": 7,
+          "cutoff_date": "2017-03-07",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.078,
+          "baseline_value": 0.1761
+        },
+        {
+          "fold_index": 8,
+          "cutoff_date": "2017-03-10",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0841,
+          "baseline_value": 0.0948
+        },
+        {
+          "fold_index": 9,
+          "cutoff_date": "2017-03-13",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0703,
+          "baseline_value": 0.0525
+        },
+        {
+          "fold_index": 10,
+          "cutoff_date": "2017-03-16",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0786,
+          "baseline_value": 0.0558
+        },
+        {
+          "fold_index": 11,
+          "cutoff_date": "2017-03-19",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0855,
+          "baseline_value": 0.0387
+        },
+        {
+          "fold_index": 12,
+          "cutoff_date": "2017-03-22",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0615,
+          "baseline_value": 0.0341
+        },
+        {
+          "fold_index": 13,
+          "cutoff_date": "2017-03-25",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0666,
+          "baseline_value": 0.0576
+        },
+        {
+          "fold_index": 14,
+          "cutoff_date": "2017-03-28",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.1735,
+          "baseline_value": 0.1386
+        },
+        {
+          "fold_index": 15,
+          "cutoff_date": "2017-03-31",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.1887,
+          "baseline_value": 0.1474
+        },
+        {
+          "fold_index": 16,
+          "cutoff_date": "2017-04-03",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.072,
+          "baseline_value": 0.1742
+        },
+        {
+          "fold_index": 17,
+          "cutoff_date": "2017-04-06",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0593,
+          "baseline_value": 0.1829
+        },
+        {
+          "fold_index": 18,
+          "cutoff_date": "2017-04-09",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0714,
+          "baseline_value": 0.0861
+        },
+        {
+          "fold_index": 19,
+          "cutoff_date": "2017-04-12",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0979,
+          "baseline_value": 0.0715
+        },
+        {
+          "fold_index": 20,
+          "cutoff_date": "2017-04-15",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0848,
+          "baseline_value": 0.092
+        },
+        {
+          "fold_index": 21,
+          "cutoff_date": "2017-04-18",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.041,
+          "baseline_value": 0.0868
+        },
+        {
+          "fold_index": 22,
+          "cutoff_date": "2017-04-21",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0381,
+          "baseline_value": 0.066
+        },
+        {
+          "fold_index": 23,
+          "cutoff_date": "2017-04-24",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0503,
+          "baseline_value": 0.0598
+        },
+        {
+          "fold_index": 24,
+          "cutoff_date": "2017-04-27",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.1025,
+          "baseline_value": 0.1813
+        },
+        {
+          "fold_index": 25,
+          "cutoff_date": "2017-04-30",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0971,
+          "baseline_value": 0.178
+        },
+        {
+          "fold_index": 26,
+          "cutoff_date": "2017-05-03",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0705,
+          "baseline_value": 0.2098
+        },
+        {
+          "fold_index": 27,
+          "cutoff_date": "2017-05-06",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0511,
+          "baseline_value": 0.2233
+        },
+        {
+          "fold_index": 28,
+          "cutoff_date": "2017-05-09",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0774,
+          "baseline_value": 0.1742
+        },
+        {
+          "fold_index": 29,
+          "cutoff_date": "2017-05-12",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0967,
+          "baseline_value": 0.124
+        },
+        {
+          "fold_index": 30,
+          "cutoff_date": "2017-05-15",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0803,
+          "baseline_value": 0.1113
+        },
+        {
+          "fold_index": 31,
+          "cutoff_date": "2017-05-18",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0525,
+          "baseline_value": 0.114
+        },
+        {
+          "fold_index": 32,
+          "cutoff_date": "2017-05-21",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0929,
+          "baseline_value": 0.1552
+        },
+        {
+          "fold_index": 33,
+          "cutoff_date": "2017-05-24",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0688,
+          "baseline_value": 0.1089
+        },
+        {
+          "fold_index": 34,
+          "cutoff_date": "2017-05-27",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0611,
+          "baseline_value": 0.11
+        },
+        {
+          "fold_index": 35,
+          "cutoff_date": "2017-05-30",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.1238,
+          "baseline_value": 0.1775
+        },
+        {
+          "fold_index": 36,
+          "cutoff_date": "2017-06-02",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.148,
+          "baseline_value": 0.1612
+        },
+        {
+          "fold_index": 37,
+          "cutoff_date": "2017-06-05",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0981,
+          "baseline_value": 0.1479
+        },
+        {
+          "fold_index": 38,
+          "cutoff_date": "2017-06-08",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0514,
+          "baseline_value": 0.1668
+        },
+        {
+          "fold_index": 39,
+          "cutoff_date": "2017-06-11",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0535,
+          "baseline_value": 0.1071
+        },
+        {
+          "fold_index": 40,
+          "cutoff_date": "2017-06-14",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0528,
+          "baseline_value": 0.0918
+        },
+        {
+          "fold_index": 41,
+          "cutoff_date": "2017-06-17",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0458,
+          "baseline_value": 0.0985
+        },
+        {
+          "fold_index": 42,
+          "cutoff_date": "2017-06-20",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0398,
+          "baseline_value": 0.0857
+        },
+        {
+          "fold_index": 43,
+          "cutoff_date": "2017-06-23",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0365,
+          "baseline_value": 0.0971
+        },
+        {
+          "fold_index": 44,
+          "cutoff_date": "2017-06-26",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0956,
+          "baseline_value": 0.1348
+        },
+        {
+          "fold_index": 45,
+          "cutoff_date": "2017-06-29",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.1148,
+          "baseline_value": 0.1709
+        },
+        {
+          "fold_index": 46,
+          "cutoff_date": "2017-07-02",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.1337,
+          "baseline_value": 0.1664
+        },
+        {
+          "fold_index": 47,
+          "cutoff_date": "2017-07-05",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0699,
+          "baseline_value": 0.1571
+        },
+        {
+          "fold_index": 48,
+          "cutoff_date": "2017-07-08",
+          "metric_name": "test_wape_h7",
+          "metric_value": 0.0494,
+          "baseline_value": 0.1659
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "1396/04/26",
+          "date": "2017-07-17",
+          "actual": 531698.02,
+          "predicted": 513668.79,
+          "residual": 18029.23
+        },
+        {
+          "label": "1396/04/27",
+          "date": "2017-07-18",
+          "actual": 467420.16,
+          "predicted": 449501.92,
+          "residual": 17918.24
+        },
+        {
+          "label": "1396/04/28",
+          "date": "2017-07-19",
+          "actual": 466718.01,
+          "predicted": 438706.28,
+          "residual": 28011.73
+        },
+        {
+          "label": "1396/04/29",
+          "date": "2017-07-20",
+          "actual": 449383.58,
+          "predicted": 387497.14,
+          "residual": 61886.44
+        },
+        {
+          "label": "1396/04/30",
+          "date": "2017-07-21",
+          "actual": 488209.95,
+          "predicted": 453565.36,
+          "residual": 34644.59
+        },
+        {
+          "label": "1396/04/31",
+          "date": "2017-07-22",
+          "actual": 609956.24,
+          "predicted": 598843.46,
+          "residual": 11112.78
+        },
+        {
+          "label": "1396/05/01",
+          "date": "2017-07-23",
+          "actual": 668875.7,
+          "predicted": 683849.0,
+          "residual": -14973.3
+        },
+        {
+          "label": "1396/05/02",
+          "date": "2017-07-24",
+          "actual": 529042.27,
+          "predicted": 500637.99,
+          "residual": 28404.28
+        },
+        {
+          "label": "1396/05/03",
+          "date": "2017-07-25",
+          "actual": 453838.02,
+          "predicted": 440656.47,
+          "residual": 13181.55
+        },
+        {
+          "label": "1396/05/04",
+          "date": "2017-07-26",
+          "actual": 447870.65,
+          "predicted": 419902.49,
+          "residual": 27968.16
+        },
+        {
+          "label": "1396/05/05",
+          "date": "2017-07-27",
+          "actual": 437831.18,
+          "predicted": 385918.61,
+          "residual": 51912.57
+        },
+        {
+          "label": "1396/05/06",
+          "date": "2017-07-28",
+          "actual": 538541.81,
+          "predicted": 450016.72,
+          "residual": 88525.09
+        },
+        {
+          "label": "1396/05/07",
+          "date": "2017-07-29",
+          "actual": 699753.53,
+          "predicted": 596131.5,
+          "residual": 103622.03
+        },
+        {
+          "label": "1396/05/08",
+          "date": "2017-07-30",
+          "actual": 765441.73,
+          "predicted": 678535.97,
+          "residual": 86905.76
+        },
+        {
+          "label": "1396/05/09",
+          "date": "2017-07-31",
+          "actual": 592972.67,
+          "predicted": 495813.55,
+          "residual": 97159.12
+        },
+        {
+          "label": "1396/05/10",
+          "date": "2017-08-01",
+          "actual": 665634.49,
+          "predicted": 475856.74,
+          "residual": 189777.75
+        },
+        {
+          "label": "1396/05/11",
+          "date": "2017-08-02",
+          "actual": 617943.34,
+          "predicted": 527828.19,
+          "residual": 90115.15
+        },
+        {
+          "label": "1396/05/12",
+          "date": "2017-08-03",
+          "actual": 481908.8,
+          "predicted": 451872.19,
+          "residual": 30036.61
+        },
+        {
+          "label": "1396/05/13",
+          "date": "2017-08-04",
+          "actual": 522152.23,
+          "predicted": 508355.43,
+          "residual": 13796.8
+        },
+        {
+          "label": "1396/05/14",
+          "date": "2017-08-05",
+          "actual": 633256.4,
+          "predicted": 617777.32,
+          "residual": 15479.08
+        },
+        {
+          "label": "1396/05/15",
+          "date": "2017-08-06",
+          "actual": 688256.41,
+          "predicted": 675392.89,
+          "residual": 12863.52
+        },
+        {
+          "label": "1396/05/16",
+          "date": "2017-08-07",
+          "actual": 517249.23,
+          "predicted": 490628.48,
+          "residual": 26620.75
+        },
+        {
+          "label": "1396/05/17",
+          "date": "2017-08-08",
+          "actual": 455331.29,
+          "predicted": 433620.35,
+          "residual": 21710.94
+        },
+        {
+          "label": "1396/05/18",
+          "date": "2017-08-09",
+          "actual": 440542.7,
+          "predicted": 417370.15,
+          "residual": 23172.55
+        },
+        {
+          "label": "1396/05/19",
+          "date": "2017-08-10",
+          "actual": 419817.09,
+          "predicted": 379251.74,
+          "residual": 40565.35
+        },
+        {
+          "label": "1396/05/20",
+          "date": "2017-08-11",
+          "actual": 512739.92,
+          "predicted": 438637.94,
+          "residual": 74101.98
+        },
+        {
+          "label": "1396/05/21",
+          "date": "2017-08-12",
+          "actual": 509475.63,
+          "predicted": 583926.42,
+          "residual": -74450.79
+        },
+        {
+          "label": "1396/05/22",
+          "date": "2017-08-13",
+          "actual": 557305.45,
+          "predicted": 641522.73,
+          "residual": -84217.28
+        },
+        {
+          "label": "1396/05/23",
+          "date": "2017-08-14",
+          "actual": 484114.69,
+          "predicted": 469369.16,
+          "residual": 14745.53
+        },
+        {
+          "label": "1396/05/24",
+          "date": "2017-08-15",
+          "actual": 481886.12,
+          "predicted": 420539.87,
+          "residual": 61346.25
+        }
+      ],
+      "notes_fa": "پیش‌بینی بازگشتی ۳۰ روز پایانی قفل‌شده بدون دسترسی به فروش یا قیمت لحظه‌ای آینده، به‌همراه اعتبارسنجی Fad روی observed_qty واقعی ERP."
+    },
+    "M4": {
+      "model_key": "M4",
+      "model_name_fa": "هشدار ریزش خاموش مشتریان B2B (M4)",
+      "dataset_source": "dunnhumby/dunnhumby.parquet",
+      "champion_model": "ValueWeighted-XGBoost",
+      "primary_metric_name": "roc_auc",
+      "vault_window": {
+        "vault_cutoff": "681",
+        "max_date": "711",
+        "vault_days": 30,
+        "vault_seal_sha256": "e50f91fee30e7fec9c202c5b632199235caaf9e77995de79344c8329894c4c9b",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "blind_30d_roc_auc": 0.7958,
+        "blind_30d_pr_auc": 0.4726,
+        "blind_brier_score": 0.1395,
+        "blind_ece": 0.0916,
+        "wf_median_auc": 0.8098,
+        "eval_60d_roc_auc": 0.8342
+      },
+      "residual_summary": {
+        "wape": 0.4731,
+        "mae": 9.169,
+        "rmse": 11.71,
+        "r2": 0.5451,
+        "bias": -0.4731,
+        "pinball_p50": 4.585,
+        "residual_mean": 9.169,
+        "residual_std": 7.2832,
+        "n_points": 10
+      },
+      "learning_curve": [
+        {
+          "fold_index": 1,
+          "cutoff_date": "541",
+          "metric_name": "roc_auc",
+          "metric_value": 0.8055,
+          "baseline_value": 0.7104
+        },
+        {
+          "fold_index": 2,
+          "cutoff_date": "548",
+          "metric_name": "roc_auc",
+          "metric_value": 0.7937,
+          "baseline_value": 0.6899
+        },
+        {
+          "fold_index": 3,
+          "cutoff_date": "560",
+          "metric_name": "roc_auc",
+          "metric_value": 0.8097,
+          "baseline_value": 0.7325
+        },
+        {
+          "fold_index": 4,
+          "cutoff_date": "569",
+          "metric_name": "roc_auc",
+          "metric_value": 0.8125,
+          "baseline_value": 0.7254
+        },
+        {
+          "fold_index": 5,
+          "cutoff_date": "581",
+          "metric_name": "roc_auc",
+          "metric_value": 0.8098,
+          "baseline_value": 0.7161
+        },
+        {
+          "fold_index": 6,
+          "cutoff_date": "590",
+          "metric_name": "roc_auc",
+          "metric_value": 0.7995,
+          "baseline_value": 0.6854
+        },
+        {
+          "fold_index": 7,
+          "cutoff_date": "602",
+          "metric_name": "roc_auc",
+          "metric_value": 0.8267,
+          "baseline_value": 0.7418
+        },
+        {
+          "fold_index": 8,
+          "cutoff_date": "611",
+          "metric_name": "roc_auc",
+          "metric_value": 0.8307,
+          "baseline_value": 0.72
+        },
+        {
+          "fold_index": 9,
+          "cutoff_date": "614",
+          "metric_name": "roc_auc",
+          "metric_value": 0.8342,
+          "baseline_value": 0.7378
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "دهک ریسک 1",
+          "date": "D01",
+          "actual": 1.3,
+          "predicted": 1.04,
+          "residual": 0.26
+        },
+        {
+          "label": "دهک ریسک 2",
+          "date": "D02",
+          "actual": 4.76,
+          "predicted": 1.44,
+          "residual": 3.32
+        },
+        {
+          "label": "دهک ریسک 3",
+          "date": "D03",
+          "actual": 4.76,
+          "predicted": 2.09,
+          "residual": 2.67
+        },
+        {
+          "label": "دهک ریسک 4",
+          "date": "D04",
+          "actual": 9.09,
+          "predicted": 2.94,
+          "residual": 6.15
+        },
+        {
+          "label": "دهک ریسک 5",
+          "date": "D05",
+          "actual": 8.26,
+          "predicted": 4.59,
+          "residual": 3.67
+        },
+        {
+          "label": "دهک ریسک 6",
+          "date": "D06",
+          "actual": 20.43,
+          "predicted": 7.51,
+          "residual": 12.92
+        },
+        {
+          "label": "دهک ریسک 7",
+          "date": "D07",
+          "actual": 19.13,
+          "predicted": 10.76,
+          "residual": 8.37
+        },
+        {
+          "label": "دهک ریسک 8",
+          "date": "D08",
+          "actual": 31.3,
+          "predicted": 14.92,
+          "residual": 16.38
+        },
+        {
+          "label": "دهک ریسک 9",
+          "date": "D09",
+          "actual": 34.78,
+          "predicted": 21.98,
+          "residual": 12.8
+        },
+        {
+          "label": "دهک ریسک 10",
+          "date": "D10",
+          "actual": 60.0,
+          "predicted": 34.85,
+          "residual": 25.15
+        }
+      ],
+      "notes_fa": "کالیبراسیون ریسک پیش‌بینی‌شده در برش قفل‌شده در برابر نرخ ریزش واقعی ۳۰ روز پایانی در ۱۰ دهک ریسک."
+    },
+    "M5": {
+      "model_key": "M5",
+      "model_name_fa": "پیش‌بینی احتمالی تقاضا و باند اطمینان CQR/ACI (M5)",
+      "dataset_source": "favorita_hierarchical_590d + dunnhumby",
+      "champion_model": "DRFAM-SLSQP-Ensemble",
+      "primary_metric_name": "wape",
+      "vault_window": {
+        "vault_cutoff": "2017-07-16",
+        "max_date": "2017-08-15",
+        "vault_days": 30,
+        "vault_seal_sha256": "46033a4023cd1a97f23a1e54171ce65eec54ba0e0e1cc2b75d4ddf55fa848da0",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "blind_30d_wape": 0.2524,
+        "blind_30d_cqr_coverage_pct": 52.5,
+        "wf_median_wape": 0.0942,
+        "internal_test_wape": 0.0806,
+        "dunnhumby_daily_oos_wape": 0.4865
+      },
+      "residual_summary": {
+        "wape": 0.2419,
+        "mae": 191985.936,
+        "rmse": 232014.74,
+        "r2": -1.0,
+        "bias": -0.2378,
+        "pinball_p50": 95992.968,
+        "cqr_coverage_pct": 36.67,
+        "pinball_p10": 44458.231,
+        "pinball_p90": 64886.811,
+        "residual_mean": 188749.675,
+        "residual_std": 134923.6815,
+        "n_points": 30
+      },
+      "learning_curve": [
+        {
+          "fold_index": 1,
+          "cutoff_date": "2016-11-21",
+          "metric_name": "wape",
+          "metric_value": 0.0584,
+          "baseline_value": 0.081
+        },
+        {
+          "fold_index": 2,
+          "cutoff_date": "2016-11-24",
+          "metric_name": "wape",
+          "metric_value": 0.0648,
+          "baseline_value": 0.0797
+        },
+        {
+          "fold_index": 3,
+          "cutoff_date": "2016-11-27",
+          "metric_name": "wape",
+          "metric_value": 0.0676,
+          "baseline_value": 0.0667
+        },
+        {
+          "fold_index": 4,
+          "cutoff_date": "2016-11-30",
+          "metric_name": "wape",
+          "metric_value": 0.0969,
+          "baseline_value": 0.1726
+        },
+        {
+          "fold_index": 5,
+          "cutoff_date": "2016-12-03",
+          "metric_name": "wape",
+          "metric_value": 0.0883,
+          "baseline_value": 0.1746
+        },
+        {
+          "fold_index": 6,
+          "cutoff_date": "2016-12-06",
+          "metric_name": "wape",
+          "metric_value": 0.1345,
+          "baseline_value": 0.2283
+        },
+        {
+          "fold_index": 7,
+          "cutoff_date": "2016-12-09",
+          "metric_name": "wape",
+          "metric_value": 0.085,
+          "baseline_value": 0.164
+        },
+        {
+          "fold_index": 8,
+          "cutoff_date": "2016-12-12",
+          "metric_name": "wape",
+          "metric_value": 0.1371,
+          "baseline_value": 0.1837
+        },
+        {
+          "fold_index": 9,
+          "cutoff_date": "2016-12-15",
+          "metric_name": "wape",
+          "metric_value": 0.1406,
+          "baseline_value": 0.1422
+        },
+        {
+          "fold_index": 10,
+          "cutoff_date": "2016-12-18",
+          "metric_name": "wape",
+          "metric_value": 0.175,
+          "baseline_value": 0.2077
+        },
+        {
+          "fold_index": 11,
+          "cutoff_date": "2016-12-21",
+          "metric_name": "wape",
+          "metric_value": 0.3496,
+          "baseline_value": 0.3082
+        },
+        {
+          "fold_index": 12,
+          "cutoff_date": "2016-12-24",
+          "metric_name": "wape",
+          "metric_value": 0.187,
+          "baseline_value": 0.2179
+        },
+        {
+          "fold_index": 13,
+          "cutoff_date": "2016-12-28",
+          "metric_name": "wape",
+          "metric_value": 0.2278,
+          "baseline_value": 0.2796
+        },
+        {
+          "fold_index": 14,
+          "cutoff_date": "2016-12-31",
+          "metric_name": "wape",
+          "metric_value": 0.7809,
+          "baseline_value": 0.7631
+        },
+        {
+          "fold_index": 15,
+          "cutoff_date": "2017-01-03",
+          "metric_name": "wape",
+          "metric_value": 0.1316,
+          "baseline_value": 0.1911
+        },
+        {
+          "fold_index": 16,
+          "cutoff_date": "2017-01-06",
+          "metric_name": "wape",
+          "metric_value": 0.2486,
+          "baseline_value": 0.5345
+        },
+        {
+          "fold_index": 17,
+          "cutoff_date": "2017-01-09",
+          "metric_name": "wape",
+          "metric_value": 0.2403,
+          "baseline_value": 0.5178
+        },
+        {
+          "fold_index": 18,
+          "cutoff_date": "2017-01-12",
+          "metric_name": "wape",
+          "metric_value": 0.213,
+          "baseline_value": 0.1309
+        },
+        {
+          "fold_index": 19,
+          "cutoff_date": "2017-01-15",
+          "metric_name": "wape",
+          "metric_value": 0.1633,
+          "baseline_value": 0.0535
+        },
+        {
+          "fold_index": 20,
+          "cutoff_date": "2017-01-18",
+          "metric_name": "wape",
+          "metric_value": 0.2509,
+          "baseline_value": 0.0556
+        },
+        {
+          "fold_index": 21,
+          "cutoff_date": "2017-01-21",
+          "metric_name": "wape",
+          "metric_value": 0.1381,
+          "baseline_value": 0.0469
+        },
+        {
+          "fold_index": 22,
+          "cutoff_date": "2017-01-24",
+          "metric_name": "wape",
+          "metric_value": 0.1865,
+          "baseline_value": 0.0665
+        },
+        {
+          "fold_index": 23,
+          "cutoff_date": "2017-01-27",
+          "metric_name": "wape",
+          "metric_value": 0.1316,
+          "baseline_value": 0.0759
+        },
+        {
+          "fold_index": 24,
+          "cutoff_date": "2017-01-30",
+          "metric_name": "wape",
+          "metric_value": 0.1572,
+          "baseline_value": 0.1591
+        },
+        {
+          "fold_index": 25,
+          "cutoff_date": "2017-02-02",
+          "metric_name": "wape",
+          "metric_value": 0.1247,
+          "baseline_value": 0.1643
+        },
+        {
+          "fold_index": 26,
+          "cutoff_date": "2017-02-05",
+          "metric_name": "wape",
+          "metric_value": 0.0963,
+          "baseline_value": 0.0867
+        },
+        {
+          "fold_index": 27,
+          "cutoff_date": "2017-02-08",
+          "metric_name": "wape",
+          "metric_value": 0.177,
+          "baseline_value": 0.1814
+        },
+        {
+          "fold_index": 28,
+          "cutoff_date": "2017-02-11",
+          "metric_name": "wape",
+          "metric_value": 0.115,
+          "baseline_value": 0.1139
+        },
+        {
+          "fold_index": 29,
+          "cutoff_date": "2017-02-14",
+          "metric_name": "wape",
+          "metric_value": 0.1786,
+          "baseline_value": 0.0952
+        },
+        {
+          "fold_index": 30,
+          "cutoff_date": "2017-02-17",
+          "metric_name": "wape",
+          "metric_value": 0.1689,
+          "baseline_value": 0.1427
+        },
+        {
+          "fold_index": 31,
+          "cutoff_date": "2017-02-20",
+          "metric_name": "wape",
+          "metric_value": 0.0592,
+          "baseline_value": 0.0781
+        },
+        {
+          "fold_index": 32,
+          "cutoff_date": "2017-02-23",
+          "metric_name": "wape",
+          "metric_value": 0.0862,
+          "baseline_value": 0.0804
+        },
+        {
+          "fold_index": 33,
+          "cutoff_date": "2017-02-26",
+          "metric_name": "wape",
+          "metric_value": 0.2323,
+          "baseline_value": 0.1926
+        },
+        {
+          "fold_index": 34,
+          "cutoff_date": "2017-03-01",
+          "metric_name": "wape",
+          "metric_value": 0.0594,
+          "baseline_value": 0.1904
+        },
+        {
+          "fold_index": 35,
+          "cutoff_date": "2017-03-04",
+          "metric_name": "wape",
+          "metric_value": 0.0795,
+          "baseline_value": 0.2149
+        },
+        {
+          "fold_index": 36,
+          "cutoff_date": "2017-03-07",
+          "metric_name": "wape",
+          "metric_value": 0.068,
+          "baseline_value": 0.2742
+        },
+        {
+          "fold_index": 37,
+          "cutoff_date": "2017-03-10",
+          "metric_name": "wape",
+          "metric_value": 0.0913,
+          "baseline_value": 0.1145
+        },
+        {
+          "fold_index": 38,
+          "cutoff_date": "2017-03-13",
+          "metric_name": "wape",
+          "metric_value": 0.0644,
+          "baseline_value": 0.1012
+        },
+        {
+          "fold_index": 39,
+          "cutoff_date": "2017-03-16",
+          "metric_name": "wape",
+          "metric_value": 0.0647,
+          "baseline_value": 0.0548
+        },
+        {
+          "fold_index": 40,
+          "cutoff_date": "2017-03-19",
+          "metric_name": "wape",
+          "metric_value": 0.0841,
+          "baseline_value": 0.0602
+        },
+        {
+          "fold_index": 41,
+          "cutoff_date": "2017-03-22",
+          "metric_name": "wape",
+          "metric_value": 0.0672,
+          "baseline_value": 0.0688
+        },
+        {
+          "fold_index": 42,
+          "cutoff_date": "2017-03-25",
+          "metric_name": "wape",
+          "metric_value": 0.0799,
+          "baseline_value": 0.0523
+        },
+        {
+          "fold_index": 43,
+          "cutoff_date": "2017-03-28",
+          "metric_name": "wape",
+          "metric_value": 0.0819,
+          "baseline_value": 0.0773
+        },
+        {
+          "fold_index": 44,
+          "cutoff_date": "2017-03-31",
+          "metric_name": "wape",
+          "metric_value": 0.1676,
+          "baseline_value": 0.1918
+        },
+        {
+          "fold_index": 45,
+          "cutoff_date": "2017-04-03",
+          "metric_name": "wape",
+          "metric_value": 0.1223,
+          "baseline_value": 0.1172
+        },
+        {
+          "fold_index": 46,
+          "cutoff_date": "2017-04-06",
+          "metric_name": "wape",
+          "metric_value": 0.1157,
+          "baseline_value": 0.2719
+        },
+        {
+          "fold_index": 47,
+          "cutoff_date": "2017-04-09",
+          "metric_name": "wape",
+          "metric_value": 0.0625,
+          "baseline_value": 0.1318
+        },
+        {
+          "fold_index": 48,
+          "cutoff_date": "2017-04-12",
+          "metric_name": "wape",
+          "metric_value": 0.1104,
+          "baseline_value": 0.124
+        },
+        {
+          "fold_index": 49,
+          "cutoff_date": "2017-04-15",
+          "metric_name": "wape",
+          "metric_value": 0.1653,
+          "baseline_value": 0.102
+        },
+        {
+          "fold_index": 50,
+          "cutoff_date": "2017-04-18",
+          "metric_name": "wape",
+          "metric_value": 0.3344,
+          "baseline_value": 0.1173
+        },
+        {
+          "fold_index": 51,
+          "cutoff_date": "2017-04-21",
+          "metric_name": "wape",
+          "metric_value": 0.2132,
+          "baseline_value": 0.1191
+        },
+        {
+          "fold_index": 52,
+          "cutoff_date": "2017-04-24",
+          "metric_name": "wape",
+          "metric_value": 0.1288,
+          "baseline_value": 0.0683
+        },
+        {
+          "fold_index": 53,
+          "cutoff_date": "2017-04-27",
+          "metric_name": "wape",
+          "metric_value": 0.0912,
+          "baseline_value": 0.0869
+        },
+        {
+          "fold_index": 54,
+          "cutoff_date": "2017-04-30",
+          "metric_name": "wape",
+          "metric_value": 0.1269,
+          "baseline_value": 0.2612
+        },
+        {
+          "fold_index": 55,
+          "cutoff_date": "2017-05-03",
+          "metric_name": "wape",
+          "metric_value": 0.0766,
+          "baseline_value": 0.1321
+        },
+        {
+          "fold_index": 56,
+          "cutoff_date": "2017-05-06",
+          "metric_name": "wape",
+          "metric_value": 0.0911,
+          "baseline_value": 0.2539
+        },
+        {
+          "fold_index": 57,
+          "cutoff_date": "2017-05-09",
+          "metric_name": "wape",
+          "metric_value": 0.0727,
+          "baseline_value": 0.1993
+        },
+        {
+          "fold_index": 58,
+          "cutoff_date": "2017-05-12",
+          "metric_name": "wape",
+          "metric_value": 0.1454,
+          "baseline_value": 0.1738
+        },
+        {
+          "fold_index": 59,
+          "cutoff_date": "2017-05-15",
+          "metric_name": "wape",
+          "metric_value": 0.083,
+          "baseline_value": 0.0926
+        },
+        {
+          "fold_index": 60,
+          "cutoff_date": "2017-05-18",
+          "metric_name": "wape",
+          "metric_value": 0.0556,
+          "baseline_value": 0.0703
+        },
+        {
+          "fold_index": 61,
+          "cutoff_date": "2017-05-21",
+          "metric_name": "wape",
+          "metric_value": 0.0747,
+          "baseline_value": 0.171
+        },
+        {
+          "fold_index": 62,
+          "cutoff_date": "2017-05-24",
+          "metric_name": "wape",
+          "metric_value": 0.1194,
+          "baseline_value": 0.1466
+        },
+        {
+          "fold_index": 63,
+          "cutoff_date": "2017-05-27",
+          "metric_name": "wape",
+          "metric_value": 0.0637,
+          "baseline_value": 0.0999
+        },
+        {
+          "fold_index": 64,
+          "cutoff_date": "2017-05-30",
+          "metric_name": "wape",
+          "metric_value": 0.0636,
+          "baseline_value": 0.1307
+        },
+        {
+          "fold_index": 65,
+          "cutoff_date": "2017-06-02",
+          "metric_name": "wape",
+          "metric_value": 0.0935,
+          "baseline_value": 0.1936
+        },
+        {
+          "fold_index": 66,
+          "cutoff_date": "2017-06-05",
+          "metric_name": "wape",
+          "metric_value": 0.0791,
+          "baseline_value": 0.104
+        },
+        {
+          "fold_index": 67,
+          "cutoff_date": "2017-06-08",
+          "metric_name": "wape",
+          "metric_value": 0.0663,
+          "baseline_value": 0.1647
+        },
+        {
+          "fold_index": 68,
+          "cutoff_date": "2017-06-11",
+          "metric_name": "wape",
+          "metric_value": 0.1153,
+          "baseline_value": 0.1429
+        },
+        {
+          "fold_index": 69,
+          "cutoff_date": "2017-06-14",
+          "metric_name": "wape",
+          "metric_value": 0.0604,
+          "baseline_value": 0.0714
+        },
+        {
+          "fold_index": 70,
+          "cutoff_date": "2017-06-17",
+          "metric_name": "wape",
+          "metric_value": 0.0942,
+          "baseline_value": 0.138
+        },
+        {
+          "fold_index": 71,
+          "cutoff_date": "2017-06-20",
+          "metric_name": "wape",
+          "metric_value": 0.0633,
+          "baseline_value": 0.0819
+        },
+        {
+          "fold_index": 72,
+          "cutoff_date": "2017-06-23",
+          "metric_name": "wape",
+          "metric_value": 0.081,
+          "baseline_value": 0.1333
+        },
+        {
+          "fold_index": 73,
+          "cutoff_date": "2017-06-26",
+          "metric_name": "wape",
+          "metric_value": 0.0597,
+          "baseline_value": 0.0986
+        },
+        {
+          "fold_index": 74,
+          "cutoff_date": "2017-06-29",
+          "metric_name": "wape",
+          "metric_value": 0.0584,
+          "baseline_value": 0.1259
+        },
+        {
+          "fold_index": 75,
+          "cutoff_date": "2017-07-02",
+          "metric_name": "wape",
+          "metric_value": 0.068,
+          "baseline_value": 0.1777
+        },
+        {
+          "fold_index": 76,
+          "cutoff_date": "2017-07-05",
+          "metric_name": "wape",
+          "metric_value": 0.0552,
+          "baseline_value": 0.1005
+        },
+        {
+          "fold_index": 77,
+          "cutoff_date": "2017-07-08",
+          "metric_name": "wape",
+          "metric_value": 0.0544,
+          "baseline_value": 0.1589
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "1396/04/26",
+          "date": "2017-07-17",
+          "actual": 784852.56,
+          "predicted": 781807.38,
+          "residual": 3045.18,
+          "p10": 460654.8,
+          "p90": 838059.74
+        },
+        {
+          "label": "1396/04/27",
+          "date": "2017-07-18",
+          "actual": 698404.52,
+          "predicted": 686112.09,
+          "residual": 12292.43,
+          "p10": 442531.61,
+          "p90": 763023.23
+        },
+        {
+          "label": "1396/04/28",
+          "date": "2017-07-19",
+          "actual": 735398.3,
+          "predicted": 706339.19,
+          "residual": 29059.11,
+          "p10": 454211.16,
+          "p90": 788270.52
+        },
+        {
+          "label": "1396/04/29",
+          "date": "2017-07-20",
+          "actual": 655761.81,
+          "predicted": 603732.92,
+          "residual": 52028.89,
+          "p10": 413722.51,
+          "p90": 684059.88
+        },
+        {
+          "label": "1396/04/30",
+          "date": "2017-07-21",
+          "actual": 744516.01,
+          "predicted": 725958.07,
+          "residual": 18557.94,
+          "p10": 464727.9,
+          "p90": 828477.53
+        },
+        {
+          "label": "1396/04/31",
+          "date": "2017-07-22",
+          "actual": 883359.49,
+          "predicted": 931903.41,
+          "residual": -48543.92,
+          "p10": 502775.14,
+          "p90": 1016377.06
+        },
+        {
+          "label": "1396/05/01",
+          "date": "2017-07-23",
+          "actual": 975603.36,
+          "predicted": 975549.68,
+          "residual": 53.68,
+          "p10": 517723.58,
+          "p90": 1100292.69
+        },
+        {
+          "label": "1396/05/02",
+          "date": "2017-07-24",
+          "actual": 779507.68,
+          "predicted": 678861.87,
+          "residual": 100645.81,
+          "p10": 377821.62,
+          "p90": 764682.46
+        },
+        {
+          "label": "1396/05/03",
+          "date": "2017-07-25",
+          "actual": 681313.52,
+          "predicted": 631793.37,
+          "residual": 49520.15,
+          "p10": 351037.26,
+          "p90": 703413.96
+        },
+        {
+          "label": "1396/05/04",
+          "date": "2017-07-26",
+          "actual": 708383.97,
+          "predicted": 616341.8,
+          "residual": 92042.17,
+          "p10": 354802.98,
+          "p90": 690659.56
+        },
+        {
+          "label": "1396/05/05",
+          "date": "2017-07-27",
+          "actual": 629022.97,
+          "predicted": 532044.17,
+          "residual": 96978.8,
+          "p10": 317100.63,
+          "p90": 605920.71
+        },
+        {
+          "label": "1396/05/06",
+          "date": "2017-07-28",
+          "actual": 796363.12,
+          "predicted": 597262.02,
+          "residual": 199101.1,
+          "p10": 360812.75,
+          "p90": 696085.97
+        },
+        {
+          "label": "1396/05/07",
+          "date": "2017-07-29",
+          "actual": 978476.43,
+          "predicted": 745198.56,
+          "residual": 233277.87,
+          "p10": 398268.14,
+          "p90": 860893.45
+        },
+        {
+          "label": "1396/05/08",
+          "date": "2017-07-30",
+          "actual": 1073412.34,
+          "predicted": 851003.16,
+          "residual": 222409.18,
+          "p10": 402107.68,
+          "p90": 1075098.66
+        },
+        {
+          "label": "1396/05/09",
+          "date": "2017-07-31",
+          "actual": 847728.74,
+          "predicted": 670305.77,
+          "residual": 177422.97,
+          "p10": 312171.46,
+          "p90": 831336.43
+        },
+        {
+          "label": "1396/05/10",
+          "date": "2017-08-01",
+          "actual": 944322.85,
+          "predicted": 667964.93,
+          "residual": 276357.92,
+          "p10": 320566.25,
+          "p90": 778762.64
+        },
+        {
+          "label": "1396/05/11",
+          "date": "2017-08-02",
+          "actual": 921996.02,
+          "predicted": 662289.07,
+          "residual": 259706.95,
+          "p10": 323865.57,
+          "p90": 760467.39
+        },
+        {
+          "label": "1396/05/12",
+          "date": "2017-08-03",
+          "actual": 693727.86,
+          "predicted": 505893.72,
+          "residual": 187834.14,
+          "p10": 293877.72,
+          "p90": 622540.16
+        },
+        {
+          "label": "1396/05/13",
+          "date": "2017-08-04",
+          "actual": 788123.89,
+          "predicted": 607031.55,
+          "residual": 181092.34,
+          "p10": 330189.02,
+          "p90": 681995.15
+        },
+        {
+          "label": "1396/05/14",
+          "date": "2017-08-05",
+          "actual": 914323.55,
+          "predicted": 717547.6,
+          "residual": 196775.95,
+          "p10": 355390.59,
+          "p90": 796403.56
+        },
+        {
+          "label": "1396/05/15",
+          "date": "2017-08-06",
+          "actual": 999865.07,
+          "predicted": 708099.19,
+          "residual": 291765.88,
+          "p10": 352505.21,
+          "p90": 824602.41
+        },
+        {
+          "label": "1396/05/16",
+          "date": "2017-08-07",
+          "actual": 761393.41,
+          "predicted": 472561.4,
+          "residual": 288832.01,
+          "p10": 279959.15,
+          "p90": 550551.66
+        },
+        {
+          "label": "1396/05/17",
+          "date": "2017-08-08",
+          "actual": 684482.79,
+          "predicted": 412434.82,
+          "residual": 272047.97,
+          "p10": 269453.24,
+          "p90": 543598.41
+        },
+        {
+          "label": "1396/05/18",
+          "date": "2017-08-09",
+          "actual": 700775.86,
+          "predicted": 416899.45,
+          "residual": 283876.41,
+          "p10": 273828.1,
+          "p90": 743619.48
+        },
+        {
+          "label": "1396/05/19",
+          "date": "2017-08-10",
+          "actual": 617388.81,
+          "predicted": 351228.28,
+          "residual": 266160.53,
+          "p10": 240140.33,
+          "p90": 621624.28
+        },
+        {
+          "label": "1396/05/20",
+          "date": "2017-08-11",
+          "actual": 780688.61,
+          "predicted": 404578.16,
+          "residual": 376110.45,
+          "p10": 275233.22,
+          "p90": 613285.06
+        },
+        {
+          "label": "1396/05/21",
+          "date": "2017-08-12",
+          "actual": 748067.04,
+          "predicted": 471249.9,
+          "residual": 276817.14,
+          "p10": 302861.07,
+          "p90": 700539.18
+        },
+        {
+          "label": "1396/05/22",
+          "date": "2017-08-13",
+          "actual": 824730.12,
+          "predicted": 460272.49,
+          "residual": 364457.63,
+          "p10": 287972.52,
+          "p90": 703496.35
+        },
+        {
+          "label": "1396/05/23",
+          "date": "2017-08-14",
+          "actual": 726865.35,
+          "predicted": 279687.95,
+          "residual": 447177.4,
+          "p10": 218692.61,
+          "p90": 538254.14
+        },
+        {
+          "label": "1396/05/24",
+          "date": "2017-08-15",
+          "actual": 728600.24,
+          "predicted": 273014.07,
+          "residual": 455586.17,
+          "p10": 214983.1,
+          "p90": 597649.15
+        }
+      ],
+      "notes_fa": "پیش‌بینی بازگشتی ۳۰ روز پایانی قفل‌شده با بازبینی صفر-معلم (Zero Teacher Forcing) و اعتبارسنجی متقاطع روی دیتاست واقعی Dunnhumby."
+    },
+    "M6": {
+      "model_key": "M6",
+      "model_name_fa": "آپلیفت علّی کمپین و تعدیل هم‌خواری (M6)",
+      "dataset_source": "criteo_uplift_v2_1_rct + google_meridian_mmm",
+      "champion_model": "DRLearner-KnownRCTPropensity",
+      "primary_metric_name": "top30_qini_uplift",
+      "vault_window": {
+        "vault_cutoff": "slice_4 (86%)",
+        "max_date": "slice_5 (100%)",
+        "vault_days": 30,
+        "vault_seal_sha256": "f599b809cf88990e29cace37c37b1cd4cd75feaf45699676699763fc8b8b4c7f",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "blind_top30_qini_uplift": 0.04836,
+        "tau_calibration_slope": 0.506,
+        "gross_campaign_uplift_toman": 39974256429.0,
+        "cannibalization_loss_toman": 185251678.0,
+        "net_category_margin_lift_toman": 39938485232.0
+      },
+      "residual_summary": {
+        "wape": 0.9841,
+        "mae": 2.191,
+        "rmse": 3.094,
+        "r2": 0.0078,
+        "bias": 0.8948,
+        "pinball_p50": 1.096,
+        "residual_mean": -1.9924,
+        "residual_std": 2.3674,
+        "n_points": 5
+      },
+      "learning_curve": [
+        {
+          "fold_index": 1,
+          "cutoff_date": "slice_1",
+          "metric_name": "top30_qini_uplift",
+          "metric_value": 0.00252,
+          "baseline_value": 0.0
+        },
+        {
+          "fold_index": 2,
+          "cutoff_date": "slice_2",
+          "metric_name": "top30_qini_uplift",
+          "metric_value": 0.12299,
+          "baseline_value": 0.0
+        },
+        {
+          "fold_index": 3,
+          "cutoff_date": "slice_3",
+          "metric_name": "top30_qini_uplift",
+          "metric_value": 0.25992,
+          "baseline_value": 0.0
+        },
+        {
+          "fold_index": 4,
+          "cutoff_date": "slice_4",
+          "metric_name": "top30_qini_uplift",
+          "metric_value": 0.2123,
+          "baseline_value": 0.0
+        },
+        {
+          "fold_index": 5,
+          "cutoff_date": "slice_5",
+          "metric_name": "top30_qini_uplift",
+          "metric_value": 0.27976,
+          "baseline_value": 0.0
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "پنجک امتیاز 1",
+          "date": "Q1",
+          "actual": -0.137,
+          "predicted": 0.04,
+          "residual": -0.177
+        },
+        {
+          "label": "پنجک امتیاز 2",
+          "date": "Q2",
+          "actual": -3.544,
+          "predicted": 0.063,
+          "residual": -3.607
+        },
+        {
+          "label": "پنجک امتیاز 3",
+          "date": "Q3",
+          "actual": -0.7,
+          "predicted": 0.157,
+          "residual": -0.857
+        },
+        {
+          "label": "پنجک امتیاز 4",
+          "date": "Q4",
+          "actual": 0.777,
+          "predicted": 0.28,
+          "residual": 0.497
+        },
+        {
+          "label": "پنجک امتیاز 5",
+          "date": "Q5",
+          "actual": 5.975,
+          "predicted": 11.793,
+          "residual": -5.818
+        }
+      ],
+      "notes_fa": "اعتبارسنجی پنجک‌های آپلیفت روی برش کور پایانی RCT به‌همراه کسر مستقیم زیان هم‌خواری سبد از سود ناخالص کمپین‌ها."
+    },
+    "M7": {
+      "model_key": "M7",
+      "model_name_fa": "مدل بازاریابی چندکاناله و اثر ماندگار تبلیغات (Adstock MMM)",
+      "dataset_source": "google_meridian_mmm (40_geos x 156_weeks)",
+      "champion_model": "Geo-DualKernel-MMM+CausalResidualLGBM",
+      "primary_metric_name": "blind_4w_wape",
+      "vault_window": {
+        "vault_cutoff": "2023-12-18",
+        "max_date": "2024-01-15",
+        "vault_days": 28,
+        "vault_seal_sha256": "bb16898462c628b324eacfbe74ee32115e9f36fcdd2d168c4bd91f8b8ffd03cf",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "blind_4w_wape": 0.0998,
+        "blind_4w_mae": 43221790.005,
+        "blind_4w_r2": -1.0,
+        "blind_4w_bias": -0.0998
+      },
+      "residual_summary": {
+        "wape": 0.0998,
+        "mae": 43221790.005,
+        "rmse": 47852073.705,
+        "r2": -1.0,
+        "bias": -0.0998,
+        "pinball_p50": 21610895.003,
+        "residual_mean": 43221790.005,
+        "residual_std": 20535282.4834,
+        "n_points": 4
+      },
+      "learning_curve": [
+        {
+          "cutoff": "2022-12-05",
+          "wape": 0.0337,
+          "baseline_wape": 0.0229
+        },
+        {
+          "cutoff": "2022-12-19",
+          "wape": 0.0327,
+          "baseline_wape": 0.0437
+        },
+        {
+          "cutoff": "2023-01-02",
+          "wape": 0.0391,
+          "baseline_wape": 0.0347
+        },
+        {
+          "cutoff": "2023-01-16",
+          "wape": 0.0978,
+          "baseline_wape": 0.1347
+        },
+        {
+          "cutoff": "2023-01-30",
+          "wape": 0.0434,
+          "baseline_wape": 0.0543
+        },
+        {
+          "cutoff": "2023-02-13",
+          "wape": 0.0207,
+          "baseline_wape": 0.0286
+        },
+        {
+          "cutoff": "2023-02-27",
+          "wape": 0.1047,
+          "baseline_wape": 0.1449
+        },
+        {
+          "cutoff": "2023-03-13",
+          "wape": 0.0338,
+          "baseline_wape": 0.0383
+        },
+        {
+          "cutoff": "2023-03-27",
+          "wape": 0.0483,
+          "baseline_wape": 0.0679
+        },
+        {
+          "cutoff": "2023-04-10",
+          "wape": 0.0726,
+          "baseline_wape": 0.0472
+        },
+        {
+          "cutoff": "2023-04-24",
+          "wape": 0.0317,
+          "baseline_wape": 0.0088
+        },
+        {
+          "cutoff": "2023-05-08",
+          "wape": 0.0682,
+          "baseline_wape": 0.1022
+        },
+        {
+          "cutoff": "2023-05-22",
+          "wape": 0.0313,
+          "baseline_wape": 0.014
+        },
+        {
+          "cutoff": "2023-06-05",
+          "wape": 0.0663,
+          "baseline_wape": 0.0676
+        },
+        {
+          "cutoff": "2023-06-19",
+          "wape": 0.0202,
+          "baseline_wape": 0.0291
+        },
+        {
+          "cutoff": "2023-07-03",
+          "wape": 0.0572,
+          "baseline_wape": 0.0851
+        },
+        {
+          "cutoff": "2023-07-17",
+          "wape": 0.022,
+          "baseline_wape": 0.0206
+        },
+        {
+          "cutoff": "2023-07-31",
+          "wape": 0.0356,
+          "baseline_wape": 0.0365
+        },
+        {
+          "cutoff": "2023-08-14",
+          "wape": 0.0354,
+          "baseline_wape": 0.1184
+        },
+        {
+          "cutoff": "2023-08-28",
+          "wape": 0.0631,
+          "baseline_wape": 0.0966
+        },
+        {
+          "cutoff": "2023-09-11",
+          "wape": 0.0566,
+          "baseline_wape": 0.0769
+        },
+        {
+          "cutoff": "2023-09-25",
+          "wape": 0.0198,
+          "baseline_wape": 0.0424
+        },
+        {
+          "cutoff": "2023-10-09",
+          "wape": 0.0499,
+          "baseline_wape": 0.0312
+        },
+        {
+          "cutoff": "2023-10-23",
+          "wape": 0.1056,
+          "baseline_wape": 0.1015
+        },
+        {
+          "cutoff": "2023-11-06",
+          "wape": 0.0033,
+          "baseline_wape": 0.0376
+        },
+        {
+          "cutoff": "2023-11-20",
+          "wape": 0.013,
+          "baseline_wape": 0.0145
+        },
+        {
+          "cutoff": "2023-12-04",
+          "wape": 0.0227,
+          "baseline_wape": 0.0288
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "2023-12-25",
+          "date": "2023-12-25",
+          "actual": 473107918.7,
+          "predicted": 396483040.81,
+          "residual": 76624877.89
+        },
+        {
+          "label": "2024-01-01",
+          "date": "2024-01-01",
+          "actual": 414811756.6,
+          "predicted": 390040070.92,
+          "residual": 24771685.68
+        },
+        {
+          "label": "2024-01-08",
+          "date": "2024-01-08",
+          "actual": 421145416.2,
+          "predicted": 393107997.65,
+          "residual": 28037418.55
+        },
+        {
+          "label": "2024-01-15",
+          "date": "2024-01-15",
+          "actual": 422429715.8,
+          "predicted": 378976537.9,
+          "residual": 43453177.9
+        }
+      ],
+      "notes_fa": "چهار هفته آخر کاملاً قفل شده؛ متغیرهای ناشناخته آینده (درآمد هر تبدیل، فروش رقیب و احساسات) با وقفه ۱ هفته‌ای استفاده شده و بازگشت هفتگی بدون نشت هدف اجرا شده است."
+    },
+    "M8": {
+      "model_key": "M8",
+      "model_name_fa": "بهینه‌ساز قیمت و سبد با جریمه هم‌خواری (MILP)",
+      "dataset_source": "benchmark_iran_36m (top-15 portfolio x 30d blind)",
+      "champion_model": "HiGHS-Cluster-SAA-CVaR-MILP",
+      "primary_metric_name": "blind_30d_margin_wape",
+      "vault_window": {
+        "vault_cutoff": "2025-02-17",
+        "max_date": "2025-03-20",
+        "vault_days": 30,
+        "vault_seal_sha256": "24bc0ea5675de61362218ef9458d0e4eee18f973fb3d3f2d9ab9dd08931c901e",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "blind_30d_margin_wape": 0.3325,
+        "blind_30d_margin_r2": 0.0349,
+        "realized_vs_milp_lift_pct": -13.22
+      },
+      "residual_summary": {
+        "wape": 0.3325,
+        "mae": 151860723.833,
+        "rmse": 360271751.992,
+        "r2": 0.0349,
+        "bias": -0.1521,
+        "pinball_p50": 75930361.917,
+        "residual_mean": 69474322.6111,
+        "residual_std": 353509623.3213,
+        "n_points": 18
+      },
+      "learning_curve": [
+        {
+          "fold_index": 0,
+          "cutoff_date": "2023-10-28",
+          "wape": 0.2563
+        },
+        {
+          "fold_index": 1,
+          "cutoff_date": "2024-04-08",
+          "wape": 0.2339
+        },
+        {
+          "fold_index": 2,
+          "cutoff_date": "2024-09-12",
+          "wape": 0.2362
+        },
+        {
+          "fold_index": 3,
+          "cutoff_date": "2024-12-19",
+          "wape": 0.1946
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "2025-02-22",
+          "date": "2025-02-22",
+          "actual": 309577261.0,
+          "predicted": 375128262.0,
+          "residual": -65551001.0
+        },
+        {
+          "label": "2025-02-23",
+          "date": "2025-02-23",
+          "actual": 286360335.0,
+          "predicted": 416637797.0,
+          "residual": -130277462.0
+        },
+        {
+          "label": "2025-02-24",
+          "date": "2025-02-24",
+          "actual": 383719812.0,
+          "predicted": 376593929.0,
+          "residual": 7125883.0
+        },
+        {
+          "label": "2025-02-25",
+          "date": "2025-02-25",
+          "actual": 303310422.0,
+          "predicted": 391242105.0,
+          "residual": -87931683.0
+        },
+        {
+          "label": "2025-02-26",
+          "date": "2025-02-26",
+          "actual": 193441568.0,
+          "predicted": 350372887.0,
+          "residual": -156931319.0
+        },
+        {
+          "label": "2025-02-27",
+          "date": "2025-02-27",
+          "actual": 523342038.0,
+          "predicted": 431405085.0,
+          "residual": 91936953.0
+        },
+        {
+          "label": "2025-02-28",
+          "date": "2025-02-28",
+          "actual": 307060947.0,
+          "predicted": 368876465.0,
+          "residual": -61815518.0
+        },
+        {
+          "label": "2025-03-05",
+          "date": "2025-03-05",
+          "actual": 276503764.0,
+          "predicted": 350372887.0,
+          "residual": -73869123.0
+        },
+        {
+          "label": "2025-03-06",
+          "date": "2025-03-06",
+          "actual": 546981380.0,
+          "predicted": 431405085.0,
+          "residual": 115576295.0
+        },
+        {
+          "label": "2025-03-07",
+          "date": "2025-03-07",
+          "actual": 482878710.0,
+          "predicted": 368876465.0,
+          "residual": 114002245.0
+        },
+        {
+          "label": "2025-03-08",
+          "date": "2025-03-08",
+          "actual": 403275864.0,
+          "predicted": 375128262.0,
+          "residual": 28147602.0
+        },
+        {
+          "label": "2025-03-09",
+          "date": "2025-03-09",
+          "actual": 354913039.0,
+          "predicted": 416637797.0,
+          "residual": -61724758.0
+        },
+        {
+          "label": "2025-03-10",
+          "date": "2025-03-10",
+          "actual": 414835409.0,
+          "predicted": 376593929.0,
+          "residual": 38241480.0
+        },
+        {
+          "label": "2025-03-11",
+          "date": "2025-03-11",
+          "actual": 474960265.0,
+          "predicted": 391242105.0,
+          "residual": 83718160.0
+        },
+        {
+          "label": "2025-03-17",
+          "date": "2025-03-17",
+          "actual": 400396693.0,
+          "predicted": 376593929.0,
+          "residual": 23802764.0
+        },
+        {
+          "label": "2025-03-18",
+          "date": "2025-03-18",
+          "actual": 362714573.0,
+          "predicted": 391242105.0,
+          "residual": -28527532.0
+        },
+        {
+          "label": "2025-03-19",
+          "date": "2025-03-19",
+          "actual": 275523672.0,
+          "predicted": 350372887.0,
+          "residual": -74849215.0
+        },
+        {
+          "label": "2025-03-20",
+          "date": "2025-03-20",
+          "actual": 1920869121.0,
+          "predicted": 431405085.0,
+          "residual": 1489464036.0
+        }
+      ],
+      "notes_fa": "ارزیابی کور حاشیه سود روزانه ۳۰ روز پایانی روی داده‌های واقعی پس از کسر ماتریس هم‌خواری متقاطع و محافظت از نفرین بهینه‌ساز."
+    },
+    "M9": {
+      "model_key": "M9",
+      "model_name_fa": "مدل انتقال تقاضا و علت‌یابی ۴عاملی (Demand Transference)",
+      "dataset_source": "benchmark_iran_36m_transference",
+      "champion_model": "Bayesian-MNL+XGBoost-4Driver",
+      "primary_metric_name": "ndcg_at_3",
+      "vault_window": {
+        "vault_cutoff": "2025-02-18",
+        "max_date": "2025-03-20",
+        "vault_days": 30,
+        "vault_seal_sha256": "1b815b452ca4ae8d317b6097ec428724e0b5fa5082298b9c41f08c1d256f78fa",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "ndcg_at_3": 0.7687,
+        "recall_at_3": 1.0,
+        "recall_at_1": 0.5,
+        "mrr": 0.6905,
+        "transition_matrix_mae": 0.01594,
+        "why_attribution_driver_mae_pct": 15.71,
+        "blind_30d_volume_wape": 0.2841
+      },
+      "residual_summary": {
+        "wape": 0.2841,
+        "mae": 683.325,
+        "rmse": 822.755,
+        "r2": -0.1073,
+        "bias": -0.0457,
+        "pinball_p50": 341.662,
+        "residual_mean": 109.8327,
+        "residual_std": 815.3912,
+        "n_points": 30
+      },
+      "learning_curve": [
+        {
+          "fold_index": 0,
+          "cutoff_date": "1403/03",
+          "mae": 15.19,
+          "baseline_mae": 16.28
+        },
+        {
+          "fold_index": 1,
+          "cutoff_date": "1403/04",
+          "mae": 15.75,
+          "baseline_mae": 16.3
+        },
+        {
+          "fold_index": 2,
+          "cutoff_date": "1403/05",
+          "mae": 15.42,
+          "baseline_mae": 16.29
+        },
+        {
+          "fold_index": 3,
+          "cutoff_date": "1403/06",
+          "mae": 14.82,
+          "baseline_mae": 15.48
+        },
+        {
+          "fold_index": 4,
+          "cutoff_date": "1403/07",
+          "mae": 16.0,
+          "baseline_mae": 16.64
+        },
+        {
+          "fold_index": 5,
+          "cutoff_date": "1403/08",
+          "mae": 15.11,
+          "baseline_mae": 16.3
+        },
+        {
+          "fold_index": 6,
+          "cutoff_date": "1403/09",
+          "mae": 15.77,
+          "baseline_mae": 16.07
+        },
+        {
+          "fold_index": 7,
+          "cutoff_date": "1403/10",
+          "mae": 15.46,
+          "baseline_mae": 16.38
+        },
+        {
+          "fold_index": 8,
+          "cutoff_date": "1403/11",
+          "mae": 15.95,
+          "baseline_mae": 16.56
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "2025-02-19",
+          "date": "2025-02-19",
+          "actual": 561.59,
+          "predicted": 2333.87,
+          "residual": -1772.28
+        },
+        {
+          "label": "2025-02-20",
+          "date": "2025-02-20",
+          "actual": 3384.81,
+          "predicted": 2093.14,
+          "residual": 1291.67
+        },
+        {
+          "label": "2025-02-21",
+          "date": "2025-02-21",
+          "actual": 1885.81,
+          "predicted": 2198.75,
+          "residual": -312.94
+        },
+        {
+          "label": "2025-02-22",
+          "date": "2025-02-22",
+          "actual": 2523.37,
+          "predicted": 2568.16,
+          "residual": -44.79
+        },
+        {
+          "label": "2025-02-23",
+          "date": "2025-02-23",
+          "actual": 1852.25,
+          "predicted": 2301.92,
+          "residual": -449.67
+        },
+        {
+          "label": "2025-02-24",
+          "date": "2025-02-24",
+          "actual": 3504.79,
+          "predicted": 2152.4,
+          "residual": 1352.39
+        },
+        {
+          "label": "2025-02-25",
+          "date": "2025-02-25",
+          "actual": 1961.59,
+          "predicted": 2458.59,
+          "residual": -497.0
+        },
+        {
+          "label": "2025-02-26",
+          "date": "2025-02-26",
+          "actual": 3452.84,
+          "predicted": 2333.87,
+          "residual": 1118.97
+        },
+        {
+          "label": "2025-02-27",
+          "date": "2025-02-27",
+          "actual": 3114.91,
+          "predicted": 2093.14,
+          "residual": 1021.77
+        },
+        {
+          "label": "2025-02-28",
+          "date": "2025-02-28",
+          "actual": 2287.46,
+          "predicted": 2198.75,
+          "residual": 88.71
+        },
+        {
+          "label": "2025-03-01",
+          "date": "2025-03-01",
+          "actual": 3713.28,
+          "predicted": 2568.16,
+          "residual": 1145.12
+        },
+        {
+          "label": "2025-03-02",
+          "date": "2025-03-02",
+          "actual": 2832.63,
+          "predicted": 2301.92,
+          "residual": 530.71
+        },
+        {
+          "label": "2025-03-03",
+          "date": "2025-03-03",
+          "actual": 2442.83,
+          "predicted": 2152.4,
+          "residual": 290.43
+        },
+        {
+          "label": "2025-03-04",
+          "date": "2025-03-04",
+          "actual": 3213.6,
+          "predicted": 2458.59,
+          "residual": 755.01
+        },
+        {
+          "label": "2025-03-05",
+          "date": "2025-03-05",
+          "actual": 1841.98,
+          "predicted": 2333.87,
+          "residual": -491.89
+        },
+        {
+          "label": "2025-03-06",
+          "date": "2025-03-06",
+          "actual": 1754.64,
+          "predicted": 2093.14,
+          "residual": -338.5
+        },
+        {
+          "label": "2025-03-07",
+          "date": "2025-03-07",
+          "actual": 2254.5,
+          "predicted": 2198.75,
+          "residual": 55.75
+        },
+        {
+          "label": "2025-03-08",
+          "date": "2025-03-08",
+          "actual": 3216.41,
+          "predicted": 2568.16,
+          "residual": 648.25
+        },
+        {
+          "label": "2025-03-09",
+          "date": "2025-03-09",
+          "actual": 1453.31,
+          "predicted": 2301.92,
+          "residual": -848.61
+        },
+        {
+          "label": "2025-03-10",
+          "date": "2025-03-10",
+          "actual": 3078.82,
+          "predicted": 2152.4,
+          "residual": 926.42
+        },
+        {
+          "label": "2025-03-11",
+          "date": "2025-03-11",
+          "actual": 1219.05,
+          "predicted": 2458.59,
+          "residual": -1239.54
+        },
+        {
+          "label": "2025-03-12",
+          "date": "2025-03-12",
+          "actual": 1821.93,
+          "predicted": 2333.87,
+          "residual": -511.94
+        },
+        {
+          "label": "2025-03-13",
+          "date": "2025-03-13",
+          "actual": 2805.84,
+          "predicted": 2093.14,
+          "residual": 712.7
+        },
+        {
+          "label": "2025-03-14",
+          "date": "2025-03-14",
+          "actual": 1951.63,
+          "predicted": 2198.75,
+          "residual": -247.12
+        },
+        {
+          "label": "2025-03-15",
+          "date": "2025-03-15",
+          "actual": 1152.2,
+          "predicted": 2568.16,
+          "residual": -1415.96
+        },
+        {
+          "label": "2025-03-16",
+          "date": "2025-03-16",
+          "actual": 2116.08,
+          "predicted": 2301.92,
+          "residual": -185.84
+        },
+        {
+          "label": "2025-03-17",
+          "date": "2025-03-17",
+          "actual": 2331.07,
+          "predicted": 2152.4,
+          "residual": 178.67
+        },
+        {
+          "label": "2025-03-18",
+          "date": "2025-03-18",
+          "actual": 3098.51,
+          "predicted": 2458.59,
+          "residual": 639.92
+        },
+        {
+          "label": "2025-03-19",
+          "date": "2025-03-19",
+          "actual": 2087.57,
+          "predicted": 2333.87,
+          "residual": -246.3
+        },
+        {
+          "label": "2025-03-20",
+          "date": "2025-03-20",
+          "actual": 3234.01,
+          "predicted": 2093.14,
+          "residual": 1140.87
+        }
+      ],
+      "notes_fa": "ارزیابی کور ۳۰ روز آخر با شاخص‌های رتبه‌بندی NDCG@3 / Recall@3 / MAE ماتریس انتقال (روی ۸۰ کالای برتر بدون هم‌پوشانی با آموزش) و جداسازی جریان هم‌خواری درون‌برندی."
+    },
+    "M5_MULTI_HORIZON": {
+      "model_key": "M5_MULTI_HORIZON",
+      "model_name_fa": "پیش‌بینی چندافقی تطبیقی شمسی-قمری (M5 Multi-Horizon)",
+      "dataset_source": "benchmark_iran_36m",
+      "champion_model": "Jalali-Hijri-CQR-BC-ACI-MultiHorizon",
+      "primary_metric_name": "wape",
+      "vault_window": {
+        "vault_cutoff": "2025-02-17",
+        "max_date": "2025-03-20",
+        "vault_days": 30,
+        "vault_seal_sha256": "bd52114a302aa0a42dbc639f2ce76a364dc3870f409332aeda2a275f416446a5",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "blind_30d_wape": 0.1321,
+        "blind_30d_cqr_coverage_pct": 74.51,
+        "wape_7d": 0.1245,
+        "wape_30d": 0.1284,
+        "wape_365d": 0.2268
+      },
+      "residual_summary": {
+        "wape": 0.227,
+        "mae": 2617.117,
+        "rmse": 7744.391,
+        "r2": -0.0552,
+        "bias": -0.2124,
+        "pinball_p50": 1308.558,
+        "cqr_coverage_pct": 83.33,
+        "pinball_p10": 387.913,
+        "pinball_p90": 1758.979,
+        "residual_mean": 2448.9067,
+        "residual_std": 7347.0025,
+        "n_points": 18
+      },
+      "learning_curve": [
+        {
+          "fold_index": 1,
+          "cutoff_date": "7d",
+          "metric_name": "wape",
+          "metric_value": 0.1245,
+          "baseline_value": 0.1013
+        },
+        {
+          "fold_index": 2,
+          "cutoff_date": "30d",
+          "metric_name": "wape",
+          "metric_value": 0.1284,
+          "baseline_value": 0.1034
+        },
+        {
+          "fold_index": 3,
+          "cutoff_date": "90d",
+          "metric_name": "wape",
+          "metric_value": 0.1683,
+          "baseline_value": 0.1375
+        },
+        {
+          "fold_index": 4,
+          "cutoff_date": "180d",
+          "metric_name": "wape",
+          "metric_value": 0.1718,
+          "baseline_value": 0.1302
+        },
+        {
+          "fold_index": 5,
+          "cutoff_date": "365d",
+          "metric_name": "wape",
+          "metric_value": 0.2268,
+          "baseline_value": 0.1384
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "1403/12/04",
+          "date": "2025-02-22",
+          "actual": 8257.76,
+          "predicted": 7289.72,
+          "residual": 968.04,
+          "p10": 6001.6,
+          "p90": 9174.19
+        },
+        {
+          "label": "1403/12/05",
+          "date": "2025-02-23",
+          "actual": 7794.05,
+          "predicted": 7409.21,
+          "residual": 384.84,
+          "p10": 6609.93,
+          "p90": 9200.31
+        },
+        {
+          "label": "1403/12/06",
+          "date": "2025-02-24",
+          "actual": 8460.62,
+          "predicted": 7162.44,
+          "residual": 1298.18,
+          "p10": 5680.1,
+          "p90": 8306.34
+        },
+        {
+          "label": "1403/12/07",
+          "date": "2025-02-25",
+          "actual": 7774.56,
+          "predicted": 7431.51,
+          "residual": 343.05,
+          "p10": 6307.99,
+          "p90": 8762.16
+        },
+        {
+          "label": "1403/12/08",
+          "date": "2025-02-26",
+          "actual": 7248.98,
+          "predicted": 7128.23,
+          "residual": 120.75,
+          "p10": 5979.37,
+          "p90": 8686.32
+        },
+        {
+          "label": "1403/12/09",
+          "date": "2025-02-27",
+          "actual": 10980.95,
+          "predicted": 7208.6,
+          "residual": 3772.35,
+          "p10": 6146.55,
+          "p90": 8202.79
+        },
+        {
+          "label": "1403/12/10",
+          "date": "2025-02-28",
+          "actual": 8124.7,
+          "predicted": 7229.35,
+          "residual": 895.35,
+          "p10": 6084.96,
+          "p90": 8328.75
+        },
+        {
+          "label": "1403/12/15",
+          "date": "2025-03-05",
+          "actual": 9994.78,
+          "predicted": 10463.41,
+          "residual": -468.63,
+          "p10": 8760.04,
+          "p90": 13177.69
+        },
+        {
+          "label": "1403/12/16",
+          "date": "2025-03-06",
+          "actual": 10330.89,
+          "predicted": 10600.07,
+          "residual": -269.18,
+          "p10": 8964.8,
+          "p90": 11902.91
+        },
+        {
+          "label": "1403/12/17",
+          "date": "2025-03-07",
+          "actual": 11062.97,
+          "predicted": 10491.34,
+          "residual": 571.63,
+          "p10": 8881.42,
+          "p90": 11885.76
+        },
+        {
+          "label": "1403/12/18",
+          "date": "2025-03-08",
+          "actual": 11352.14,
+          "predicted": 10223.97,
+          "residual": 1128.17,
+          "p10": 8400.65,
+          "p90": 12002.18
+        },
+        {
+          "label": "1403/12/19",
+          "date": "2025-03-09",
+          "actual": 9831.08,
+          "predicted": 10443.8,
+          "residual": -612.72,
+          "p10": 8437.92,
+          "p90": 12012.35
+        },
+        {
+          "label": "1403/12/20",
+          "date": "2025-03-10",
+          "actual": 10860.84,
+          "predicted": 9929.3,
+          "residual": 931.54,
+          "p10": 8149.29,
+          "p90": 11234.03
+        },
+        {
+          "label": "1403/12/21",
+          "date": "2025-03-11",
+          "actual": 10932.23,
+          "predicted": 10554.6,
+          "residual": 377.63,
+          "p10": 9121.24,
+          "p90": 12224.38
+        },
+        {
+          "label": "1403/12/27",
+          "date": "2025-03-17",
+          "actual": 11259.27,
+          "predicted": 10182.9,
+          "residual": 1076.37,
+          "p10": 8292.96,
+          "p90": 11909.92
+        },
+        {
+          "label": "1403/12/28",
+          "date": "2025-03-18",
+          "actual": 10289.31,
+          "predicted": 10452.67,
+          "residual": -163.36,
+          "p10": 9138.3,
+          "p90": 12912.96
+        },
+        {
+          "label": "1403/12/29",
+          "date": "2025-03-19",
+          "actual": 10837.7,
+          "predicted": 9601.94,
+          "residual": 1235.76,
+          "p10": 8350.78,
+          "p90": 13152.05
+        },
+        {
+          "label": "1403/12/30",
+          "date": "2025-03-20",
+          "actual": 42105.27,
+          "predicted": 9614.72,
+          "residual": 32490.55,
+          "p10": 8365.92,
+          "p90": 12148.66
+        }
+      ],
+      "notes_fa": "ارزیابی چندافقی بدون نشت آتی و آزمون کور ۳۰ روز پایانی روی بنچمارک ۳۶ماهه ایران."
+    },
+    "CANNIBALIZATION": {
+      "model_key": "CANNIBALIZATION",
+      "model_name_fa": "موتور کشش متقاطع و هم‌خواری سبد (Cannibalization)",
+      "dataset_source": "benchmark_iran_36m",
+      "champion_model": "Ridge-EmpiricalBayes-CrossElasticity",
+      "primary_metric_name": "portfolio_wape",
+      "vault_window": {
+        "vault_cutoff": "2025-02-17",
+        "max_date": "2025-03-20",
+        "vault_days": 30,
+        "vault_seal_sha256": "65eff0af5621763115d89a4e96fd58e7ae52ec1cfc8bfbdd2962efa9c0488b60",
+        "zero_leakage_verified": true
+      },
+      "honest_metrics": {
+        "blind_portfolio_wape": 0.2625,
+        "n_cannibalization_pairs": 299,
+        "n_halo_pairs": 332,
+        "n_skus_modeled": 72
+      },
+      "residual_summary": {
+        "wape": 0.2625,
+        "mae": 769.481,
+        "rmse": 1869.354,
+        "r2": -0.0752,
+        "bias": -0.0847,
+        "pinball_p50": 384.741,
+        "residual_mean": 248.1389,
+        "residual_std": 1852.8116,
+        "n_points": 18
+      },
+      "learning_curve": [
+        {
+          "fold_index": 1,
+          "cutoff_date": "2023-05-18",
+          "train_rows": 90554,
+          "val_rows": 16653,
+          "metric_name": "portfolio_wape",
+          "metric_value": 0.3621
+        },
+        {
+          "fold_index": 2,
+          "cutoff_date": "2023-08-03",
+          "train_rows": 106879,
+          "val_rows": 17087,
+          "metric_name": "portfolio_wape",
+          "metric_value": 0.3312
+        },
+        {
+          "fold_index": 3,
+          "cutoff_date": "2023-10-25",
+          "train_rows": 123615,
+          "val_rows": 16766,
+          "metric_name": "portfolio_wape",
+          "metric_value": 0.3168
+        },
+        {
+          "fold_index": 4,
+          "cutoff_date": "2024-01-11",
+          "train_rows": 140387,
+          "val_rows": 17146,
+          "metric_name": "portfolio_wape",
+          "metric_value": 0.3012
+        },
+        {
+          "fold_index": 5,
+          "cutoff_date": "2024-03-31",
+          "train_rows": 157517,
+          "val_rows": 16710,
+          "metric_name": "portfolio_wape",
+          "metric_value": 0.4382
+        },
+        {
+          "fold_index": 6,
+          "cutoff_date": "2024-06-19",
+          "train_rows": 174916,
+          "val_rows": 17085,
+          "metric_name": "portfolio_wape",
+          "metric_value": 0.213
+        },
+        {
+          "fold_index": 7,
+          "cutoff_date": "2024-09-04",
+          "train_rows": 191341,
+          "val_rows": 16784,
+          "metric_name": "portfolio_wape",
+          "metric_value": 0.4734
+        },
+        {
+          "fold_index": 8,
+          "cutoff_date": "2024-11-26",
+          "train_rows": 208105,
+          "val_rows": 17070,
+          "metric_name": "portfolio_wape",
+          "metric_value": 0.3102
+        },
+        {
+          "fold_index": 9,
+          "cutoff_date": "2025-02-13",
+          "train_rows": 225191,
+          "val_rows": 672,
+          "metric_name": "portfolio_wape",
+          "metric_value": 0.346
+        }
+      ],
+      "actual_vs_predicted": [
+        {
+          "label": "2025-02-22",
+          "date": "2025-02-22",
+          "actual": 2752.43,
+          "predicted": 2886.3,
+          "residual": -133.87
+        },
+        {
+          "label": "2025-02-23",
+          "date": "2025-02-23",
+          "actual": 1875.73,
+          "predicted": 2849.93,
+          "residual": -974.2
+        },
+        {
+          "label": "2025-02-24",
+          "date": "2025-02-24",
+          "actual": 2047.08,
+          "predicted": 2871.16,
+          "residual": -824.08
+        },
+        {
+          "label": "2025-02-25",
+          "date": "2025-02-25",
+          "actual": 2047.12,
+          "predicted": 2851.2,
+          "residual": -804.08
+        },
+        {
+          "label": "2025-02-26",
+          "date": "2025-02-26",
+          "actual": 1491.34,
+          "predicted": 2857.79,
+          "residual": -1366.45
+        },
+        {
+          "label": "2025-02-27",
+          "date": "2025-02-27",
+          "actual": 2770.15,
+          "predicted": 2669.44,
+          "residual": 100.71
+        },
+        {
+          "label": "2025-02-28",
+          "date": "2025-02-28",
+          "actual": 2268.84,
+          "predicted": 2639.59,
+          "residual": -370.75
+        },
+        {
+          "label": "2025-03-05",
+          "date": "2025-03-05",
+          "actual": 2595.03,
+          "predicted": 2607.9,
+          "residual": -12.87
+        },
+        {
+          "label": "2025-03-06",
+          "date": "2025-03-06",
+          "actual": 2509.9,
+          "predicted": 2662.67,
+          "residual": -152.77
+        },
+        {
+          "label": "2025-03-07",
+          "date": "2025-03-07",
+          "actual": 2900.09,
+          "predicted": 2623.34,
+          "residual": 276.75
+        },
+        {
+          "label": "2025-03-08",
+          "date": "2025-03-08",
+          "actual": 2565.44,
+          "predicted": 2618.45,
+          "residual": -53.01
+        },
+        {
+          "label": "2025-03-09",
+          "date": "2025-03-09",
+          "actual": 2714.66,
+          "predicted": 2664.45,
+          "residual": 50.21
+        },
+        {
+          "label": "2025-03-10",
+          "date": "2025-03-10",
+          "actual": 2643.77,
+          "predicted": 2592.0,
+          "residual": 51.77
+        },
+        {
+          "label": "2025-03-11",
+          "date": "2025-03-11",
+          "actual": 2947.34,
+          "predicted": 2610.13,
+          "residual": 337.21
+        },
+        {
+          "label": "2025-03-17",
+          "date": "2025-03-17",
+          "actual": 2800.04,
+          "predicted": 2621.48,
+          "residual": 178.56
+        },
+        {
+          "label": "2025-03-18",
+          "date": "2025-03-18",
+          "actual": 2665.41,
+          "predicted": 2531.7,
+          "residual": 133.71
+        },
+        {
+          "label": "2025-03-19",
+          "date": "2025-03-19",
+          "actual": 2975.39,
+          "predicted": 2571.93,
+          "residual": 403.46
+        },
+        {
+          "label": "2025-03-20",
+          "date": "2025-03-20",
+          "actual": 10184.62,
+          "predicted": 2558.42,
+          "residual": 7626.2
+        }
+      ],
+      "notes_fa": "برآورد ماتریس کشش متقاطع ε_ij صرفاً روی داده‌های پیش از ماه آخر و ارزیابی کور روی تقاضای تجمیعی ۳۰ روز پایانی."
+    }
+  },
+  "code_hash": "c7288b5968928683c1409e6a1d60fe713ee749a3ebe79f6d4e72fceceb7bb325",
+  "data_hash": "236a31fdf05779819c036f5b0a616f54e34d70c50436c283c1a2444acaa23795",
+  "config_hash": "b20a20f7af67053c754da8ceb0f09d4adf066d87504b7d1ef4900ebe6f97f75c",
+  "tuned_on_max_date": "2017-07-16",
+  "determinism_profile": {
+    "force_row_wise": true,
+    "deterministic": true,
+    "num_threads": 1,
+    "seed": 42
+  }
+}

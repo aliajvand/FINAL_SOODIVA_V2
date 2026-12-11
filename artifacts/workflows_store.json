@@ -1,0 +1,72 @@
+{
+  "exceptions": [
+    {
+      "id": "EXC-M4-01",
+      "module": "M4",
+      "severity": "CRITICAL",
+      "entity_id": "SHP-1872",
+      "entity_name_fa": "هایپرپخش خراسان #972",
+      "title_fa": "هشدار ریزش خاموش: هایپرپخش خراسان #972",
+      "reason_fa": "شاخص ریسک بقا (XGBoost survival:aft) (ریسک 63.7٪ · وقفه 73 روز)",
+      "channel_fa": "بله / تلگرام سرپرست منطقه",
+      "status": "OPEN",
+      "updated_at": null
+    },
+    {
+      "id": "EXC-M8-02",
+      "module": "M8",
+      "severity": "HIGH",
+      "entity_id": "SKU-4021",
+      "entity_name_fa": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+      "title_fa": "بررسی سقف افزایش قیمت و کف سود نقدی در سبد بهینه",
+      "reason_fa": "کالای «روغن سرخ‌کردنی آفتاب ۱.۸ لیتری» با پیشنهاد تغییر قیمت +12.0٪ و سپر قیمت منصفانه",
+      "channel_fa": "کارتابل مدیر مالی (CFO)",
+      "status": "OPEN",
+      "updated_at": null
+    },
+    {
+      "id": "EXC-M2-03",
+      "module": "M2",
+      "severity": "HIGH",
+      "entity_id": "SKU-4021",
+      "entity_name_fa": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+      "title_fa": "انباشت سفارش‌های ردشده ویزیتور برای روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+      "reason_fa": "28 روز کسری موجودی (43 واحد تقاضای برآوردی)",
+      "channel_fa": "n8n → سامانه تدارکات انبار",
+      "status": "OPEN",
+      "updated_at": null
+    }
+  ],
+  "webhooks": [
+    {
+      "id": "wh-n8n-churn",
+      "name_fa": "اتوماسیون n8n هشدار ریزش مشتریان کلیدی",
+      "event_key": "churn.critical",
+      "target_type": "n8n_webhook",
+      "endpoint_masked": "http://n8n.internal:5678/webhook/sanjeh-churn",
+      "enabled": true,
+      "last_status": "DELIVERED",
+      "last_ping_at": null
+    },
+    {
+      "id": "wh-bale-cfo",
+      "name_fa": "پیام‌رسان بله / تلگرام گزارش استثناهای CFO",
+      "event_key": "margin.floor_breach",
+      "target_type": "telegram_bale",
+      "endpoint_masked": "bot://sanjeh-cfo-alerts (Internal Relay)",
+      "enabled": true,
+      "last_status": "DELIVERED",
+      "last_ping_at": null
+    },
+    {
+      "id": "wh-mcp-commerce",
+      "name_fa": "درگاه فقط‌خواندنی MCP / Agentic Commerce",
+      "event_key": "mcp.tools.readonly",
+      "target_type": "mcp_readonly",
+      "endpoint_masked": "mcp://127.0.0.1:8000/api/v1/whisper",
+      "enabled": true,
+      "last_status": "IDLE",
+      "last_ping_at": null
+    }
+  ]
+}

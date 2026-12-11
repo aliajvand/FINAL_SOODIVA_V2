@@ -1,0 +1,1198 @@
+{
+  "manifest_version": "2.0.0-causal-9fam",
+  "provenance": {
+    "dataset_name": "favorita_hierarchical_590d",
+    "country": "EC",
+    "currency": "USD",
+    "timezone": "America/Guayaquil",
+    "calendar_type": "ECUADOR_NATIONAL",
+    "week_convention": "ISO-8601",
+    "market_week_start_iso": 1,
+    "weekend_isos": [
+      6,
+      7
+    ]
+  },
+  "n_features": 131,
+  "features": [
+    {
+      "feature_name": "hist_days",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "entity_rate",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "vol_28",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "vol_91",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "vol_364",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "log_vol_28",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "log_vol_364",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "has_last_year",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "last_year",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "log_last_year",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "yoy",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "dow_index_all",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "dow_index_season",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "month_index",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "season_pace_ratio",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "baseline_all_season",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "baseline_season_matched",
+      "feature_family": "1_season_matched_baseline_scale",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "empirical_bayes_shrink_to_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "target_dow_iso",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "horizon_days",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "market_weekday_index",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "is_market_weekend",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "day_of_month",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "week_of_year",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "month_progress_ratio",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "dom_sin",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "dom_cos",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "days_to_payday",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "days_since_payday",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "is_payday_window",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "is_holiday",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "holiday_type",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "is_off",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "block_len",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "pos_in_block",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "is_block_start",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "is_block_end",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "is_bridge",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "days_to_holiday",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "days_to_off",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "pre_holiday_1_3d",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "deterministic_calendar_zero_null",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "historical_post_holiday_effect",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "completed_holidays <= origin_timestamp - 2d",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "default_1.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "jm",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "iran_solar_lunar_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "clamped_tabular",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "jd",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "iran_solar_lunar_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "clamped_tabular",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "jdoy",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "iran_solar_lunar_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "clamped_tabular",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "hm",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "iran_solar_lunar_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "clamped_tabular",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "hd",
+      "feature_family": "2_calendar_liquidity_holiday",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "iran_solar_lunar_calendar",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "clamped_tabular",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "lag_sw1",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "lag_sw2",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "lag_sw3",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "lag_sw4",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "lag_364",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "lag_cutoff",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "lag_sw1_rel",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "roll_sw_mean_4",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "roll_mean_7",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "roll_mean_14",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "roll_mean_28",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "roll_mean_91",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "roll_std_28",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "roll_cv_28",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "ewm_7",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "ewm_28",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "trend_7_28",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "trend_28_91",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "slope_28",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "trend_yoy",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "p10_28d",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "p50_28d",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "p90_28d",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "days_since_last_sale",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "nonzero_rate_28d",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "forward_or_baseline_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "stockout_rate_28d",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_fabricated",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "instock_only_ewm_28d",
+      "feature_family": "3_same_weekday_lags_rolling_trend",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_fabricated",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "fourier_7_sin1",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_7_cos1",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_7_sin2",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_7_cos2",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_14_sin1",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_14_cos1",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_30_sin1",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_30_cos1",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_365_sin1",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_365_cos1",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_365_sin2",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fourier_365_cos2",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "known_at_origin_target_date",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "exact_trigonometric",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "same_dow_profile_ratio",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "default_1.0_or_0.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "seasonal_peak_to_trough_ratio",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "default_1.0_or_0.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "dow_amplitude_ratio",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "default_1.0_or_0.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "seasonal_strength",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "default_1.0_or_0.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "yoy_same_week_ratio",
+      "feature_family": "4_fourier_seasonal_amplitude",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "default_1.0_or_0.0",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "price_change_pct_7d",
+      "feature_family": "5_price_promotion_dynamics",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "zero_when_no_promo_history",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "price_change_pct_28d",
+      "feature_family": "5_price_promotion_dynamics",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "zero_when_no_promo_history",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "discount_depth_pct",
+      "feature_family": "5_price_promotion_dynamics",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "zero_when_no_promo_history",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "days_since_last_promo",
+      "feature_family": "5_price_promotion_dynamics",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "zero_when_no_promo_history",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "price_to_90d_max",
+      "feature_family": "5_price_promotion_dynamics",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "zero_when_no_promo_history",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "planned_promo_rate",
+      "feature_family": "5_price_promotion_dynamics",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "pre_scheduled_plan <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "neutral_0_or_1",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "planned_price_ratio",
+      "feature_family": "5_price_promotion_dynamics",
+      "feature_role": "EX_ANTE",
+      "available_at_rule": "pre_scheduled_plan <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "neutral_0_or_1",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "macro_oil_lagged",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "backward_ffill",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "macro_oil_pct_chg_7d",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "backward_ffill",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "macro_oil_pct_chg_30d",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "backward_ffill",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "macro_oil_vol_14d",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "backward_ffill",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "fx_rate_lagged",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "fx_return_7d",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "fx_return_30d",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "fx_acceleration",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "fx_volatility_14d",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "fx_shock_zscore",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "fx_drawup_from_90d_min",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "gold_local_lagged",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "gold_return_7d",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "gold_return_30d",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "gold_to_fx_ratio",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "real_price_fx_deflated",
+      "feature_family": "6_macro_fx_gold_oil",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "backward_asof <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "never_zero_fill",
+      "applicability_status": "NOT_APPLICABLE"
+    },
+    {
+      "feature_name": "segment_demand_share_pct",
+      "feature_family": "7_product_demand_graph",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "equal_share_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "segment_demand_share_mom_28d",
+      "feature_family": "7_product_demand_graph",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "equal_share_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "sku_share_within_category",
+      "feature_family": "7_product_demand_graph",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "equal_share_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "category_share_of_store",
+      "feature_family": "7_product_demand_graph",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "equal_share_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "relative_price_index_vs_category",
+      "feature_family": "7_product_demand_graph",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "equal_share_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "category_promo_pressure",
+      "feature_family": "7_product_demand_graph",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "equal_share_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "substitution_inflow_prior",
+      "feature_family": "7_product_demand_graph",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "available_at <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "equal_share_fallback",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "primary_cluster_code",
+      "feature_family": "8_frozen_deterministic_clusters",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "fit_once <= 2017-07-16",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "frozen_kmeans_code",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "cluster_flag_0",
+      "feature_family": "8_frozen_deterministic_clusters",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "fit_once <= 2017-07-16",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "frozen_kmeans_code",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "cluster_flag_1",
+      "feature_family": "8_frozen_deterministic_clusters",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "fit_once <= 2017-07-16",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "frozen_kmeans_code",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "cluster_flag_2",
+      "feature_family": "8_frozen_deterministic_clusters",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "fit_once <= 2017-07-16",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "frozen_kmeans_code",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "cluster_flag_3",
+      "feature_family": "8_frozen_deterministic_clusters",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "fit_once <= 2017-07-16",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "frozen_kmeans_code",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "hmm_nat_p_low",
+      "feature_family": "9_forward_filtered_hmm_regime",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "forward_filter_only <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "prior_state_probs",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "hmm_nat_p_high",
+      "feature_family": "9_forward_filtered_hmm_regime",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "forward_filter_only <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "prior_state_probs",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "hmm_nat_exp_z",
+      "feature_family": "9_forward_filtered_hmm_regime",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "forward_filter_only <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "prior_state_probs",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "hmm_cl_p_low",
+      "feature_family": "9_forward_filtered_hmm_regime",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "forward_filter_only <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "prior_state_probs",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "hmm_cl_p_high",
+      "feature_family": "9_forward_filtered_hmm_regime",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "forward_filter_only <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "prior_state_probs",
+      "applicability_status": "ACTIVE"
+    },
+    {
+      "feature_name": "hmm_cl_exp_z",
+      "feature_family": "9_forward_filtered_hmm_regime",
+      "feature_role": "OBSERVED",
+      "available_at_rule": "forward_filter_only <= origin_timestamp",
+      "fit_cutoff": "2017-07-16",
+      "missingness_policy": "prior_state_probs",
+      "applicability_status": "ACTIVE"
+    }
+  ]
+}

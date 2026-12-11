@@ -1,0 +1,221 @@
+/* ============================================================================
+ * SANJEH v6.3 Enterprise Fintech Design System — 3-Layer CSS Tokens
+ * Architecture: Layer 1 (Primitive) -> Layer 2 (Semantic) -> Layer 3 (Component)
+ * Modes: Dark-Mode-First ([data-theme="dark"], .dark) + Crisp Light ([data-theme="light"])
+ * ============================================================================ */
+
+:root {
+  /* --------------------------------------------------------------------------
+   * LAYER 1: PRIMITIVES (--raw-*)
+   * -------------------------------------------------------------------------- */
+  --raw-obsidian-950: #060911;
+  --raw-obsidian-900: #0c1220;
+  --raw-obsidian-850: #11192c;
+  --raw-obsidian-800: #17223b;
+
+  --raw-alabaster-50: #f4f6fa;
+  --raw-alabaster-100: #eef2f7;
+  --raw-white: #ffffff;
+
+  --raw-slate-50: #f8fafc;
+  --raw-slate-200: #e2e8f0;
+  --raw-slate-300: #cbd5e1;
+  --raw-slate-400: #94a3b8;
+  --raw-slate-500: #64748b;
+  --raw-slate-600: #475569;
+  --raw-slate-700: #334155;
+  --raw-slate-800: #1e293b;
+  --raw-slate-900: #0b1220;
+
+  /* Semantic Finance Raw Hues */
+  --raw-emerald-500: #10b981;
+  --raw-emerald-700: #047857;
+  --raw-crimson-500: #f43f5e;
+  --raw-crimson-700: #be123c;
+  --raw-amber-500: #f59e0b;
+  --raw-amber-700: #b45309;
+  --raw-sky-400: #38bdf8;
+  --raw-blue-700: #1d4ed8;
+  --raw-ember-500: #ff6b4a;
+  --raw-ember-600: #d94420;
+  --raw-indigo-400: #818cf8;
+
+  /* Typography Stacks */
+  --font-sans-fa: "Dana", "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-numeric: "Dana FaNum", "Inter", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Inter", ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry & Radii */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Glass Blur Scale */
+  --blur-pill: 16px;
+  --blur-glass: 24px;
+  --blur-elevated: 30px;
+
+  /* Motion Scale (animate skill: GPU-only, restrained, zero ease-in) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 260ms;
+
+  /* Z-Index Ladder */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-floating: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+
+  /* --------------------------------------------------------------------------
+   * LAYER 3: COMPONENT DIMENSION TOKENS
+   * -------------------------------------------------------------------------- */
+  --shell-sidebar-w: 240px;
+  --shell-sidebar-collapsed-w: 68px;
+  --shell-header-h: 52px;
+  --provenance-bar-h: 44px;
+  --card-radius: var(--radius-lg);
+  --table-row-h: 42px;
+  --slider-track-h: 6px;
+  --slider-thumb-size: 18px;
+}
+
+/* ============================================================================
+ * LAYER 2: SEMANTIC TOKENS — DARK-MODE-FIRST (DEFAULT)
+ * ============================================================================ */
+:root,
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: var(--raw-obsidian-950);
+  --bg-surface: rgba(12, 18, 32, 0.72);
+  --bg-surface-elevated: rgba(17, 25, 44, 0.90);
+  --bg-surface-subtle: rgba(15, 23, 42, 0.48);
+  --bg-surface-hover: rgba(23, 34, 59, 0.72);
+
+  /* Specular Hairline Borders */
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-specular: rgba(255, 255, 255, 0.12);
+
+  /* Ink Hierarchy */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b9bb4;
+
+  /* Brand Accent (Restrained SANJEH Ember) */
+  --brand-accent: var(--raw-ember-500);
+  --brand-accent-soft: rgba(255, 107, 74, 0.14);
+  --brand-accent-border: rgba(255, 107, 74, 0.34);
+
+  /* Semantic Finance Palette */
+  --finance-profit: var(--raw-emerald-500);
+  --finance-profit-soft: rgba(16, 185, 129, 0.13);
+  --finance-profit-border: rgba(16, 185, 129, 0.30);
+
+  --finance-leakage: var(--raw-crimson-500);
+  --finance-leakage-soft: rgba(244, 63, 94, 0.13);
+  --finance-leakage-border: rgba(244, 63, 94, 0.30);
+
+  --finance-warning: var(--raw-amber-500);
+  --finance-warning-soft: rgba(245, 158, 11, 0.13);
+  --finance-warning-border: rgba(245, 158, 11, 0.30);
+
+  --finance-ai: var(--raw-sky-400);
+  --finance-ai-soft: rgba(56, 189, 248, 0.13);
+  --finance-ai-border: rgba(56, 189, 248, 0.30);
+
+  --finance-neutral: var(--raw-slate-400);
+  --finance-neutral-soft: rgba(148, 163, 184, 0.12);
+  --finance-neutral-border: rgba(148, 163, 184, 0.24);
+
+  /* Elevation & Shadows */
+  --shadow-glass: 0 20px 48px -18px rgba(0, 0, 0, 0.68), 0 2px 10px -2px rgba(0, 0, 0, 0.38);
+  --shadow-elevated: 0 28px 64px -20px rgba(0, 0, 0, 0.78), 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+  --grid-hairline: rgba(148, 163, 184, 0.11);
+  --hover-tooltip-bg: rgba(12, 18, 32, 0.96);
+
+  /* Legacy --sanjeh-* Compatibility Aliases */
+  --sanjeh-canvas: var(--bg-canvas);
+  --sanjeh-surface: var(--bg-surface);
+  --sanjeh-surface-strong: var(--bg-surface-elevated);
+  --sanjeh-surface-subtle: var(--bg-surface-subtle);
+  --sanjeh-border: var(--border-hairline);
+  --sanjeh-border-strong: var(--border-strong);
+  --sanjeh-specular: var(--border-specular);
+  --sanjeh-text: var(--text-primary);
+  --sanjeh-muted: var(--text-muted);
+  --sanjeh-accent: var(--brand-accent);
+  --sanjeh-accent-soft: var(--brand-accent-soft);
+  --sanjeh-amber: var(--finance-warning);
+  --sanjeh-profit: var(--finance-profit);
+  --sanjeh-danger: var(--finance-leakage);
+  --sanjeh-cyan: var(--finance-ai);
+  --sanjeh-shadow: var(--shadow-glass);
+}
+
+/* ============================================================================
+ * LAYER 2: SEMANTIC TOKENS — CRISP LIGHT MODE ([data-theme="light"])
+ * ============================================================================ */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: var(--raw-alabaster-50);
+  --bg-surface: rgba(255, 255, 255, 0.80);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.94);
+  --bg-surface-subtle: rgba(238, 242, 247, 0.72);
+  --bg-surface-hover: rgba(226, 232, 240, 0.65);
+
+  /* Specular Hairline Borders */
+  --border-hairline: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --border-specular: rgba(255, 255, 255, 0.95);
+
+  /* Ink Hierarchy (WCAG >= 4.5:1 on Light Surface) */
+  --text-primary: #0b1220;
+  --text-secondary: #334155;
+  --text-muted: #52627a;
+
+  /* Brand Accent */
+  --brand-accent: var(--raw-ember-600);
+  --brand-accent-soft: rgba(217, 68, 32, 0.11);
+  --brand-accent-border: rgba(217, 68, 32, 0.28);
+
+  /* Semantic Finance Palette (WCAG >= 4.5:1 on Light Glass) */
+  --finance-profit: var(--raw-emerald-700);
+  --finance-profit-soft: rgba(4, 120, 87, 0.10);
+  --finance-profit-border: rgba(4, 120, 87, 0.25);
+
+  --finance-leakage: var(--raw-crimson-700);
+  --finance-leakage-soft: rgba(190, 18, 60, 0.10);
+  --finance-leakage-border: rgba(190, 18, 60, 0.25);
+
+  --finance-warning: var(--raw-amber-700);
+  --finance-warning-soft: rgba(180, 83, 9, 0.10);
+  --finance-warning-border: rgba(180, 83, 9, 0.26);
+
+  --finance-ai: var(--raw-blue-700);
+  --finance-ai-soft: rgba(29, 78, 216, 0.10);
+  --finance-ai-border: rgba(29, 78, 216, 0.24);
+
+  --finance-neutral: var(--raw-slate-600);
+  --finance-neutral-soft: rgba(71, 85, 105, 0.09);
+  --finance-neutral-border: rgba(71, 85, 105, 0.20);
+
+  /* Elevation & Shadows */
+  --shadow-glass: 0 12px 34px -14px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 20px 48px -16px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  --grid-hairline: rgba(15, 23, 42, 0.075);
+  --hover-tooltip-bg: rgba(255, 255, 255, 0.97);
+}

@@ -1,0 +1,46 @@
+# Environment & Secrets
+.env
+.env.local
+**/.env
+**/.env.local
+
+# Raw Data & Heavy Artifacts
+data/raw/
+*.zip
+*.parquet
+*.xlsx
+*.tsv
+artifacts/*.joblib
+artifacts/*.pkl
+artifacts/*.cbm
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Next.js / Wrangler
+**/node_modules/
+**/.next/
+**/out/
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+.wrangler/
+**/.wrangler/
+*.log
+
+# OS & QA Artifacts
+.DS_Store
+Thumbs.db
+catboost_info/
+.playwright-mcp/
+experiments/qa_screenshots/
+experiments/qa_screenshots_v7/
+experiments/qa_screenshots_v7_b/
+.agents/
+like/
+scratch/

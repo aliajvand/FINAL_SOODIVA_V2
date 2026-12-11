@@ -1,0 +1,161 @@
+{
+  "module": "M4",
+  "provider": "deterministic_domain_prior",
+  "rationale_fa": "بر اساس پروفایل SMOOTH (ADI=1.0, CV²=0.454, نرخ صفر=0.0٪) و نقش‌های ستونی تشخیص‌داده‌شده، عملگرهای ضد-نشت Polars انتخاب شدند.",
+  "syntetos_boylan": {
+    "adi": 1.0,
+    "cv2": 0.454,
+    "zero_share": 0.0,
+    "regime": "SMOOTH",
+    "high_zero_30": false,
+    "ultra_sparse_80": false
+  },
+  "operators": [
+    {
+      "name": "same_dow_lag_ewma",
+      "params": {
+        "max_lag": 364
+      },
+      "priority": 1,
+      "label_fa": "وقفه‌های هم‌روز هفته (lag 1/7/14/21/28/364)، میانگین متحرک ۶۰/۹۰ و EWMA ضد-نشت"
+    },
+    {
+      "name": "promo_split_ewma",
+      "params": {},
+      "priority": 2,
+      "label_fa": "تفکیک روند فروش روزهای پروموشن از روزهای عادی با EWMA علیتی"
+    },
+    {
+      "name": "forward_promo_calendar",
+      "params": {},
+      "priority": 3,
+      "label_fa": "تقویم پروموشن آتی شناخته‌شده (۱۵ روز پیش‌رو و فاصله تا پروموشن بعدی)"
+    },
+    {
+      "name": "jalali_lunar_macro_calendar",
+      "params": {},
+      "priority": 4,
+      "label_fa": "تقویم شمسی-قمری (رمضان ۳فازی، نوروز، یلدا، حقوق) + اسپرد و نوسان ارز"
+    },
+    {
+      "name": "b2b_silent_churn_pack",
+      "params": {},
+      "priority": 5,
+      "label_fa": "پکیج سیگنال‌های ریزش خاموش B2B (وقفه/P90، افت عمق سبد، آنتروپی، شیب خرید)"
+    }
+  ],
+  "gate_a_anti_leakage": {
+    "clean_operators_passed": true,
+    "max_past_diff_on_future_perturb": 0.0,
+    "negative_control_leaky_rejected": true,
+    "negative_control_detected_diff": 31091.5148
+  },
+  "gate_b_ablation": {
+    "dummy_val_wape": 0.741,
+    "baseline_val_wape": 0.6938,
+    "blueprint_val_wape": 0.6481,
+    "ablation_gain_pct": 6.59,
+    "beats_dummy": true,
+    "positive_ablation_gain": true,
+    "features_generated": 40,
+    "features_kept": 32,
+    "kept_feature_names": [
+      "lag_1",
+      "roll_mean_7",
+      "ewma_7",
+      "ewma_14",
+      "roll_mean_28",
+      "ewma_28",
+      "roll_mean_60",
+      "ewma_60",
+      "roll_mean_90",
+      "avg_same_dow_6w",
+      "ewma_same_dow_20w",
+      "promo_ewma_10",
+      "total_promo_next_15d",
+      "days_to_next_promo",
+      "days_since_last_promo",
+      "jalali_month",
+      "jalali_day",
+      "days_to_ramadan",
+      "days_to_ramadan_start",
+      "ramadan_phase",
+      "days_to_eid_fitr",
+      "post_eid_trough",
+      "post_eid_trough_days",
+      "is_yalda",
+      "is_muharram_peak",
+      "is_payday_subsidy_window",
+      "dow",
+      "cal_month",
+      "sin_yoy",
+      "cos_yoy",
+      "b2b_spend_slope_30_90",
+      "b2b_yoy_volume_delta"
+    ],
+    "top_permutation_features": [
+      {
+        "feature": "ewma_14",
+        "perm_importance": 2.3296,
+        "kept": true
+      },
+      {
+        "feature": "avg_same_dow_6w",
+        "perm_importance": 2.2518,
+        "kept": true
+      },
+      {
+        "feature": "ewma_7",
+        "perm_importance": 0.8058,
+        "kept": true
+      },
+      {
+        "feature": "ewma_28",
+        "perm_importance": 0.413,
+        "kept": true
+      },
+      {
+        "feature": "promo_ewma_10",
+        "perm_importance": 0.348,
+        "kept": true
+      },
+      {
+        "feature": "ewma_same_dow_20w",
+        "perm_importance": 0.2959,
+        "kept": true
+      },
+      {
+        "feature": "roll_mean_7",
+        "perm_importance": 0.1683,
+        "kept": true
+      },
+      {
+        "feature": "lag_1",
+        "perm_importance": 0.1552,
+        "kept": true
+      },
+      {
+        "feature": "jalali_day",
+        "perm_importance": 0.0772,
+        "kept": true
+      },
+      {
+        "feature": "days_to_next_promo",
+        "perm_importance": 0.0712,
+        "kept": true
+      },
+      {
+        "feature": "ewma_60",
+        "perm_importance": 0.0502,
+        "kept": true
+      },
+      {
+        "feature": "total_promo_next_15d",
+        "perm_importance": 0.0433,
+        "kept": true
+      }
+    ]
+  },
+  "gate_c_frozen": true,
+  "immutable_lookup_keys": []
+}

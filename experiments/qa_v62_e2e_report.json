@@ -1,0 +1,33 @@
+{
+  "optimizer": {
+    "post_optimize_run_status": 200,
+    "init_slider": "12",
+    "changed_slider": "8",
+    "restored_slider": "9",
+    "passed": true
+  },
+  "campaigns": {
+    "init_multiplier": "1",
+    "changed_multiplier": "0.5",
+    "restored_multiplier": "0.6",
+    "passed": true
+  },
+  "topology": {
+    "modes": {
+      "network_churn": 200,
+      "demand_shocks": 200,
+      "price_cannibalization": 200
+    },
+    "passed": true
+  },
+  "isolation": {
+    "network_cluster_isolated": true,
+    "passed": true
+  },
+  "analytics": {
+    "all_rows": 100000,
+    "tehran_rows": 19480,
+    "passed": true
+  },
+  "console_errors": []
+}

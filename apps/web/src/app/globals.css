@@ -1,0 +1,341 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-surface-subtle: var(--bg-surface-subtle);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--brand-accent);
+  --color-profit: var(--finance-profit);
+  --color-leakage: var(--finance-leakage);
+  --color-warning: var(--finance-warning);
+  --color-ai: var(--finance-ai);
+  --color-neutral: var(--finance-neutral);
+
+  --font-sans: var(--font-sans-fa);
+  --font-numeric: var(--font-numeric);
+  --font-mono: var(--font-mono);
+
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+  --ease-drawer: var(--ease-drawer);
+  --ease-spring: var(--ease-spring);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans-fa);
+    letter-spacing: 0;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--finance-ai);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================================
+ * L0 AMBIENT OBSIDIAN / CRISP LIGHT CANVAS (Zero Neon Clutter)
+ * ============================================================================ */
+.aurora-canvas {
+  position: relative;
+  background-color: var(--bg-canvas);
+  isolation: isolate;
+}
+
+.aurora-canvas::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(640px circle at 14% 10%, rgba(56, 189, 248, 0.08), transparent 64%),
+    radial-gradient(560px circle at 88% 16%, rgba(255, 107, 74, 0.07), transparent 62%),
+    radial-gradient(600px circle at 74% 88%, rgba(16, 185, 129, 0.06), transparent 64%);
+}
+
+[data-theme="light"] .aurora-canvas::before {
+  background:
+    radial-gradient(640px circle at 14% 10%, rgba(29, 78, 216, 0.055), transparent 64%),
+    radial-gradient(560px circle at 88% 16%, rgba(217, 68, 32, 0.05), transparent 62%),
+    radial-gradient(600px circle at 74% 88%, rgba(4, 120, 87, 0.045), transparent 64%);
+}
+
+/* ============================================================================
+ * LIQUID GLASS ELEVATION LADDER (L1 - L4)
+ * ============================================================================ */
+.liquid-glass {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 var(--border-specular), var(--shadow-glass);
+  backdrop-filter: blur(var(--blur-glass)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(180%);
+}
+
+.liquid-glass-elevated {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--border-specular), var(--shadow-elevated);
+  backdrop-filter: blur(var(--blur-elevated)) saturate(195%);
+  -webkit-backdrop-filter: blur(var(--blur-elevated)) saturate(195%);
+}
+
+.liquid-pill {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 var(--border-specular);
+  backdrop-filter: blur(var(--blur-pill)) saturate(165%);
+  -webkit-backdrop-filter: blur(var(--blur-pill)) saturate(165%);
+}
+
+.glass-interactive {
+  transition-property: transform, border-color, background-color, box-shadow;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-interactive:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+  }
+}
+
+.glass-interactive:active {
+  transform: scale(0.99);
+}
+
+/* ============================================================================
+ * FINANCIAL TABULAR NUMERALS & RTL ISOLATION
+ * ============================================================================ */
+.tabular-num,
+.font-numeric {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  unicode-bidi: isolate;
+}
+
+/* ============================================================================
+ * PRECISION WHAT-IF RANGE SLIDER (No Raw Hex)
+ * ============================================================================ */
+.sanjeh-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--slider-track-h);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+}
+
+.sanjeh-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  border-radius: var(--radius-pill);
+  background: var(--text-primary);
+  border: 2px solid var(--brand-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.sanjeh-range-slider::-moz-range-thumb {
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  border-radius: var(--radius-pill);
+  background: var(--text-primary);
+  border: 2px solid var(--brand-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sanjeh-range-slider:not(:disabled):hover::-webkit-slider-thumb {
+    transform: scale(1.1);
+  }
+  .sanjeh-range-slider:not(:disabled):hover::-moz-range-thumb {
+    transform: scale(1.1);
+  }
+}
+
+/* ============================================================================
+ * GPU-COMPOSITED SKELETON SHIMMER & DRAWER ENTRANCE
+ * ============================================================================ */
+@keyframes glassShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.glass-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.glass-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  animation: glassShimmer 1.35s var(--ease-in-out) infinite;
+  will-change: transform;
+}
+
+[data-theme="light"] .glass-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes drawerEnterRtl {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sanjeh-drawer-panel {
+  animation: drawerEnterRtl var(--duration-slow) var(--ease-drawer) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-shimmer::after,
+  .orb-breathe,
+  .orb-spin-slow,
+  .orb-spin-reverse,
+  .eq-bar {
+    animation: none !important;
+  }
+
+  .sanjeh-drawer-panel {
+    animation-name: sanjehFadeOnly;
+    animation-duration: var(--duration-fast);
+  }
+
+  .glass-interactive {
+    transition-property: border-color, background-color;
+  }
+}
+
+@keyframes sanjehFadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass-elevated,
+  .liquid-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--bg-canvas) !important;
+  }
+}
+
+/* Slim glass scrollbar for internal panels */
+.glass-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+.glass-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.glass-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.glass-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.30);
+  border-radius: 9999px;
+}
+
+/* Remove Plotly modebar globally */
+.js-plotly-plot .plotly .modebar,
+.modebar-container {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Whisper Siri/Liquid Glass Orb animations */
+@keyframes orbBreath {
+  0%, 100% {
+    transform: scale(0.97);
+    box-shadow: 0 0 36px rgba(255, 107, 74, 0.34), 0 0 72px rgba(56, 189, 248, 0.16), inset 0 0 24px rgba(255, 255, 255, 0.26);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 54px rgba(255, 107, 74, 0.50), 0 0 96px rgba(56, 189, 248, 0.24), inset 0 0 32px rgba(255, 255, 255, 0.38);
+  }
+}
+
+@keyframes orbSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.orb-breathe {
+  animation: orbBreath 3.8s ease-in-out infinite;
+}
+
+.orb-spin-slow {
+  animation: orbSpin 14s linear infinite;
+}
+
+.orb-spin-reverse {
+  animation: orbSpin 9s linear infinite reverse;
+}
+
+.eq-bar {
+  animation: eqBar 1.1s ease-in-out infinite;
+  transform-origin: center bottom;
+}

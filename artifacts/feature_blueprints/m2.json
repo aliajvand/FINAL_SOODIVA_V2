@@ -1,0 +1,194 @@
+{
+  "module": "M2",
+  "provider": "deterministic_domain_prior",
+  "rationale_fa": "بر اساس پروفایل SMOOTH (ADI=1.037, CV²=0.292, نرخ صفر=3.1٪) و نقش‌های ستونی تشخیص‌داده‌شده، عملگرهای ضد-نشت Polars انتخاب شدند.",
+  "syntetos_boylan": {
+    "adi": 1.037,
+    "cv2": 0.292,
+    "zero_share": 0.0311,
+    "regime": "SMOOTH",
+    "high_zero_30": false,
+    "ultra_sparse_80": false
+  },
+  "operators": [
+    {
+      "name": "same_dow_lag_ewma",
+      "params": {
+        "max_lag": 364
+      },
+      "priority": 1,
+      "label_fa": "وقفه‌های هم‌روز هفته (lag 1/7/14/21/28/364)، میانگین متحرک ۶۰/۹۰ و EWMA ضد-نشت"
+    },
+    {
+      "name": "promo_split_ewma",
+      "params": {},
+      "priority": 2,
+      "label_fa": "تفکیک روند فروش روزهای پروموشن از روزهای عادی با EWMA علیتی"
+    },
+    {
+      "name": "forward_promo_calendar",
+      "params": {},
+      "priority": 3,
+      "label_fa": "تقویم پروموشن آتی شناخته‌شده (۱۵ روز پیش‌رو و فاصله تا پروموشن بعدی)"
+    },
+    {
+      "name": "intermittency_dynamics",
+      "params": {},
+      "priority": 4,
+      "label_fa": "پویایی تقاضای متناوب (ADI، CV²، روزهای پس از آخرین فروش، دنباله صفرها)"
+    },
+    {
+      "name": "cross_store_uncensored_anchor",
+      "params": {},
+      "priority": 5,
+      "label_fa": "لنگر همتای بدون کمبود موجودی (Cross-Store Uncensored Anchor) علیتی"
+    },
+    {
+      "name": "jalali_lunar_macro_calendar",
+      "params": {},
+      "priority": 6,
+      "label_fa": "تقویم شمسی-قمری (رمضان ۳فازی، نوروز، یلدا، حقوق) + اسپرد و نوسان ارز"
+    },
+    {
+      "name": "expanding_hierarchical_target_enc",
+      "params": {
+        "m": 12.0
+      },
+      "priority": 7,
+      "label_fa": "کدگذاری هدف سلسله‌مراتبی m-estimate فقط روی Train و ذخیره در جدول تغییرناپذیر"
+    }
+  ],
+  "gate_a_anti_leakage": {
+    "clean_operators_passed": true,
+    "max_past_diff_on_future_perturb": 0.0,
+    "negative_control_leaky_rejected": true,
+    "negative_control_detected_diff": 3331.7882
+  },
+  "gate_b_ablation": {
+    "dummy_val_wape": 0.6873,
+    "baseline_val_wape": 0.3833,
+    "blueprint_val_wape": 0.3139,
+    "ablation_gain_pct": 18.1,
+    "beats_dummy": true,
+    "positive_ablation_gain": true,
+    "features_generated": 52,
+    "features_kept": 47,
+    "kept_feature_names": [
+      "lag_1",
+      "lag_7",
+      "lag_21",
+      "lag_28",
+      "roll_mean_7",
+      "ewma_7",
+      "roll_mean_14",
+      "ewma_14",
+      "roll_mean_60",
+      "ewma_60",
+      "roll_mean_90",
+      "ewma_90",
+      "roll_std_7",
+      "roll_std_28",
+      "avg_same_dow_6w",
+      "trend_ewma_7_60",
+      "promo_ewma_10",
+      "nonpromo_ewma_14",
+      "total_promo_next_15d",
+      "days_to_next_promo",
+      "days_since_last_promo",
+      "has_sale_30d",
+      "days_since_last_sale",
+      "rolling_adi_28",
+      "rolling_cv2_28",
+      "zero_sales_streak_len",
+      "cross_store_uncensored_anchor",
+      "jalali_month",
+      "jalali_day",
+      "days_to_nowruz",
+      "days_to_ramadan",
+      "days_to_ramadan_start",
+      "ramadan_phase",
+      "days_to_eid_fitr",
+      "post_eid_trough",
+      "post_eid_trough_days",
+      "is_yalda",
+      "is_muharram_peak",
+      "is_payday_subsidy_window",
+      "ramadan_phase_x_temp",
+      "dow",
+      "cal_month",
+      "sin_yoy",
+      "cos_yoy",
+      "te_product_id",
+      "te_store_id",
+      "te_store_id_x_product_id"
+    ],
+    "top_permutation_features": [
+      {
+        "feature": "te_store_id_x_product_id",
+        "perm_importance": 0.1228,
+        "kept": true
+      },
+      {
+        "feature": "cross_store_uncensored_anchor",
+        "perm_importance": 0.0652,
+        "kept": true
+      },
+      {
+        "feature": "ewma_7",
+        "perm_importance": 0.0258,
+        "kept": true
+      },
+      {
+        "feature": "ewma_14",
+        "perm_importance": 0.0242,
+        "kept": true
+      },
+      {
+        "feature": "roll_mean_7",
+        "perm_importance": 0.023,
+        "kept": true
+      },
+      {
+        "feature": "promo_ewma_10",
+        "perm_importance": 0.0183,
+        "kept": true
+      },
+      {
+        "feature": "dow",
+        "perm_importance": 0.0093,
+        "kept": true
+      },
+      {
+        "feature": "lag_1",
+        "perm_importance": 0.0084,
+        "kept": true
+      },
+      {
+        "feature": "te_store_id",
+        "perm_importance": 0.0082,
+        "kept": true
+      },
+      {
+        "feature": "te_product_id",
+        "perm_importance": 0.0072,
+        "kept": true
+      },
+      {
+        "feature": "trend_ewma_7_60",
+        "perm_importance": 0.004,
+        "kept": true
+      },
+      {
+        "feature": "lag_7",
+        "perm_importance": 0.0035,
+        "kept": true
+      }
+    ]
+  },
+  "gate_c_frozen": true,
+  "immutable_lookup_keys": [
+    "product_id",
+    "store_id",
+    "store_id_x_product_id"
+  ]
+}

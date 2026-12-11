@@ -1,0 +1,1723 @@
+{
+  "model_key": "M4",
+  "dataset_source": "dunnhumby/dunnhumby.parquet",
+  "dataset_dna": {
+    "dataset_name": "dunnhumby",
+    "row_count": 2451434,
+    "col_count": 12,
+    "entity_cardinality": 2500,
+    "intermittency_rate": 0.0,
+    "target_skewness": 16.294,
+    "has_stockout_signal": false,
+    "has_macro_signal": false,
+    "has_promo_signal": true,
+    "scale_tier": "ENTERPRISE_DENSE",
+    "recommended_pool": [
+      "LightGBM",
+      "CatBoost",
+      "XGBoost",
+      "Weighted-Ensemble"
+    ]
+  },
+  "champion_model": "ValueWeighted-XGBoost",
+  "tournament": [
+    {
+      "module": "M4",
+      "model_family": "XGBoost-Survival-AFT",
+      "metric_name": "roc_auc",
+      "val_metric": 0.745,
+      "test_metric": 0.8091,
+      "higher_is_better": true,
+      "train_time_s": 1.271,
+      "selected_champion": false,
+      "params": {
+        "aft_loss_distribution": "normal",
+        "rounds": 140
+      }
+    },
+    {
+      "module": "M4",
+      "model_family": "PyMC-ParetoNBD-Prior",
+      "metric_name": "roc_auc",
+      "val_metric": 0.7104,
+      "test_metric": 0.7378,
+      "higher_is_better": true,
+      "train_time_s": 0.5,
+      "selected_champion": false,
+      "params": {
+        "fit_method": "map",
+        "pymc_active": true
+      }
+    },
+    {
+      "module": "M4",
+      "model_family": "ValueWeighted-LightGBM-Optuna",
+      "metric_name": "roc_auc",
+      "val_metric": 0.8037,
+      "test_metric": 0.8372,
+      "higher_is_better": true,
+      "train_time_s": 2.978,
+      "selected_champion": false,
+      "params": {
+        "n_estimators": 172,
+        "learning_rate": 0.020502135295603012,
+        "num_leaves": 12,
+        "min_child_samples": 64,
+        "subsample": 0.7863890037284231,
+        "colsample_bytree": 0.7228072850495105,
+        "reg_lambda": 16.84891078916997,
+        "seeds": 2
+      }
+    },
+    {
+      "module": "M4",
+      "model_family": "ValueWeighted-XGBoost",
+      "metric_name": "roc_auc",
+      "val_metric": 0.8055,
+      "test_metric": 0.8342,
+      "higher_is_better": true,
+      "train_time_s": 1.071,
+      "selected_champion": true,
+      "params": {
+        "max_depth": 3,
+        "n_estimators": 180
+      }
+    },
+    {
+      "module": "M4",
+      "model_family": "ValueWeighted-CatBoost",
+      "metric_name": "roc_auc",
+      "val_metric": 0.8008,
+      "test_metric": 0.8362,
+      "higher_is_better": true,
+      "train_time_s": 3.072,
+      "selected_champion": false,
+      "params": {
+        "depth": 5,
+        "iterations": 160
+      }
+    },
+    {
+      "module": "M4",
+      "model_family": "Survival-Logit-Spline",
+      "metric_name": "roc_auc",
+      "val_metric": 0.7981,
+      "test_metric": 0.8324,
+      "higher_is_better": true,
+      "train_time_s": 0.313,
+      "selected_champion": false,
+      "params": {
+        "C": 0.15
+      }
+    },
+    {
+      "module": "M4",
+      "model_family": "PyTorch-Tabular-ResNet-MLP",
+      "metric_name": "roc_auc",
+      "val_metric": 0.7961,
+      "test_metric": 0.8094,
+      "higher_is_better": true,
+      "train_time_s": 6.466,
+      "selected_champion": false,
+      "params": {
+        "hidden": 64
+      }
+    },
+    {
+      "module": "M4",
+      "model_family": "ValueWeighted-Ensemble",
+      "metric_name": "roc_auc",
+      "val_metric": 0.8051,
+      "test_metric": 0.835,
+      "higher_is_better": true,
+      "train_time_s": 13.9,
+      "selected_champion": false,
+      "params": {
+        "weights": {
+          "ValueWeighted-LightGBM-Optuna": 0.3,
+          "ValueWeighted-XGBoost": 0.3,
+          "ValueWeighted-CatBoost": 0.25,
+          "Survival-Logit-Spline": 0.05,
+          "PyTorch-Tabular-ResNet-MLP": 0.1
+        }
+      }
+    },
+    {
+      "module": "M4",
+      "model_family": "RankAvg-Meta-Stacker",
+      "metric_name": "roc_auc",
+      "val_metric": 0.8052,
+      "test_metric": 0.8365,
+      "higher_is_better": true,
+      "train_time_s": 13.9,
+      "selected_champion": false,
+      "params": {
+        "weights": {
+          "ValueWeighted-LightGBM-Optuna": 0.3,
+          "ValueWeighted-XGBoost": 0.3,
+          "ValueWeighted-CatBoost": 0.25,
+          "Survival-Logit-Spline": 0.05,
+          "PyTorch-Tabular-ResNet-MLP": 0.1
+        },
+        "rank_avg": true
+      }
+    }
+  ],
+  "walk_forward": {
+    "n_cutoffs": 9,
+    "n_retrains": 2,
+    "eval_stride": 10,
+    "horizon": 60,
+    "median_metric": 0.8098,
+    "p90_metric": 0.7983,
+    "key_season_metric": 0.8098,
+    "composite_score": 0.8063,
+    "pooled_metric": 0.8136,
+    "cutoff_std": 0.0133,
+    "win_rate_vs_baseline": 1.0,
+    "n_eff": 1.5,
+    "paired_z_vs_baseline": 10.312,
+    "significant_vs_baseline": true,
+    "cutoff_values_sample": [
+      "541",
+      "548",
+      "560",
+      "569",
+      "581",
+      "590",
+      "602",
+      "611",
+      "614"
+    ],
+    "cutoff_metrics_sample": [
+      0.8055,
+      0.7937,
+      0.8097,
+      0.8125,
+      0.8098,
+      0.7995,
+      0.8267,
+      0.8307,
+      0.8342
+    ]
+  },
+  "evaluation_metadata": {
+    "granularity": "household x cutoff_slice (~2,000 B2B households per slice)",
+    "forecast_horizon": "60 days after 7-day embargo (D+7..D+67) + 30d blind vault",
+    "horizon_units": 60,
+    "granular_metric_name": "roc_auc",
+    "granular_metric_value": 0.8342,
+    "aggregate_metric_name": "wf_median_auc",
+    "aggregate_metric_value": 0.8098,
+    "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+  },
+  "metrics": {
+    "roc_auc": 0.8342,
+    "wf_median_auc": 0.8098,
+    "pr_auc": 0.3544,
+    "brier_score": 0.0728,
+    "calibration_ece": 0.0126,
+    "blind_30d_roc_auc": 0.7958,
+    "blind_30d_ece": 0.0916,
+    "value_weighted_recall_top20": 0.3468,
+    "v3_2_baseline_roc_auc": 0.78,
+    "v4_0_baseline_roc_auc": 0.7416,
+    "embargo_days": 7,
+    "train_slices": 7,
+    "yoy_seasonal_adjusted": true,
+    "pymc_marketing_used": true,
+    "survival_aft_used": true,
+    "causal_hmm_used": true,
+    "critical_count": 0,
+    "high_risk_count": 11,
+    "shap_top_k_limit": 200,
+    "shap_rows_explained": 200,
+    "champion_model": "ValueWeighted-XGBoost"
+  },
+  "global_shap_importance": [
+    {
+      "feature": "aft_hazard_risk",
+      "label_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+      "importance": 0.3938
+    },
+    {
+      "feature": "weekly_consistency_90d",
+      "label_fa": "weekly_consistency_90d",
+      "importance": 0.2861
+    },
+    {
+      "feature": "weibull_hazard",
+      "label_fa": "نرخ خطر وایبول وقفه خرید",
+      "importance": 0.1853
+    },
+    {
+      "feature": "orders_30d",
+      "label_fa": "تعداد سفارش در ۳۰ روز اخیر",
+      "importance": 0.1755
+    },
+    {
+      "feature": "freq_per_30d",
+      "label_fa": "freq_per_30d",
+      "importance": 0.11
+    },
+    {
+      "feature": "gap_cv",
+      "label_fa": "gap_cv",
+      "importance": 0.1031
+    },
+    {
+      "feature": "expected_clv_pymc",
+      "label_fa": "ارزش عمر مورد انتظار (Gamma-Gamma CLV)",
+      "importance": 0.1003
+    },
+    {
+      "feature": "spend_ratio_90_180",
+      "label_fa": "افت روند میان‌مدت ۹۰ به ۱۸۰ روز",
+      "importance": 0.094
+    },
+    {
+      "feature": "cat_cosine_30_180",
+      "label_fa": "cat_cosine_30_180",
+      "importance": 0.0861
+    },
+    {
+      "feature": "orders_180d",
+      "label_fa": "orders_180d",
+      "importance": 0.0836
+    },
+    {
+      "feature": "tx_over_T",
+      "label_fa": "tx_over_T",
+      "importance": 0.0588
+    },
+    {
+      "feature": "p_alive_pymc",
+      "label_fa": "احتمال بقاء مشتری (PyMC Pareto/NBD)",
+      "importance": 0.0485
+    },
+    {
+      "feature": "days_since_last_anchor",
+      "label_fa": "فاصله زمانی از آخرین خرید کالای لنگر",
+      "importance": 0.0467
+    },
+    {
+      "feature": "gap_accel",
+      "label_fa": "شتاب افزایش فاصله بین سفارش‌های اخیر",
+      "importance": 0.044
+    },
+    {
+      "feature": "spend_14_60_ratio",
+      "label_fa": "spend_14_60_ratio",
+      "importance": 0.0433
+    },
+    {
+      "feature": "yoy_volume_delta",
+      "label_fa": "تغییر حجم خرید تعدیل‌شده سالانه (YoY)",
+      "importance": 0.0422
+    },
+    {
+      "feature": "recency_days",
+      "label_fa": "تعداد روزهای از آخرین خرید",
+      "importance": 0.0347
+    },
+    {
+      "feature": "recency_over_p50_gap",
+      "label_fa": "نسبت وقفه فعلی به میانه فاصله سفارش",
+      "importance": 0.033
+    },
+    {
+      "feature": "category_entropy_decay",
+      "label_fa": "افت تنوع دسته‌ای سبد خرید",
+      "importance": 0.0296
+    },
+    {
+      "feature": "prob_zero_60d",
+      "label_fa": "احتمال توقف ۶۰ روزه پواسون",
+      "importance": 0.0244
+    },
+    {
+      "feature": "gap_3_over_8",
+      "label_fa": "gap_3_over_8",
+      "importance": 0.0219
+    },
+    {
+      "feature": "hmm_expected_z",
+      "label_fa": "شاخص سطح فعالیت پنهان (Causal HMM)",
+      "importance": 0.0214
+    },
+    {
+      "feature": "basket_val_trend_30_90",
+      "label_fa": "basket_val_trend_30_90",
+      "importance": 0.0193
+    },
+    {
+      "feature": "sp_trend_30_p30",
+      "label_fa": "sp_trend_30_p30",
+      "importance": 0.0175
+    },
+    {
+      "feature": "recency_over_p90_gap",
+      "label_fa": "نسبت وقفه فعلی به فاصله سفارش P90",
+      "importance": 0.0166
+    },
+    {
+      "feature": "recency_over_ewma_gap3",
+      "label_fa": "recency_over_ewma_gap3",
+      "importance": 0.0149
+    },
+    {
+      "feature": "fill_rate_trend",
+      "label_fa": "روند تکمیل سبد سفارش",
+      "importance": 0.0128
+    },
+    {
+      "feature": "hmm_p_dormant",
+      "label_fa": "احتمال وضعیت خاموش/رکود (Causal HMM)",
+      "importance": 0.0125
+    },
+    {
+      "feature": "basket_depth_ratio_30_90",
+      "label_fa": "کاهش عمق سبد ۳۰ روزه به ۹۰ روزه",
+      "importance": 0.012
+    },
+    {
+      "feature": "active_weeks_slope",
+      "label_fa": "active_weeks_slope",
+      "importance": 0.0109
+    },
+    {
+      "feature": "hmm_p_active",
+      "label_fa": "احتمال وضعیت فعال پایدار (Causal HMM)",
+      "importance": 0.0107
+    },
+    {
+      "feature": "spend_trend_slope",
+      "label_fa": "شیب نزولی روند خرید ۶ دوره اخیر",
+      "importance": 0.0106
+    },
+    {
+      "feature": "disc_share_delta_30_90",
+      "label_fa": "disc_share_delta_30_90",
+      "importance": 0.0102
+    },
+    {
+      "feature": "anchor_sku_drop_velocity",
+      "label_fa": "سرعت حذف کالاهای لنگر از سبد",
+      "importance": 0.0096
+    },
+    {
+      "feature": "ord_trend_30_p30",
+      "label_fa": "ord_trend_30_p30",
+      "importance": 0.0076
+    },
+    {
+      "feature": "store_hhi",
+      "label_fa": "store_hhi",
+      "importance": 0.0053
+    },
+    {
+      "feature": "orders_slope_30_90",
+      "label_fa": "افت نرخ تکرار سفارش ۳۰ به ۹۰ روز",
+      "importance": 0.0046
+    },
+    {
+      "feature": "orders_90d",
+      "label_fa": "تعداد سفارش در ۹۰ روز اخیر",
+      "importance": 0.0036
+    },
+    {
+      "feature": "orders_60_180_ratio",
+      "label_fa": "orders_60_180_ratio",
+      "importance": 0.0034
+    },
+    {
+      "feature": "spend_ratio_30_90",
+      "label_fa": "افت حجم خرید واقعی ۳۰ به ۹۰ روز",
+      "importance": 0.003
+    },
+    {
+      "feature": "active_days_ratio_30_90",
+      "label_fa": "active_days_ratio_30_90",
+      "importance": 0.0026
+    },
+    {
+      "feature": "spend_30_180_ratio",
+      "label_fa": "spend_30_180_ratio",
+      "importance": 0.0023
+    },
+    {
+      "feature": "lambda_missed",
+      "label_fa": "تعداد سفارش‌های ازدست‌رفته مورد انتظار",
+      "importance": 0.0015
+    },
+    {
+      "feature": "rec_over_mean",
+      "label_fa": "نسبت وقفه فعلی به میانگین فاصله سفارش",
+      "importance": 0.0007
+    },
+    {
+      "feature": "cherry_picking_ratio",
+      "label_fa": "نسبت شکار تخفیف (Cherry-Picking)",
+      "importance": 0.0006
+    },
+    {
+      "feature": "active_14d",
+      "label_fa": "active_14d",
+      "importance": 0.0
+    },
+    {
+      "feature": "zero_order_21d",
+      "label_fa": "توقف سفارش در ۲۱ روز اخیر",
+      "importance": 0.0
+    }
+  ],
+  "alerts": [
+    {
+      "node_id": "SHP-1310",
+      "node_name": "هایپرپخش فارس #410",
+      "region": "فارس و جنوب",
+      "territory_manager": "امیرحسین رضایی",
+      "risk_score": 51.1,
+      "risk_tier": "HIGH",
+      "p_alive": 0.998,
+      "aft_survival_days": 166.2,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 63,
+      "expected_clv_at_risk": 13499453.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-7012",
+          "sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+          "source_product_id": 1020466
+        },
+        {
+          "sku_id": "SKU-6013",
+          "sku_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+          "source_product_id": 997796
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.421
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.291
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.194
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1613",
+      "node_name": "هایپرپخش غرب #713",
+      "region": "غرب مرکزی",
+      "territory_manager": "سارا نوری",
+      "risk_score": 49.4,
+      "risk_tier": "HIGH",
+      "p_alive": 0.998,
+      "aft_survival_days": 152.1,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 74,
+      "expected_clv_at_risk": 22971209.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-7011",
+          "sku_name": "نوشابه گازدار ۱.۵ لیتری",
+          "source_product_id": 5569845
+        },
+        {
+          "sku_id": "SKU-7011",
+          "sku_name": "نوشابه گازدار ۱.۵ لیتری",
+          "source_product_id": 912681
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.404
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.288
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.199
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1651",
+      "node_name": "هایپرپخش اصفهان #751",
+      "region": "اصفهان و مرکز",
+      "territory_manager": "الهام شریفی",
+      "risk_score": 49.4,
+      "risk_tier": "HIGH",
+      "p_alive": 0.995,
+      "aft_survival_days": 153.4,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 83,
+      "expected_clv_at_risk": 31636585.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4022",
+          "sku_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+          "source_product_id": 9837349
+        },
+        {
+          "sku_id": "SKU-4023",
+          "sku_name": "برنج طارم هاشمی ۵ کیلویی",
+          "source_product_id": 1125278
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.405
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.289
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.194
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2706",
+      "node_name": "هایپرپخش خراسان #906",
+      "region": "خراسان و شرق",
+      "territory_manager": "رضا فرهادی",
+      "risk_score": 49.2,
+      "risk_tier": "HIGH",
+      "p_alive": 0.996,
+      "aft_survival_days": 168.7,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 79,
+      "expected_clv_at_risk": 17877738.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-5011",
+          "sku_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+          "source_product_id": 8249559
+        },
+        {
+          "sku_id": "SKU-6013",
+          "sku_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+          "source_product_id": 914240
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.415
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.286
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.203
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1774",
+      "node_name": "هایپرپخش تهران #874",
+      "region": "تهران بزرگ",
+      "territory_manager": "مهدی کریمی",
+      "risk_score": 48.5,
+      "risk_tier": "HIGH",
+      "p_alive": 0.989,
+      "aft_survival_days": 192.0,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 84,
+      "expected_clv_at_risk": 60836331.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-7013",
+          "sku_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+          "source_product_id": 948119
+        },
+        {
+          "sku_id": "SKU-4022",
+          "sku_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+          "source_product_id": 832513
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.396
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.298
+        },
+        {
+          "feature": "orders_30d",
+          "driver_fa": "تعداد سفارش در ۳۰ روز اخیر",
+          "impact": 0.197
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2273",
+      "node_name": "هایپرپخش غرب #473",
+      "region": "غرب مرکزی",
+      "territory_manager": "سارا نوری",
+      "risk_score": 47.8,
+      "risk_tier": "HIGH",
+      "p_alive": 1.0,
+      "aft_survival_days": 104.1,
+      "basket_depth_delta_pct": -5.3,
+      "recency_days": 18,
+      "expected_clv_at_risk": 19649494.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری"
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.539
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.341
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.261
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1299",
+      "node_name": "هایپرپخش آذربایجان #399",
+      "region": "آذربایجان و شمال‌غرب",
+      "territory_manager": "نگار محمدی",
+      "risk_score": 47.7,
+      "risk_tier": "HIGH",
+      "p_alive": 0.996,
+      "aft_survival_days": 171.1,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 73,
+      "expected_clv_at_risk": 9346341.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4022",
+          "sku_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+          "source_product_id": 886033
+        },
+        {
+          "sku_id": "SKU-5012",
+          "sku_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+          "source_product_id": 975724
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.406
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.296
+        },
+        {
+          "feature": "orders_30d",
+          "driver_fa": "تعداد سفارش در ۳۰ روز اخیر",
+          "impact": 0.198
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2309",
+      "node_name": "هایپرپخش غرب #509",
+      "region": "غرب مرکزی",
+      "territory_manager": "سارا نوری",
+      "risk_score": 47.5,
+      "risk_tier": "HIGH",
+      "p_alive": 0.998,
+      "aft_survival_days": 155.8,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 64,
+      "expected_clv_at_risk": 13298369.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-5013",
+          "sku_name": "نرم‌کننده حوله و لباس ۲ لیتری",
+          "source_product_id": 872645
+        },
+        {
+          "sku_id": "SKU-5011",
+          "sku_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+          "source_product_id": 866211
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.406
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.292
+        },
+        {
+          "feature": "orders_30d",
+          "driver_fa": "تعداد سفارش در ۳۰ روز اخیر",
+          "impact": 0.188
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1682",
+      "node_name": "هایپرپخش فارس #782",
+      "region": "فارس و جنوب",
+      "territory_manager": "امیرحسین رضایی",
+      "risk_score": 45.5,
+      "risk_tier": "HIGH",
+      "p_alive": 0.0,
+      "aft_survival_days": 97.3,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 45,
+      "expected_clv_at_risk": 242207324.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-7012",
+          "sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+          "source_product_id": 6534178
+        },
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+          "source_product_id": 397896
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.776
+        },
+        {
+          "feature": "orders_30d",
+          "driver_fa": "تعداد سفارش در ۳۰ روز اخیر",
+          "impact": 0.192
+        },
+        {
+          "feature": "p_alive_pymc",
+          "driver_fa": "احتمال بقاء مشتری (PyMC Pareto/NBD)",
+          "impact": 0.181
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1902",
+      "node_name": "هایپرپخش خراسان #102",
+      "region": "خراسان و شرق",
+      "territory_manager": "رضا فرهادی",
+      "risk_score": 45.3,
+      "risk_tier": "HIGH",
+      "p_alive": 1.0,
+      "aft_survival_days": 104.8,
+      "basket_depth_delta_pct": -20.0,
+      "recency_days": 8,
+      "expected_clv_at_risk": 9698760.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری"
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.515
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.356
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.22
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1872",
+      "node_name": "هایپرپخش خراسان #972",
+      "region": "خراسان و شرق",
+      "territory_manager": "رضا فرهادی",
+      "risk_score": 45.0,
+      "risk_tier": "HIGH",
+      "p_alive": 0.999,
+      "aft_survival_days": 144.1,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 44,
+      "expected_clv_at_risk": 30547129.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-7012",
+          "sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+          "source_product_id": 937210
+        },
+        {
+          "sku_id": "SKU-6012",
+          "sku_name": "ماست سون پرچرب ۱.۵ کیلویی",
+          "source_product_id": 16729363
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.378
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.281
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.205
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2682",
+      "node_name": "هایپرپخش خراسان #882",
+      "region": "خراسان و شرق",
+      "territory_manager": "رضا فرهادی",
+      "risk_score": 44.4,
+      "risk_tier": "WATCH",
+      "p_alive": 0.999,
+      "aft_survival_days": 132.9,
+      "basket_depth_delta_pct": -75.0,
+      "recency_days": 26,
+      "expected_clv_at_risk": 10469686.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-7013",
+          "sku_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+          "source_product_id": 1029743
+        },
+        {
+          "sku_id": "SKU-4022",
+          "sku_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+          "source_product_id": 918733
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.349
+        },
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.342
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.234
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2176",
+      "node_name": "هایپرپخش تهران #376",
+      "region": "تهران بزرگ",
+      "territory_manager": "مهدی کریمی",
+      "risk_score": 44.4,
+      "risk_tier": "WATCH",
+      "p_alive": 1.0,
+      "aft_survival_days": 121.5,
+      "basket_depth_delta_pct": -50.0,
+      "recency_days": 23,
+      "expected_clv_at_risk": 15718260.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری"
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.432
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.331
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.275
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2655",
+      "node_name": "هایپرپخش آذربایجان #855",
+      "region": "آذربایجان و شمال‌غرب",
+      "territory_manager": "نگار محمدی",
+      "risk_score": 44.4,
+      "risk_tier": "WATCH",
+      "p_alive": 0.996,
+      "aft_survival_days": 112.9,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 40,
+      "expected_clv_at_risk": 54070321.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-5011",
+          "sku_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+          "source_product_id": 844179
+        },
+        {
+          "sku_id": "SKU-6011",
+          "sku_name": "شیر کم‌چرب بطری ۱ لیتری",
+          "source_product_id": 9245106
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.567
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.263
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.198
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2441",
+      "node_name": "هایپرپخش غرب #641",
+      "region": "غرب مرکزی",
+      "territory_manager": "سارا نوری",
+      "risk_score": 44.0,
+      "risk_tier": "WATCH",
+      "p_alive": 0.997,
+      "aft_survival_days": 188.9,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 66,
+      "expected_clv_at_risk": 6926234.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+          "source_product_id": 15452904
+        },
+        {
+          "sku_id": "SKU-5012",
+          "sku_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+          "source_product_id": 956200
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.377
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.328
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.211
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2276",
+      "node_name": "هایپرپخش فارس #476",
+      "region": "فارس و جنوب",
+      "territory_manager": "امیرحسین رضایی",
+      "risk_score": 44.0,
+      "risk_tier": "WATCH",
+      "p_alive": 0.993,
+      "aft_survival_days": 160.0,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 63,
+      "expected_clv_at_risk": 43653829.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-5011",
+          "sku_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+          "source_product_id": 1049535
+        },
+        {
+          "sku_id": "SKU-5011",
+          "sku_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+          "source_product_id": 1015875
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.407
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.281
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.183
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-3150",
+      "node_name": "هایپرپخش خراسان #450",
+      "region": "خراسان و شرق",
+      "territory_manager": "رضا فرهادی",
+      "risk_score": 43.5,
+      "risk_tier": "WATCH",
+      "p_alive": 0.999,
+      "aft_survival_days": 111.2,
+      "basket_depth_delta_pct": -8.3,
+      "recency_days": 23,
+      "expected_clv_at_risk": 7518189.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری"
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.513
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.334
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.252
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1683",
+      "node_name": "هایپرپخش آذربایجان #783",
+      "region": "آذربایجان و شمال‌غرب",
+      "territory_manager": "نگار محمدی",
+      "risk_score": 43.2,
+      "risk_tier": "WATCH",
+      "p_alive": 1.0,
+      "aft_survival_days": 109.1,
+      "basket_depth_delta_pct": -14.3,
+      "recency_days": 17,
+      "expected_clv_at_risk": 4268346.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری"
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.532
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.335
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.291
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2355",
+      "node_name": "هایپرپخش آذربایجان #555",
+      "region": "آذربایجان و شمال‌غرب",
+      "territory_manager": "نگار محمدی",
+      "risk_score": 43.0,
+      "risk_tier": "WATCH",
+      "p_alive": 1.0,
+      "aft_survival_days": 104.2,
+      "basket_depth_delta_pct": -6.7,
+      "recency_days": 8,
+      "expected_clv_at_risk": 23126115.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری"
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.533
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.357
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.239
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2934",
+      "node_name": "هایپرپخش خراسان #234",
+      "region": "خراسان و شرق",
+      "territory_manager": "رضا فرهادی",
+      "risk_score": 42.9,
+      "risk_tier": "WATCH",
+      "p_alive": 0.996,
+      "aft_survival_days": 163.8,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 65,
+      "expected_clv_at_risk": 13343055.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-7011",
+          "sku_name": "نوشابه گازدار ۱.۵ لیتری",
+          "source_product_id": 896613
+        },
+        {
+          "sku_id": "SKU-5012",
+          "sku_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+          "source_product_id": 1041688
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.39
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.294
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.188
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1373",
+      "node_name": "هایپرپخش غرب #473",
+      "region": "غرب مرکزی",
+      "territory_manager": "سارا نوری",
+      "risk_score": 42.6,
+      "risk_tier": "WATCH",
+      "p_alive": 0.998,
+      "aft_survival_days": 149.0,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 51,
+      "expected_clv_at_risk": 8671373.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4023",
+          "sku_name": "برنج طارم هاشمی ۵ کیلویی",
+          "source_product_id": 947858
+        },
+        {
+          "sku_id": "SKU-5013",
+          "sku_name": "نرم‌کننده حوله و لباس ۲ لیتری",
+          "source_product_id": 6533813
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.362
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.287
+        },
+        {
+          "feature": "freq_per_30d",
+          "driver_fa": "freq_per_30d",
+          "impact": 0.208
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2416",
+      "node_name": "هایپرپخش تهران #616",
+      "region": "تهران بزرگ",
+      "territory_manager": "مهدی کریمی",
+      "risk_score": 42.5,
+      "risk_tier": "WATCH",
+      "p_alive": 1.0,
+      "aft_survival_days": 91.1,
+      "basket_depth_delta_pct": -12.5,
+      "recency_days": 8,
+      "expected_clv_at_risk": 14901143.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری"
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.535
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.34
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.266
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1499",
+      "node_name": "هایپرپخش غرب #599",
+      "region": "غرب مرکزی",
+      "territory_manager": "سارا نوری",
+      "risk_score": 42.5,
+      "risk_tier": "WATCH",
+      "p_alive": 0.191,
+      "aft_survival_days": 118.2,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 70,
+      "expected_clv_at_risk": 11091303.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-7013",
+          "sku_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+          "source_product_id": 9676835
+        },
+        {
+          "sku_id": "SKU-6012",
+          "sku_name": "ماست سون پرچرب ۱.۵ کیلویی",
+          "source_product_id": 10307179
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.463
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.228
+        },
+        {
+          "feature": "orders_30d",
+          "driver_fa": "تعداد سفارش در ۳۰ روز اخیر",
+          "impact": 0.181
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2342",
+      "node_name": "هایپرپخش فارس #542",
+      "region": "فارس و جنوب",
+      "territory_manager": "امیرحسین رضایی",
+      "risk_score": 41.9,
+      "risk_tier": "WATCH",
+      "p_alive": 0.998,
+      "aft_survival_days": 204.5,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 60,
+      "expected_clv_at_risk": 40842331.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-7012",
+          "sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+          "source_product_id": 6534178
+        },
+        {
+          "sku_id": "SKU-6013",
+          "sku_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+          "source_product_id": 1024760
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.392
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.275
+        },
+        {
+          "feature": "orders_30d",
+          "driver_fa": "تعداد سفارش در ۳۰ روز اخیر",
+          "impact": 0.209
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2688",
+      "node_name": "هایپرپخش خراسان #888",
+      "region": "خراسان و شرق",
+      "territory_manager": "رضا فرهادی",
+      "risk_score": 41.8,
+      "risk_tier": "WATCH",
+      "p_alive": 0.801,
+      "aft_survival_days": 186.7,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 84,
+      "expected_clv_at_risk": 21932392.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-7012",
+          "sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+          "source_product_id": 6534178
+        },
+        {
+          "sku_id": "SKU-6011",
+          "sku_name": "شیر کم‌چرب بطری ۱ لیتری",
+          "source_product_id": 5569230
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.381
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.25
+        },
+        {
+          "feature": "orders_30d",
+          "driver_fa": "تعداد سفارش در ۳۰ روز اخیر",
+          "impact": 0.192
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1819",
+      "node_name": "هایپرپخش اصفهان #919",
+      "region": "اصفهان و مرکز",
+      "territory_manager": "الهام شریفی",
+      "risk_score": 41.8,
+      "risk_tier": "WATCH",
+      "p_alive": 0.999,
+      "aft_survival_days": 164.0,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 36,
+      "expected_clv_at_risk": 23681603.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4022",
+          "sku_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+          "source_product_id": 13115917
+        },
+        {
+          "sku_id": "SKU-7012",
+          "sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+          "source_product_id": 923746
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.399
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.288
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.237
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2561",
+      "node_name": "هایپرپخش غرب #761",
+      "region": "غرب مرکزی",
+      "territory_manager": "سارا نوری",
+      "risk_score": 41.8,
+      "risk_tier": "WATCH",
+      "p_alive": 1.0,
+      "aft_survival_days": 106.9,
+      "basket_depth_delta_pct": -3.0,
+      "recency_days": 3,
+      "expected_clv_at_risk": 45020140.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری"
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.524
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.337
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.269
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-2521",
+      "node_name": "هایپرپخش اصفهان #721",
+      "region": "اصفهان و مرکز",
+      "territory_manager": "الهام شریفی",
+      "risk_score": 41.5,
+      "risk_tier": "WATCH",
+      "p_alive": 0.994,
+      "aft_survival_days": 112.5,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 38,
+      "expected_clv_at_risk": 39269604.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-6011",
+          "sku_name": "شیر کم‌چرب بطری ۱ لیتری",
+          "source_product_id": 1134678
+        },
+        {
+          "sku_id": "SKU-6013",
+          "sku_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+          "source_product_id": 13158500
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.552
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.253
+        },
+        {
+          "feature": "weibull_hazard",
+          "driver_fa": "نرخ خطر وایبول وقفه خرید",
+          "impact": 0.195
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-1860",
+      "node_name": "هایپرپخش خراسان #960",
+      "region": "خراسان و شرق",
+      "territory_manager": "رضا فرهادی",
+      "risk_score": 41.4,
+      "risk_tier": "WATCH",
+      "p_alive": 0.891,
+      "aft_survival_days": 115.2,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 58,
+      "expected_clv_at_risk": 3697922.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-6012",
+          "sku_name": "ماست سون پرچرب ۱.۵ کیلویی",
+          "source_product_id": 12263143
+        },
+        {
+          "sku_id": "SKU-7012",
+          "sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+          "source_product_id": 7443070
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.458
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.293
+        },
+        {
+          "feature": "orders_30d",
+          "driver_fa": "تعداد سفارش در ۳۰ روز اخیر",
+          "impact": 0.194
+        }
+      ],
+      "action_status": "OPEN"
+    },
+    {
+      "node_id": "SHP-3202",
+      "node_name": "هایپرپخش تهران #502",
+      "region": "تهران بزرگ",
+      "territory_manager": "مهدی کریمی",
+      "risk_score": 41.3,
+      "risk_tier": "WATCH",
+      "p_alive": 0.983,
+      "aft_survival_days": 179.8,
+      "basket_depth_delta_pct": -100.0,
+      "recency_days": 87,
+      "expected_clv_at_risk": 10137189.0,
+      "dropped_anchor_skus": [
+        {
+          "sku_id": "SKU-4022",
+          "sku_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+          "source_product_id": 1404121
+        }
+      ],
+      "shap_drivers": [
+        {
+          "feature": "aft_hazard_risk",
+          "driver_fa": "شاخص ریسک بقا (XGBoost survival:aft)",
+          "impact": 0.355
+        },
+        {
+          "feature": "weekly_consistency_90d",
+          "driver_fa": "weekly_consistency_90d",
+          "impact": 0.332
+        },
+        {
+          "feature": "orders_30d",
+          "driver_fa": "تعداد سفارش در ۳۰ روز اخیر",
+          "impact": 0.194
+        }
+      ],
+      "action_status": "OPEN"
+    }
+  ],
+  "code_hash": "c7288b5968928683c1409e6a1d60fe713ee749a3ebe79f6d4e72fceceb7bb325",
+  "data_hash": "236a31fdf05779819c036f5b0a616f54e34d70c50436c283c1a2444acaa23795",
+  "config_hash": "b20a20f7af67053c754da8ceb0f09d4adf066d87504b7d1ef4900ebe6f97f75c",
+  "tuned_on_max_date": "2017-07-16",
+  "determinism_profile": {
+    "force_row_wise": true,
+    "deterministic": true,
+    "num_threads": 1,
+    "seed": 42
+  }
+}

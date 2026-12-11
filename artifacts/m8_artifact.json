@@ -1,0 +1,1563 @@
+{
+  "model_key": "M8",
+  "dataset_source": "M5_PLIV_CQR_Cal + M1_Clusters + Benchmark_Causal_CrossElasticity + HiGHS_MILP",
+  "champion_model": "HiGHS-Cluster-SAA-CVaR-MILP",
+  "tournament": [
+    {
+      "module": "M8",
+      "model_family": "HiGHS-Cluster-SAA-CVaR-MILP",
+      "metric_name": "net_margin_lift_pct",
+      "val_metric": 30.31,
+      "test_metric": 30.31,
+      "higher_is_better": true,
+      "train_time_s": 1.004,
+      "selected_champion": true,
+      "params": {
+        "clusters": 5,
+        "cqr_scenarios": 5,
+        "cvar_alpha": 0.8,
+        "rockafellar_uryasev": true
+      }
+    },
+    {
+      "module": "M8",
+      "model_family": "HiGHS-Deterministic-NoCannib",
+      "metric_name": "net_margin_lift_pct",
+      "val_metric": 30.31,
+      "test_metric": 30.31,
+      "higher_is_better": true,
+      "train_time_s": 0.51,
+      "selected_champion": false,
+      "params": {
+        "scenarios": 1,
+        "cannibalization": false
+      }
+    }
+  ],
+  "evaluation_metadata": {
+    "granularity": "sku x pricing_zone_cluster (12 SKUs x 5 M1 Clusters)",
+    "forecast_horizon": "30 days Two-Stage SAA+CVaR MILP + 30d Blind Portfolio Validation",
+    "horizon_units": 30,
+    "granular_metric_name": "calibrated_shrunk_lift_pct",
+    "granular_metric_value": 29.87,
+    "aggregate_metric_name": "net_margin_lift_pct",
+    "aggregate_metric_value": 30.31,
+    "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+  },
+  "metrics": {
+    "solver": "HiGHS-Cluster-SAA-CVaR-MILP",
+    "status": "OPTIMAL",
+    "solve_time_ms": 1004,
+    "mip_gap": 0.0,
+    "net_margin_lift_pct": 30.31,
+    "calibrated_shrunk_lift_pct": 29.87,
+    "achieved_margin_pct": 30.53,
+    "cannibalized_margin_loss": 146161922.0,
+    "gross_sku_margin_uplift": 3337590625.0,
+    "blind_30d_margin_wape": 0.3325,
+    "constraint_violations": 0,
+    "optimizers_curse_guard": true,
+    "smart_bundling_enabled": true,
+    "smart_bundles_count": 4,
+    "cash_floor_violations": 0,
+    "abc_capital_allocation_enabled": true,
+    "abc_all_tiers_within_bounds": true,
+    "fair_pricing_guardrail_enabled": true,
+    "fair_pricing_compliant": true,
+    "champion_model": "HiGHS-Cluster-SAA-CVaR-MILP"
+  },
+  "default_solution": {
+    "scenario_id": "a444ed32-1faa-42b7-bbe3-43f9d5230158",
+    "scenario_name": "سناریوی بهینه ماه آینده (Cluster SAA + Rockafellar-Uryasev CVaR)",
+    "status": "OPTIMAL",
+    "solve_time_ms": 1004,
+    "mip_gap": 0.0,
+    "constraints_applied": {
+      "max_price_increase_pct": 0.12,
+      "max_price_decrease_pct": 0.05,
+      "min_portfolio_margin_pct": 0.18,
+      "enable_cannibalization": true,
+      "respect_inventory_cap": true,
+      "cvar_risk_weight": 0.18,
+      "cluster_levels": 5,
+      "enable_smart_bundling": true,
+      "cash_floor_locked": true,
+      "enable_abc_capital_allocation": true,
+      "enable_fair_pricing_guardrail": true,
+      "use_newsvendor_quantile": false
+    },
+    "summary_diff": {
+      "baseline_revenue": 48224334000.0,
+      "optimal_revenue": 45566824321.0,
+      "baseline_margin": 10675683000.0,
+      "optimal_margin": 13911020594.0,
+      "cvar_downside_margin": 12134261948.0,
+      "net_margin_lift_pct": 30.31,
+      "achieved_portfolio_margin_pct": 30.53,
+      "stockout_reduction_pct": -23.5,
+      "cannibalization_protected_value": 184493054.0,
+      "gross_sku_margin_uplift": 3337590625.0,
+      "cannibalized_margin_loss": 146161922.0,
+      "halo_margin_lift": 38331132.0,
+      "erosion_ratio_pct": 4.38
+    },
+    "cannibalization_breakdown": {
+      "gross_sku_margin_uplift": 3337590625.0,
+      "cannibalized_volume_units": 1044.2,
+      "cannibalized_margin_loss": 146161922.0,
+      "halo_volume_units": 1012.7,
+      "halo_margin_lift": 38331132.0,
+      "net_category_margin_lift": 3229759835.0,
+      "erosion_ratio_pct": 4.38,
+      "is_value_destroying": false,
+      "warning_fa": "هم‌خواری کنترل‌شده",
+      "per_sku_breakdown": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+          "effective_delta_pct": 12.01,
+          "own_demand_units": 71632.2,
+          "cross_transfer_units": 263.3,
+          "net_demand_units": 71895.5,
+          "gross_margin_delta": 1368904700.0,
+          "cross_margin_delta": 16771753.0
+        },
+        {
+          "sku_id": "SKU-4022",
+          "sku_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+          "effective_delta_pct": 12.03,
+          "own_demand_units": 54443.6,
+          "cross_transfer_units": 198.5,
+          "net_demand_units": 54642.1,
+          "gross_margin_delta": 664588765.0,
+          "cross_margin_delta": 7980572.0
+        },
+        {
+          "sku_id": "SKU-4023",
+          "sku_name": "برنج طارم هاشمی ۵ کیلویی",
+          "effective_delta_pct": 12.0,
+          "own_demand_units": 30278.3,
+          "cross_transfer_units": -733.5,
+          "net_demand_units": 29544.9,
+          "gross_margin_delta": 858700375.0,
+          "cross_margin_delta": -126447048.0
+        },
+        {
+          "sku_id": "SKU-5011",
+          "sku_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+          "effective_delta_pct": 12.03,
+          "own_demand_units": 19923.6,
+          "cross_transfer_units": 73.8,
+          "net_demand_units": 19997.4,
+          "gross_margin_delta": 146791583.0,
+          "cross_margin_delta": 2132348.0
+        },
+        {
+          "sku_id": "SKU-5012",
+          "sku_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+          "effective_delta_pct": 12.07,
+          "own_demand_units": 14377.7,
+          "cross_transfer_units": 52.5,
+          "net_demand_units": 14430.2,
+          "gross_margin_delta": 82959260.0,
+          "cross_margin_delta": 1207253.0
+        },
+        {
+          "sku_id": "SKU-5013",
+          "sku_name": "نرم‌کننده حوله و لباس ۲ لیتری",
+          "effective_delta_pct": 12.02,
+          "own_demand_units": 7597.9,
+          "cross_transfer_units": -184.4,
+          "net_demand_units": 7413.5,
+          "gross_margin_delta": 55748265.0,
+          "cross_margin_delta": -8722943.0
+        },
+        {
+          "sku_id": "SKU-6011",
+          "sku_name": "شیر کم‌چرب بطری ۱ لیتری",
+          "effective_delta_pct": 12.05,
+          "own_demand_units": 4974.5,
+          "cross_transfer_units": 88.9,
+          "net_demand_units": 5063.5,
+          "gross_margin_delta": 8479461.0,
+          "cross_margin_delta": 1147422.0
+        },
+        {
+          "sku_id": "SKU-6012",
+          "sku_name": "ماست سون پرچرب ۱.۵ کیلویی",
+          "effective_delta_pct": 12.02,
+          "own_demand_units": 4688.4,
+          "cross_transfer_units": 151.7,
+          "net_demand_units": 4840.1,
+          "gross_margin_delta": 17700799.0,
+          "cross_margin_delta": 4565109.0
+        },
+        {
+          "sku_id": "SKU-6013",
+          "sku_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+          "effective_delta_pct": 12.03,
+          "own_demand_units": 4848.5,
+          "cross_transfer_units": 156.8,
+          "net_demand_units": 5005.3,
+          "gross_margin_delta": 33926581.0,
+          "cross_margin_delta": 3967315.0
+        },
+        {
+          "sku_id": "SKU-7011",
+          "sku_name": "نوشابه گازدار ۱.۵ لیتری",
+          "effective_delta_pct": 11.95,
+          "own_demand_units": 4887.2,
+          "cross_transfer_units": 17.4,
+          "net_demand_units": 4904.6,
+          "gross_margin_delta": 18909286.0,
+          "cross_margin_delta": 293882.0
+        },
+        {
+          "sku_id": "SKU-7012",
+          "sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+          "effective_delta_pct": 11.94,
+          "own_demand_units": 2752.7,
+          "cross_transfer_units": 9.8,
+          "net_demand_units": 2762.6,
+          "gross_margin_delta": 5923726.0,
+          "cross_margin_delta": 265476.0
+        },
+        {
+          "sku_id": "SKU-7013",
+          "sku_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+          "effective_delta_pct": 12.0,
+          "own_demand_units": 3344.3,
+          "cross_transfer_units": -126.3,
+          "net_demand_units": 3218.0,
+          "gross_margin_delta": 74957823.0,
+          "cross_margin_delta": -10991930.0
+        }
+      ]
+    },
+    "optimizers_curse_guard": {
+      "naive_expected_lift_pct": 30.31,
+      "calibrated_shrunk_lift_pct": 29.87,
+      "mc_p10_lift_pct": 29.08,
+      "prob_positive_lift_pct": 100.0,
+      "optimizers_curse_haircut_pct": 0.44
+    },
+    "recommendations": [
+      {
+        "sku_id": "SKU-4021",
+        "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+        "category": "روغن و خواربار",
+        "velocity_tier": "A_CORE",
+        "base_price": 189000.0,
+        "optimal_price": 211700.0,
+        "price_change_pct": 12.01,
+        "allocated_qty": 70965.9,
+        "inventory_cap": 84136.3,
+        "base_margin": 3194064000.0,
+        "optimal_margin": 4519111049.0,
+        "margin_delta_pct": 41.48,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-4022",
+        "sku_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+        "category": "روغن و خواربار",
+        "velocity_tier": "A_CORE",
+        "base_price": 118000.0,
+        "optimal_price": 132200.0,
+        "price_change_pct": 12.03,
+        "allocated_qty": 53926.9,
+        "inventory_cap": 63306.4,
+        "base_margin": 1524042000.0,
+        "optimal_margin": 2165703541.0,
+        "margin_delta_pct": 42.1,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-4023",
+        "sku_name": "برنج طارم هاشمی ۵ کیلویی",
+        "category": "روغن و خواربار",
+        "velocity_tier": "A_CORE",
+        "base_price": 520000.0,
+        "optimal_price": 582400.0,
+        "price_change_pct": 12.0,
+        "allocated_qty": 30174.5,
+        "inventory_cap": 42819.8,
+        "base_margin": 4361280000.0,
+        "optimal_margin": 5202080850.0,
+        "margin_delta_pct": 19.28,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-5011",
+        "sku_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+        "category": "شوینده و بهداشتی",
+        "velocity_tier": "A_CORE",
+        "base_price": 74000.0,
+        "optimal_price": 82900.0,
+        "price_change_pct": 12.03,
+        "allocated_qty": 19733.7,
+        "inventory_cap": 23166.0,
+        "base_margin": 429000000.0,
+        "optimal_margin": 569909899.0,
+        "margin_delta_pct": 32.85,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-5012",
+        "sku_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+        "category": "شوینده و بهداشتی",
+        "velocity_tier": "B_EMERGING",
+        "base_price": 58000.0,
+        "optimal_price": 65000.0,
+        "price_change_pct": 12.07,
+        "allocated_qty": 14244.2,
+        "inventory_cap": 16721.6,
+        "base_margin": 247728000.0,
+        "optimal_margin": 327045903.0,
+        "margin_delta_pct": 32.02,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-5013",
+        "sku_name": "نرم‌کننده حوله و لباس ۲ لیتری",
+        "category": "شوینده و بهداشتی",
+        "velocity_tier": "B_EMERGING",
+        "base_price": 119000.0,
+        "optimal_price": 133300.0,
+        "price_change_pct": 12.02,
+        "allocated_qty": 7554.4,
+        "inventory_cap": 9937.1,
+        "base_margin": 303633000.0,
+        "optimal_margin": 357169828.0,
+        "margin_delta_pct": 17.63,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-6011",
+        "sku_name": "شیر کم‌چرب بطری ۱ لیتری",
+        "category": "لبنیات",
+        "velocity_tier": "B_EMERGING",
+        "base_price": 36500.0,
+        "optimal_price": 40900.0,
+        "price_change_pct": 12.05,
+        "allocated_qty": 4964.1,
+        "inventory_cap": 7076.2,
+        "base_margin": 55692000.0,
+        "optimal_margin": 63937742.0,
+        "margin_delta_pct": 14.81,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-6012",
+        "sku_name": "ماست سون پرچرب ۱.۵ کیلویی",
+        "category": "لبنیات",
+        "velocity_tier": "A_CORE",
+        "base_price": 84000.0,
+        "optimal_price": 94100.0,
+        "price_change_pct": 12.02,
+        "allocated_qty": 4675.4,
+        "inventory_cap": 6664.7,
+        "base_margin": 123420000.0,
+        "optimal_margin": 140637430.0,
+        "margin_delta_pct": 13.95,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-6013",
+        "sku_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+        "category": "لبنیات",
+        "velocity_tier": "C_SLOW_MOVING",
+        "base_price": 69000.0,
+        "optimal_price": 77300.0,
+        "price_change_pct": 12.03,
+        "allocated_qty": 4802.3,
+        "inventory_cap": 5637.6,
+        "base_margin": 88740000.0,
+        "optimal_margin": 121402963.0,
+        "margin_delta_pct": 36.81,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-7011",
+        "sku_name": "نوشابه گازدار ۱.۵ لیتری",
+        "category": "نوشیدنی",
+        "velocity_tier": "B_EMERGING",
+        "base_price": 41000.0,
+        "optimal_price": 45900.0,
+        "price_change_pct": 11.95,
+        "allocated_qty": 4841.2,
+        "inventory_cap": 5731.6,
+        "base_margin": 63684000.0,
+        "optimal_margin": 81815692.0,
+        "margin_delta_pct": 28.47,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-7012",
+        "sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+        "category": "نوشیدنی",
+        "velocity_tier": "C_SLOW_MOVING",
+        "base_price": 67000.0,
+        "optimal_price": 75000.0,
+        "price_change_pct": 11.94,
+        "allocated_qty": 2743.2,
+        "inventory_cap": 3888.0,
+        "base_margin": 68400000.0,
+        "optimal_margin": 74065754.0,
+        "margin_delta_pct": 8.28,
+        "is_locked": false
+      },
+      {
+        "sku_id": "SKU-7013",
+        "sku_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+        "category": "نوشیدنی",
+        "velocity_tier": "A_CORE",
+        "base_price": 225000.0,
+        "optimal_price": 252000.0,
+        "price_change_pct": 12.0,
+        "allocated_qty": 3312.0,
+        "inventory_cap": 3888.0,
+        "base_margin": 216000000.0,
+        "optimal_margin": 288139945.0,
+        "margin_delta_pct": 33.4,
+        "is_locked": false
+      }
+    ],
+    "cluster_pricing_ladder": [
+      {
+        "sku_id": "SKU-4021",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 211680.00000000003,
+        "price_change_pct": 12.0,
+        "exp_qty": 34142.3,
+        "exp_margin": 2174181348.0
+      },
+      {
+        "sku_id": "SKU-4021",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 211680.00000000003,
+        "price_change_pct": 12.0,
+        "exp_qty": 8379.5,
+        "exp_margin": 533609070.0
+      },
+      {
+        "sku_id": "SKU-4021",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 211680.00000000003,
+        "price_change_pct": 12.0,
+        "exp_qty": 11591.5,
+        "exp_margin": 738145874.0
+      },
+      {
+        "sku_id": "SKU-4021",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 211680.00000000003,
+        "price_change_pct": 12.0,
+        "exp_qty": 9177.2,
+        "exp_margin": 584402728.0
+      },
+      {
+        "sku_id": "SKU-4021",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 211680.00000000003,
+        "price_change_pct": 12.0,
+        "exp_qty": 7675.4,
+        "exp_margin": 488772029.0
+      },
+      {
+        "sku_id": "SKU-4022",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 132160.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 25921.2,
+        "exp_margin": 1040994208.0
+      },
+      {
+        "sku_id": "SKU-4022",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 132160.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 6372.9,
+        "exp_margin": 255934473.0
+      },
+      {
+        "sku_id": "SKU-4022",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 132160.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 8824.6,
+        "exp_margin": 354397575.0
+      },
+      {
+        "sku_id": "SKU-4022",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 132160.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 6977.4,
+        "exp_margin": 280210838.0
+      },
+      {
+        "sku_id": "SKU-4022",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 132160.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 5830.8,
+        "exp_margin": 234166448.0
+      },
+      {
+        "sku_id": "SKU-4023",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 582400.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 14755.9,
+        "exp_margin": 2543919484.0
+      },
+      {
+        "sku_id": "SKU-4023",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 582400.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 3509.0,
+        "exp_margin": 604946797.0
+      },
+      {
+        "sku_id": "SKU-4023",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 582400.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 4764.7,
+        "exp_margin": 821427693.0
+      },
+      {
+        "sku_id": "SKU-4023",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 582400.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 3864.5,
+        "exp_margin": 666233187.0
+      },
+      {
+        "sku_id": "SKU-4023",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 582400.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 3280.5,
+        "exp_margin": 565553689.0
+      },
+      {
+        "sku_id": "SKU-5011",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 82880.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 9485.5,
+        "exp_margin": 273940035.0
+      },
+      {
+        "sku_id": "SKU-5011",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 82880.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 2332.1,
+        "exp_margin": 67349749.0
+      },
+      {
+        "sku_id": "SKU-5011",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 82880.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 3229.2,
+        "exp_margin": 93260542.0
+      },
+      {
+        "sku_id": "SKU-5011",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 82880.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 2553.3,
+        "exp_margin": 73738130.0
+      },
+      {
+        "sku_id": "SKU-5011",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 82880.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 2133.7,
+        "exp_margin": 61621443.0
+      },
+      {
+        "sku_id": "SKU-5012",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 64960.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 6846.8,
+        "exp_margin": 157201983.0
+      },
+      {
+        "sku_id": "SKU-5012",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 64960.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 1683.3,
+        "exp_margin": 38649021.0
+      },
+      {
+        "sku_id": "SKU-5012",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 64960.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 2330.9,
+        "exp_margin": 53518070.0
+      },
+      {
+        "sku_id": "SKU-5012",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 64960.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 1843.0,
+        "exp_margin": 42315028.0
+      },
+      {
+        "sku_id": "SKU-5012",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 64960.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 1540.1,
+        "exp_margin": 35361801.0
+      },
+      {
+        "sku_id": "SKU-5013",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 133280.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 3669.0,
+        "exp_margin": 173471894.0
+      },
+      {
+        "sku_id": "SKU-5013",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 133280.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 884.2,
+        "exp_margin": 41805454.0
+      },
+      {
+        "sku_id": "SKU-5013",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 133280.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 1210.1,
+        "exp_margin": 57212509.0
+      },
+      {
+        "sku_id": "SKU-5013",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 133280.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 971.5,
+        "exp_margin": 45932519.0
+      },
+      {
+        "sku_id": "SKU-5013",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 133280.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 819.5,
+        "exp_margin": 38747450.0
+      },
+      {
+        "sku_id": "SKU-6011",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 40880.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 2428.5,
+        "exp_margin": 31279426.0
+      },
+      {
+        "sku_id": "SKU-6011",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 40880.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 577.1,
+        "exp_margin": 7432408.0
+      },
+      {
+        "sku_id": "SKU-6011",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 40880.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 783.2,
+        "exp_margin": 10087416.0
+      },
+      {
+        "sku_id": "SKU-6011",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 40880.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 635.6,
+        "exp_margin": 8186517.0
+      },
+      {
+        "sku_id": "SKU-6011",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 40880.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 539.7,
+        "exp_margin": 6951975.0
+      },
+      {
+        "sku_id": "SKU-6012",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 94080.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 2287.3,
+        "exp_margin": 68802213.0
+      },
+      {
+        "sku_id": "SKU-6012",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 94080.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 543.5,
+        "exp_margin": 16348322.0
+      },
+      {
+        "sku_id": "SKU-6012",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 94080.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 737.6,
+        "exp_margin": 22188275.0
+      },
+      {
+        "sku_id": "SKU-6012",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 94080.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 598.6,
+        "exp_margin": 18007059.0
+      },
+      {
+        "sku_id": "SKU-6012",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 94080.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 508.4,
+        "exp_margin": 15291561.0
+      },
+      {
+        "sku_id": "SKU-6013",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 77280.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 2308.3,
+        "exp_margin": 58355070.0
+      },
+      {
+        "sku_id": "SKU-6013",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 77280.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 567.5,
+        "exp_margin": 14346933.0
+      },
+      {
+        "sku_id": "SKU-6013",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 77280.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 785.9,
+        "exp_margin": 19866484.0
+      },
+      {
+        "sku_id": "SKU-6013",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 77280.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 621.4,
+        "exp_margin": 15707794.0
+      },
+      {
+        "sku_id": "SKU-6013",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 77280.00000000001,
+        "price_change_pct": 12.0,
+        "exp_qty": 519.3,
+        "exp_margin": 13126682.0
+      },
+      {
+        "sku_id": "SKU-7011",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 45900.0,
+        "price_change_pct": 11.95,
+        "exp_qty": 2328.8,
+        "exp_margin": 39357128.0
+      },
+      {
+        "sku_id": "SKU-7011",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 45900.0,
+        "price_change_pct": 11.95,
+        "exp_qty": 571.7,
+        "exp_margin": 9661799.0
+      },
+      {
+        "sku_id": "SKU-7011",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 45900.0,
+        "price_change_pct": 11.95,
+        "exp_qty": 791.0,
+        "exp_margin": 13367187.0
+      },
+      {
+        "sku_id": "SKU-7011",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 45900.0,
+        "price_change_pct": 11.95,
+        "exp_qty": 626.1,
+        "exp_margin": 10581034.0
+      },
+      {
+        "sku_id": "SKU-7011",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 45900.0,
+        "price_change_pct": 11.95,
+        "exp_qty": 523.6,
+        "exp_margin": 8848544.0
+      },
+      {
+        "sku_id": "SKU-7012",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 75000.0,
+        "price_change_pct": 11.94,
+        "exp_qty": 1341.3,
+        "exp_margin": 36215615.0
+      },
+      {
+        "sku_id": "SKU-7012",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 75000.0,
+        "price_change_pct": 11.94,
+        "exp_qty": 319.0,
+        "exp_margin": 8613970.0
+      },
+      {
+        "sku_id": "SKU-7012",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 75000.0,
+        "price_change_pct": 11.94,
+        "exp_qty": 433.3,
+        "exp_margin": 11697972.0
+      },
+      {
+        "sku_id": "SKU-7012",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 75000.0,
+        "price_change_pct": 11.94,
+        "exp_qty": 351.3,
+        "exp_margin": 9486279.0
+      },
+      {
+        "sku_id": "SKU-7012",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 75000.0,
+        "price_change_pct": 11.94,
+        "exp_qty": 298.2,
+        "exp_margin": 8051919.0
+      },
+      {
+        "sku_id": "SKU-7013",
+        "cluster_id": 0,
+        "pricing_zone": "منطقه قیمتی A (حفظ حاشیه)",
+        "optimal_price": 252000.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 1592.0,
+        "exp_margin": 138500957.0
+      },
+      {
+        "sku_id": "SKU-7013",
+        "cluster_id": 1,
+        "pricing_zone": "منطقه قیمتی B (رقابتی هوشمند)",
+        "optimal_price": 252000.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 391.4,
+        "exp_margin": 34051265.0
+      },
+      {
+        "sku_id": "SKU-7013",
+        "cluster_id": 2,
+        "pricing_zone": "منطقه قیمتی C (تخفیف هدفمند)",
+        "optimal_price": 252000.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 542.0,
+        "exp_margin": 47151466.0
+      },
+      {
+        "sku_id": "SKU-7013",
+        "cluster_id": 3,
+        "pricing_zone": "منطقه قیمتی D (نگهداشت سبد)",
+        "optimal_price": 252000.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 428.5,
+        "exp_margin": 37281158.0
+      },
+      {
+        "sku_id": "SKU-7013",
+        "cluster_id": 4,
+        "pricing_zone": "منطقه قیمتی E (عمده‌فروشی پلکانی)",
+        "optimal_price": 252000.0,
+        "price_change_pct": 12.0,
+        "exp_qty": 358.1,
+        "exp_margin": 31155099.0
+      }
+    ],
+    "infeasibility_report": null,
+    "cross_elasticity_pairs": [
+      {
+        "sku_affected": "SKU-4021",
+        "sku_affected_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+        "sku_driver": "SKU-4022",
+        "sku_driver_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+        "category_affected": "روغن و خواربار",
+        "category_driver": "روغن و خواربار",
+        "same_substitute_group": true,
+        "same_brand": false,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-4021",
+        "sku_affected_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+        "sku_driver": "SKU-4023",
+        "sku_driver_name": "برنج طارم هاشمی ۵ کیلویی",
+        "category_affected": "روغن و خواربار",
+        "category_driver": "روغن و خواربار",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-4022",
+        "sku_affected_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+        "sku_driver": "SKU-4021",
+        "sku_driver_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+        "category_affected": "روغن و خواربار",
+        "category_driver": "روغن و خواربار",
+        "same_substitute_group": true,
+        "same_brand": false,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-4022",
+        "sku_affected_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+        "sku_driver": "SKU-4023",
+        "sku_driver_name": "برنج طارم هاشمی ۵ کیلویی",
+        "category_affected": "روغن و خواربار",
+        "category_driver": "روغن و خواربار",
+        "same_substitute_group": false,
+        "same_brand": true,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-4023",
+        "sku_affected_name": "برنج طارم هاشمی ۵ کیلویی",
+        "sku_driver": "SKU-4021",
+        "sku_driver_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+        "category_affected": "روغن و خواربار",
+        "category_driver": "روغن و خواربار",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-4023",
+        "sku_affected_name": "برنج طارم هاشمی ۵ کیلویی",
+        "sku_driver": "SKU-4022",
+        "sku_driver_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+        "category_affected": "روغن و خواربار",
+        "category_driver": "روغن و خواربار",
+        "same_substitute_group": false,
+        "same_brand": true,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-5011",
+        "sku_affected_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+        "sku_driver": "SKU-5012",
+        "sku_driver_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+        "category_affected": "شوینده و بهداشتی",
+        "category_driver": "شوینده و بهداشتی",
+        "same_substitute_group": true,
+        "same_brand": false,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-5011",
+        "sku_affected_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+        "sku_driver": "SKU-5013",
+        "sku_driver_name": "نرم‌کننده حوله و لباس ۲ لیتری",
+        "category_affected": "شوینده و بهداشتی",
+        "category_driver": "شوینده و بهداشتی",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-5012",
+        "sku_affected_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+        "sku_driver": "SKU-5011",
+        "sku_driver_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+        "category_affected": "شوینده و بهداشتی",
+        "category_driver": "شوینده و بهداشتی",
+        "same_substitute_group": true,
+        "same_brand": false,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-5012",
+        "sku_affected_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+        "sku_driver": "SKU-5013",
+        "sku_driver_name": "نرم‌کننده حوله و لباس ۲ لیتری",
+        "category_affected": "شوینده و بهداشتی",
+        "category_driver": "شوینده و بهداشتی",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-5013",
+        "sku_affected_name": "نرم‌کننده حوله و لباس ۲ لیتری",
+        "sku_driver": "SKU-5011",
+        "sku_driver_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+        "category_affected": "شوینده و بهداشتی",
+        "category_driver": "شوینده و بهداشتی",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-5013",
+        "sku_affected_name": "نرم‌کننده حوله و لباس ۲ لیتری",
+        "sku_driver": "SKU-5012",
+        "sku_driver_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+        "category_affected": "شوینده و بهداشتی",
+        "category_driver": "شوینده و بهداشتی",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-6011",
+        "sku_affected_name": "شیر کم‌چرب بطری ۱ لیتری",
+        "sku_driver": "SKU-6012",
+        "sku_driver_name": "ماست سون پرچرب ۱.۵ کیلویی",
+        "category_affected": "لبنیات",
+        "category_driver": "لبنیات",
+        "same_substitute_group": true,
+        "same_brand": true,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-6011",
+        "sku_affected_name": "شیر کم‌چرب بطری ۱ لیتری",
+        "sku_driver": "SKU-6013",
+        "sku_driver_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+        "category_affected": "لبنیات",
+        "category_driver": "لبنیات",
+        "same_substitute_group": true,
+        "same_brand": false,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-6011",
+        "sku_affected_name": "شیر کم‌چرب بطری ۱ لیتری",
+        "sku_driver": "SKU-7013",
+        "sku_driver_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+        "category_affected": "لبنیات",
+        "category_driver": "نوشیدنی",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.1242,
+        "cross_promo_coef": 0.0435,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-6012",
+        "sku_affected_name": "ماست سون پرچرب ۱.۵ کیلویی",
+        "sku_driver": "SKU-6011",
+        "sku_driver_name": "شیر کم‌چرب بطری ۱ لیتری",
+        "category_affected": "لبنیات",
+        "category_driver": "لبنیات",
+        "same_substitute_group": true,
+        "same_brand": true,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-6012",
+        "sku_affected_name": "ماست سون پرچرب ۱.۵ کیلویی",
+        "sku_driver": "SKU-6013",
+        "sku_driver_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+        "category_affected": "لبنیات",
+        "category_driver": "لبنیات",
+        "same_substitute_group": true,
+        "same_brand": false,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-6013",
+        "sku_affected_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+        "sku_driver": "SKU-6011",
+        "sku_driver_name": "شیر کم‌چرب بطری ۱ لیتری",
+        "category_affected": "لبنیات",
+        "category_driver": "لبنیات",
+        "same_substitute_group": true,
+        "same_brand": false,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-6013",
+        "sku_affected_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+        "sku_driver": "SKU-6012",
+        "sku_driver_name": "ماست سون پرچرب ۱.۵ کیلویی",
+        "category_affected": "لبنیات",
+        "category_driver": "لبنیات",
+        "same_substitute_group": true,
+        "same_brand": false,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-7011",
+        "sku_affected_name": "نوشابه گازدار ۱.۵ لیتری",
+        "sku_driver": "SKU-7012",
+        "sku_driver_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+        "category_affected": "نوشیدنی",
+        "category_driver": "نوشیدنی",
+        "same_substitute_group": true,
+        "same_brand": false,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-7011",
+        "sku_affected_name": "نوشابه گازدار ۱.۵ لیتری",
+        "sku_driver": "SKU-7013",
+        "sku_driver_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+        "category_affected": "نوشیدنی",
+        "category_driver": "نوشیدنی",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-7012",
+        "sku_affected_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+        "sku_driver": "SKU-7011",
+        "sku_driver_name": "نوشابه گازدار ۱.۵ لیتری",
+        "category_affected": "نوشیدنی",
+        "category_driver": "نوشیدنی",
+        "same_substitute_group": true,
+        "same_brand": false,
+        "cross_elasticity": 0.14,
+        "cross_promo_coef": -0.049,
+        "relationship": "CANNIBALIZATION",
+        "confidence_score": 0.86
+      },
+      {
+        "sku_affected": "SKU-7012",
+        "sku_affected_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+        "sku_driver": "SKU-7013",
+        "sku_driver_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+        "category_affected": "نوشیدنی",
+        "category_driver": "نوشیدنی",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-7013",
+        "sku_affected_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+        "sku_driver": "SKU-6011",
+        "sku_driver_name": "شیر کم‌چرب بطری ۱ لیتری",
+        "category_affected": "نوشیدنی",
+        "category_driver": "لبنیات",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.1242,
+        "cross_promo_coef": 0.0435,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-7013",
+        "sku_affected_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+        "sku_driver": "SKU-7011",
+        "sku_driver_name": "نوشابه گازدار ۱.۵ لیتری",
+        "category_affected": "نوشیدنی",
+        "category_driver": "نوشیدنی",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      },
+      {
+        "sku_affected": "SKU-7013",
+        "sku_affected_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+        "sku_driver": "SKU-7012",
+        "sku_driver_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+        "category_affected": "نوشیدنی",
+        "category_driver": "نوشیدنی",
+        "same_substitute_group": false,
+        "same_brand": false,
+        "cross_elasticity": -0.108,
+        "cross_promo_coef": 0.0378,
+        "relationship": "HALO",
+        "confidence_score": 0.78
+      }
+    ],
+    "smart_bundles": {
+      "status": "OPTIMAL",
+      "cash_floor_locked": true,
+      "cash_floor_margin_pct": 18.0,
+      "cash_floor_violations": 0,
+      "bundles": [
+        {
+          "slow_sku_id": "SKU-5012",
+          "slow_sku_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+          "anchor_sku_id": "SKU-4023",
+          "anchor_sku_name": "برنج طارم هاشمی ۵ کیلویی",
+          "category": "شوینده و بهداشتی",
+          "bundle_discount_pct": 4.0,
+          "bundle_list_price": 647400.0,
+          "bundle_price": 621500.0,
+          "bundle_cogs": 452000.0,
+          "preserved_margin_pct": 27.27,
+          "clearance_boost_pct": 30.4,
+          "projected_clearance_units": 4892.6,
+          "projected_bundle_margin": 829300446.0,
+          "bundle_id": "BND-5012-4023",
+          "post_m3_slow_flag": true
+        },
+        {
+          "slow_sku_id": "SKU-5013",
+          "slow_sku_name": "نرم‌کننده حوله و لباس ۲ لیتری",
+          "anchor_sku_id": "SKU-4023",
+          "anchor_sku_name": "برنج طارم هاشمی ۵ کیلویی",
+          "category": "شوینده و بهداشتی",
+          "bundle_discount_pct": 4.0,
+          "bundle_list_price": 715700.0,
+          "bundle_price": 687100.0,
+          "bundle_cogs": 496000.0,
+          "preserved_margin_pct": 27.81,
+          "clearance_boost_pct": 30.4,
+          "projected_clearance_units": 2907.5,
+          "projected_bundle_margin": 555626308.0,
+          "bundle_id": "BND-5013-4023",
+          "post_m3_slow_flag": true
+        },
+        {
+          "slow_sku_id": "SKU-6013",
+          "slow_sku_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+          "anchor_sku_id": "SKU-7013",
+          "anchor_sku_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+          "category": "لبنیات",
+          "bundle_discount_pct": 4.0,
+          "bundle_list_price": 329300.0,
+          "bundle_price": 316100.0,
+          "bundle_cogs": 217000.0,
+          "preserved_margin_pct": 31.35,
+          "clearance_boost_pct": 30.4,
+          "projected_clearance_units": 1649.5,
+          "projected_bundle_margin": 163467432.0,
+          "bundle_id": "BND-6013-7013",
+          "post_m3_slow_flag": true
+        },
+        {
+          "slow_sku_id": "SKU-7012",
+          "slow_sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+          "anchor_sku_id": "SKU-7013",
+          "anchor_sku_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+          "category": "نوشیدنی",
+          "bundle_discount_pct": 6.0,
+          "bundle_list_price": 327000.0,
+          "bundle_price": 307400.0,
+          "bundle_cogs": 213000.0,
+          "preserved_margin_pct": 30.71,
+          "clearance_boost_pct": 46.9,
+          "projected_clearance_units": 1202.4,
+          "projected_bundle_margin": 113506560.0,
+          "bundle_id": "BND-7012-7013",
+          "post_m3_slow_flag": true
+        }
+      ],
+      "total_projected_bundle_margin": 1661900746.0,
+      "total_clearance_units": 10652.0
+    },
+    "abc_capital_allocation": {
+      "enabled": true,
+      "total_budget_toman": 37548651000.0,
+      "tiers": {
+        "A_CORE": {
+          "allocated_toman": 22529190600.0,
+          "share_pct": 60.0,
+          "bounds_pct": [
+            60.0,
+            70.0
+          ],
+          "within_bounds": true,
+          "sku_count": 6
+        },
+        "B_EMERGING": {
+          "allocated_toman": 11264595300.0,
+          "share_pct": 30.0,
+          "bounds_pct": [
+            20.0,
+            30.0
+          ],
+          "within_bounds": true,
+          "sku_count": 4
+        },
+        "C_SLOW_MOVING": {
+          "allocated_toman": 3754865100.0,
+          "share_pct": 10.0,
+          "bounds_pct": [
+            5.0,
+            15.0
+          ],
+          "within_bounds": true,
+          "sku_count": 2
+        }
+      },
+      "all_tiers_within_bounds": true,
+      "sku_allocations": [
+        {
+          "sku_id": "SKU-4021",
+          "sku_name": "روغن سرخ‌کردنی آفتاب ۱.۸ لیتری",
+          "velocity_tier": "A_CORE",
+          "allocated_capital_toman": 576489600.0,
+          "capital_share_pct": 1.54
+        },
+        {
+          "sku_id": "SKU-4022",
+          "sku_name": "روغن پخت‌وپز ذرت ۹۰۰ گرمی",
+          "velocity_tier": "A_CORE",
+          "allocated_capital_toman": 269638200.0,
+          "capital_share_pct": 0.72
+        },
+        {
+          "sku_id": "SKU-4023",
+          "sku_name": "برنج طارم هاشمی ۵ کیلویی",
+          "velocity_tier": "A_CORE",
+          "allocated_capital_toman": 812784000.0,
+          "capital_share_pct": 2.16
+        },
+        {
+          "sku_id": "SKU-5011",
+          "sku_name": "مایع ظرفشویی لیمویی ۱ لیتری",
+          "velocity_tier": "A_CORE",
+          "allocated_capital_toman": 20820831600.0,
+          "capital_share_pct": 55.45
+        },
+        {
+          "sku_id": "SKU-5012",
+          "sku_name": "پودر لباسشویی ماشینی ۵۰۰ گرمی",
+          "velocity_tier": "B_EMERGING",
+          "allocated_capital_toman": 32514300.0,
+          "capital_share_pct": 0.09
+        },
+        {
+          "sku_id": "SKU-5013",
+          "sku_name": "نرم‌کننده حوله و لباس ۲ لیتری",
+          "velocity_tier": "B_EMERGING",
+          "allocated_capital_toman": 39564300.0,
+          "capital_share_pct": 0.11
+        },
+        {
+          "sku_id": "SKU-6011",
+          "sku_name": "شیر کم‌چرب بطری ۱ لیتری",
+          "velocity_tier": "B_EMERGING",
+          "allocated_capital_toman": 9172800.0,
+          "capital_share_pct": 0.02
+        },
+        {
+          "sku_id": "SKU-6012",
+          "sku_name": "ماست سون پرچرب ۱.۵ کیلویی",
+          "velocity_tier": "A_CORE",
+          "allocated_capital_toman": 19747200.0,
+          "capital_share_pct": 0.05
+        },
+        {
+          "sku_id": "SKU-6013",
+          "sku_name": "پنیر سفید ایرانی ۴۰۰ گرمی",
+          "velocity_tier": "C_SLOW_MOVING",
+          "allocated_capital_toman": 13572000.0,
+          "capital_share_pct": 0.04
+        },
+        {
+          "sku_id": "SKU-7011",
+          "sku_name": "نوشابه گازدار ۱.۵ لیتری",
+          "velocity_tier": "B_EMERGING",
+          "allocated_capital_toman": 11183343900.0,
+          "capital_share_pct": 29.78
+        },
+        {
+          "sku_id": "SKU-7012",
+          "sku_name": "آب‌میوه پرتقال طبیعی ۱ لیتری",
+          "velocity_tier": "C_SLOW_MOVING",
+          "allocated_capital_toman": 3741293100.0,
+          "capital_share_pct": 9.96
+        },
+        {
+          "sku_id": "SKU-7013",
+          "sku_name": "چای سیاه ممتاز ۵۰۰ گرمی",
+          "velocity_tier": "A_CORE",
+          "allocated_capital_toman": 29700000.0,
+          "capital_share_pct": 0.08
+        }
+      ]
+    },
+    "fair_pricing_guardrail": {
+      "enabled": true,
+      "compliant": true,
+      "max_inter_cluster_spread_pct": 6.0,
+      "max_observed_cluster_spread_pct": 0.0,
+      "max_markup_over_cost_pct": 65.0,
+      "max_observed_markup_pct": 58.28,
+      "blocked_gouging_count": 0,
+      "blocked_gouging_attempts": [],
+      "rules_enforced": [
+        "سقف بهای جایگزینی و مارجین منصفانه (Replacement-Cost Cap)",
+        "کریدور توازن خوشه‌ای بدون تبعیض قیمتی (Cluster Fairness Corridor)",
+        "مسدودسازی قیمت‌گذاری سلیقه‌ای فردی (Zero Individual Gouging)"
+      ]
+    },
+    "newsvendor_summary": null
+  },
+  "code_hash": "c7288b5968928683c1409e6a1d60fe713ee749a3ebe79f6d4e72fceceb7bb325",
+  "data_hash": "236a31fdf05779819c036f5b0a616f54e34d70c50436c283c1a2444acaa23795",
+  "config_hash": "b20a20f7af67053c754da8ceb0f09d4adf066d87504b7d1ef4900ebe6f97f75c",
+  "tuned_on_max_date": "2017-07-16",
+  "determinism_profile": {
+    "force_row_wise": true,
+    "deterministic": true,
+    "num_threads": 1,
+    "seed": 42
+  }
+}

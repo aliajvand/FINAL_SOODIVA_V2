@@ -1,0 +1,166 @@
+{
+  "module": "M3",
+  "provider": "deterministic_domain_prior",
+  "rationale_fa": "بر اساس پروفایل SMOOTH (ADI=1.0, CV²=0.064, نرخ صفر=0.0٪) و نقش‌های ستونی تشخیص‌داده‌شده، عملگرهای ضد-نشت Polars انتخاب شدند.",
+  "syntetos_boylan": {
+    "adi": 1.0,
+    "cv2": 0.064,
+    "zero_share": 0.0,
+    "regime": "SMOOTH",
+    "high_zero_30": false,
+    "ultra_sparse_80": false
+  },
+  "operators": [
+    {
+      "name": "same_dow_lag_ewma",
+      "params": {
+        "max_lag": 364
+      },
+      "priority": 1,
+      "label_fa": "وقفه‌های هم‌روز هفته (lag 1/7/14/21/28/364)، میانگین متحرک ۶۰/۹۰ و EWMA ضد-نشت"
+    },
+    {
+      "name": "promo_split_ewma",
+      "params": {},
+      "priority": 2,
+      "label_fa": "تفکیک روند فروش روزهای پروموشن از روزهای عادی با EWMA علیتی"
+    },
+    {
+      "name": "forward_promo_calendar",
+      "params": {},
+      "priority": 3,
+      "label_fa": "تقویم پروموشن آتی شناخته‌شده (۱۵ روز پیش‌رو و فاصله تا پروموشن بعدی)"
+    },
+    {
+      "name": "jalali_lunar_macro_calendar",
+      "params": {},
+      "priority": 4,
+      "label_fa": "تقویم شمسی-قمری (رمضان ۳فازی، نوروز، یلدا، حقوق) + اسپرد و نوسان ارز"
+    }
+  ],
+  "gate_a_anti_leakage": {
+    "clean_operators_passed": true,
+    "max_past_diff_on_future_perturb": 0.0,
+    "negative_control_leaky_rejected": true,
+    "negative_control_detected_diff": 159466039.0313
+  },
+  "gate_b_ablation": {
+    "dummy_val_wape": 0.1585,
+    "baseline_val_wape": 0.0931,
+    "blueprint_val_wape": 0.098,
+    "ablation_gain_pct": -5.26,
+    "beats_dummy": true,
+    "positive_ablation_gain": false,
+    "features_generated": 43,
+    "features_kept": 43,
+    "kept_feature_names": [
+      "lag_1",
+      "lag_7",
+      "lag_14",
+      "lag_21",
+      "lag_28",
+      "lag_364",
+      "roll_mean_7",
+      "ewma_7",
+      "roll_mean_14",
+      "ewma_14",
+      "roll_mean_28",
+      "ewma_28",
+      "roll_mean_60",
+      "ewma_60",
+      "roll_mean_90",
+      "ewma_90",
+      "roll_std_7",
+      "roll_std_28",
+      "avg_same_dow_6w",
+      "ewma_same_dow_20w",
+      "trend_ewma_7_60",
+      "promo_ewma_10",
+      "nonpromo_ewma_14",
+      "total_promo_next_15d",
+      "days_to_next_promo",
+      "days_since_last_promo",
+      "jalali_month",
+      "jalali_day",
+      "days_to_nowruz",
+      "days_to_ramadan",
+      "days_to_ramadan_start",
+      "ramadan_phase",
+      "days_to_eid_fitr",
+      "post_eid_trough",
+      "post_eid_trough_days",
+      "is_yalda",
+      "is_muharram_peak",
+      "is_payday_subsidy_window",
+      "dow",
+      "cal_month",
+      "cal_day",
+      "sin_yoy",
+      "cos_yoy"
+    ],
+    "top_permutation_features": [
+      {
+        "feature": "dow",
+        "perm_importance": 46125.4214,
+        "kept": true
+      },
+      {
+        "feature": "cal_day",
+        "perm_importance": 6278.9605,
+        "kept": true
+      },
+      {
+        "feature": "avg_same_dow_6w",
+        "perm_importance": 4276.6431,
+        "kept": true
+      },
+      {
+        "feature": "lag_1",
+        "perm_importance": 3659.1732,
+        "kept": true
+      },
+      {
+        "feature": "lag_28",
+        "perm_importance": 1150.0698,
+        "kept": true
+      },
+      {
+        "feature": "lag_364",
+        "perm_importance": 739.2286,
+        "kept": true
+      },
+      {
+        "feature": "ewma_same_dow_20w",
+        "perm_importance": 526.6121,
+        "kept": true
+      },
+      {
+        "feature": "lag_14",
+        "perm_importance": 458.4503,
+        "kept": true
+      },
+      {
+        "feature": "ewma_90",
+        "perm_importance": 349.4951,
+        "kept": true
+      },
+      {
+        "feature": "promo_ewma_10",
+        "perm_importance": 309.3419,
+        "kept": true
+      },
+      {
+        "feature": "cos_yoy",
+        "perm_importance": 143.7337,
+        "kept": true
+      },
+      {
+        "feature": "cal_month",
+        "perm_importance": 0.0,
+        "kept": true
+      }
+    ]
+  },
+  "gate_c_frozen": true,
+  "immutable_lookup_keys": []
+}

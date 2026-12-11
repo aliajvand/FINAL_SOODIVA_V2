@@ -1,0 +1,922 @@
+{
+  "model_key": "M7",
+  "dataset_source": "google_meridian_mmm (40_geos x 156_weeks) + iran_cpi + m6_geolift_priors",
+  "dataset_dna": {
+    "dataset_name": "google_meridian_mmm_geo",
+    "row_count": 6240,
+    "col_count": 20,
+    "entity_cardinality": 40,
+    "intermittency_rate": 0.0,
+    "target_skewness": 0.727,
+    "has_stockout_signal": false,
+    "has_macro_signal": false,
+    "has_promo_signal": false,
+    "scale_tier": "ENTERPRISE_DENSE",
+    "recommended_pool": [
+      "LightGBM",
+      "CatBoost",
+      "XGBoost",
+      "Weighted-Ensemble"
+    ]
+  },
+  "champion_model": "Geo-DualKernel-MMM+CausalResidualLGBM",
+  "tournament": [
+    {
+      "module": "M7",
+      "model_family": "Geo-Geometric-Adstock-Hill",
+      "metric_name": "mmm_wape",
+      "val_metric": 0.0543,
+      "test_metric": 0.0357,
+      "higher_is_better": false,
+      "train_time_s": 0.103,
+      "selected_champion": false,
+      "params": {
+        "geos": 40,
+        "weeks": 152,
+        "inflation_adjusted": true,
+        "m6_priors": true,
+        "geo_panel_wape": 0.2519
+      }
+    },
+    {
+      "module": "M7",
+      "model_family": "Geo-Weibull-Adstock-Hill",
+      "metric_name": "mmm_wape",
+      "val_metric": 0.052,
+      "test_metric": 0.0384,
+      "higher_is_better": false,
+      "train_time_s": 0.047,
+      "selected_champion": false,
+      "params": {
+        "geos": 40,
+        "weeks": 152,
+        "inflation_adjusted": true,
+        "m6_priors": true,
+        "geo_panel_wape": 0.2525
+      }
+    },
+    {
+      "module": "M7",
+      "model_family": "Geo-DualKernel-BayesianMMM",
+      "metric_name": "mmm_wape",
+      "val_metric": 0.0502,
+      "test_metric": 0.0391,
+      "higher_is_better": false,
+      "train_time_s": 0.089,
+      "selected_champion": false,
+      "params": {
+        "geos": 40,
+        "weeks": 152,
+        "inflation_adjusted": true,
+        "m6_priors": true,
+        "geo_panel_wape": 0.2491
+      }
+    },
+    {
+      "module": "M7",
+      "model_family": "Geo-DualKernel-MMM+CausalResidualLGBM",
+      "metric_name": "mmm_wape",
+      "val_metric": 0.0496,
+      "test_metric": 0.0396,
+      "higher_is_better": false,
+      "train_time_s": 0.615,
+      "selected_champion": true,
+      "params": {
+        "geos": 40,
+        "weeks": 152,
+        "inflation_adjusted": true,
+        "m6_priors": true,
+        "geo_panel_wape": 0.2479
+      }
+    }
+  ],
+  "walk_forward": {
+    "n_cutoffs": 27,
+    "n_retrains": 7,
+    "eval_stride": 2,
+    "horizon": 1,
+    "median_metric": 0.0356,
+    "p90_metric": 0.0826,
+    "key_season_metric": 0.0356,
+    "composite_score": 0.0497,
+    "pooled_metric": 0.0396,
+    "cutoff_std": 0.0265,
+    "win_rate_vs_baseline": 0.7037,
+    "n_eff": 27.0,
+    "paired_z_vs_baseline": 2.496,
+    "significant_vs_baseline": true,
+    "cutoff_values_sample": [
+      "2022-12-05",
+      "2022-12-19",
+      "2023-01-02",
+      "2023-01-16",
+      "2023-01-30",
+      "2023-02-13",
+      "2023-02-27",
+      "2023-03-13",
+      "2023-03-27",
+      "2023-04-10",
+      "2023-04-24",
+      "2023-05-08"
+    ],
+    "cutoff_metrics_sample": [
+      0.0337,
+      0.0327,
+      0.0391,
+      0.0978,
+      0.0434,
+      0.0207,
+      0.1047,
+      0.0338,
+      0.0483,
+      0.0726,
+      0.0317,
+      0.0682,
+      0.0313,
+      0.0663,
+      0.0202,
+      0.0572,
+      0.022,
+      0.0356,
+      0.0354,
+      0.0631,
+      0.0566,
+      0.0198,
+      0.0499,
+      0.1056
+    ]
+  },
+  "evaluation_metadata": {
+    "granularity": "geo x week (40 geos x 156 weeks panel)",
+    "forecast_horizon": "1 week ahead rolling (H=1, geo-lagged controls) + 4w blind vault",
+    "horizon_units": 1,
+    "granular_metric_name": "geo_panel_wape",
+    "granular_metric_value": 0.2479,
+    "aggregate_metric_name": "mmm_test_wape_national_weekly",
+    "aggregate_metric_value": 0.0396,
+    "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+  },
+  "metrics": {
+    "mmm_test_wape": 0.0396,
+    "geo_panel_wape": 0.2479,
+    "blind_4w_wape": 0.0998,
+    "geos_modeled": 40,
+    "channels_modeled": 5,
+    "train_weeks": 97,
+    "test_weeks": 28,
+    "avg_adstock_alpha": 0.624,
+    "inflation_adjusted_exposure": true,
+    "stockout_control_included": true,
+    "dual_adstock_pantry_kernel": true,
+    "m6_geolift_priors_used": true,
+    "champion_model": "Geo-DualKernel-MMM+CausalResidualLGBM"
+  },
+  "channels": [
+    {
+      "channel_key": "Channel0",
+      "channel_name_fa": "اینفلوئنسر مارکتینگ",
+      "adstock_decay_alpha": 0.686,
+      "half_life_weeks": 1.84,
+      "saturation_ec50_ratio": 0.35,
+      "current_saturation_pct": 82.8,
+      "bayesian_beta": 0.01,
+      "bayesian_se": 0.0384,
+      "pantry_pullforward_coef": 0.0043,
+      "compounding_margin_30d": -108826574.0,
+      "compounding_margin_90d": 370488021.0,
+      "compounding_margin_180d": 626850487.0,
+      "pantry_loading_penalty": 18961198.0,
+      "verdict_fa": "ارزش‌آفرین",
+      "saturation_curve": [
+        {
+          "spend_multiplier": 0.0,
+          "response_index": 0.0
+        },
+        {
+          "spend_multiplier": 0.1,
+          "response_index": 0.1397
+        },
+        {
+          "spend_multiplier": 0.21,
+          "response_index": 0.3147
+        },
+        {
+          "spend_multiplier": 0.31,
+          "response_index": 0.4576
+        },
+        {
+          "spend_multiplier": 0.42,
+          "response_index": 0.565
+        },
+        {
+          "spend_multiplier": 0.52,
+          "response_index": 0.6448
+        },
+        {
+          "spend_multiplier": 0.62,
+          "response_index": 0.7047
+        },
+        {
+          "spend_multiplier": 0.73,
+          "response_index": 0.7504
+        },
+        {
+          "spend_multiplier": 0.83,
+          "response_index": 0.786
+        },
+        {
+          "spend_multiplier": 0.94,
+          "response_index": 0.8143
+        },
+        {
+          "spend_multiplier": 1.04,
+          "response_index": 0.837
+        },
+        {
+          "spend_multiplier": 1.15,
+          "response_index": 0.8556
+        },
+        {
+          "spend_multiplier": 1.25,
+          "response_index": 0.871
+        },
+        {
+          "spend_multiplier": 1.35,
+          "response_index": 0.8839
+        },
+        {
+          "spend_multiplier": 1.46,
+          "response_index": 0.8948
+        },
+        {
+          "spend_multiplier": 1.56,
+          "response_index": 0.9041
+        },
+        {
+          "spend_multiplier": 1.67,
+          "response_index": 0.9122
+        },
+        {
+          "spend_multiplier": 1.77,
+          "response_index": 0.9192
+        },
+        {
+          "spend_multiplier": 1.88,
+          "response_index": 0.9254
+        },
+        {
+          "spend_multiplier": 1.98,
+          "response_index": 0.9308
+        },
+        {
+          "spend_multiplier": 2.08,
+          "response_index": 0.9356
+        },
+        {
+          "spend_multiplier": 2.19,
+          "response_index": 0.9398
+        },
+        {
+          "spend_multiplier": 2.29,
+          "response_index": 0.9437
+        },
+        {
+          "spend_multiplier": 2.4,
+          "response_index": 0.9471
+        },
+        {
+          "spend_multiplier": 2.5,
+          "response_index": 0.9502
+        }
+      ]
+    },
+    {
+      "channel_key": "Channel1",
+      "channel_name_fa": "دیجیتال و ریتیل‌مدیا",
+      "adstock_decay_alpha": 0.537,
+      "half_life_weeks": 1.12,
+      "saturation_ec50_ratio": 0.35,
+      "current_saturation_pct": 82.8,
+      "bayesian_beta": 0.01,
+      "bayesian_se": 0.0222,
+      "pantry_pullforward_coef": 0.0,
+      "compounding_margin_30d": -80326783.0,
+      "compounding_margin_90d": 224781658.0,
+      "compounding_margin_180d": 385365048.0,
+      "pantry_loading_penalty": 0.0,
+      "verdict_fa": "خنثی",
+      "saturation_curve": [
+        {
+          "spend_multiplier": 0.0,
+          "response_index": 0.0
+        },
+        {
+          "spend_multiplier": 0.1,
+          "response_index": 0.1397
+        },
+        {
+          "spend_multiplier": 0.21,
+          "response_index": 0.3147
+        },
+        {
+          "spend_multiplier": 0.31,
+          "response_index": 0.4576
+        },
+        {
+          "spend_multiplier": 0.42,
+          "response_index": 0.565
+        },
+        {
+          "spend_multiplier": 0.52,
+          "response_index": 0.6448
+        },
+        {
+          "spend_multiplier": 0.62,
+          "response_index": 0.7047
+        },
+        {
+          "spend_multiplier": 0.73,
+          "response_index": 0.7504
+        },
+        {
+          "spend_multiplier": 0.83,
+          "response_index": 0.786
+        },
+        {
+          "spend_multiplier": 0.94,
+          "response_index": 0.8143
+        },
+        {
+          "spend_multiplier": 1.04,
+          "response_index": 0.837
+        },
+        {
+          "spend_multiplier": 1.15,
+          "response_index": 0.8556
+        },
+        {
+          "spend_multiplier": 1.25,
+          "response_index": 0.871
+        },
+        {
+          "spend_multiplier": 1.35,
+          "response_index": 0.8839
+        },
+        {
+          "spend_multiplier": 1.46,
+          "response_index": 0.8948
+        },
+        {
+          "spend_multiplier": 1.56,
+          "response_index": 0.9041
+        },
+        {
+          "spend_multiplier": 1.67,
+          "response_index": 0.9122
+        },
+        {
+          "spend_multiplier": 1.77,
+          "response_index": 0.9192
+        },
+        {
+          "spend_multiplier": 1.88,
+          "response_index": 0.9254
+        },
+        {
+          "spend_multiplier": 1.98,
+          "response_index": 0.9308
+        },
+        {
+          "spend_multiplier": 2.08,
+          "response_index": 0.9356
+        },
+        {
+          "spend_multiplier": 2.19,
+          "response_index": 0.9398
+        },
+        {
+          "spend_multiplier": 2.29,
+          "response_index": 0.9437
+        },
+        {
+          "spend_multiplier": 2.4,
+          "response_index": 0.9471
+        },
+        {
+          "spend_multiplier": 2.5,
+          "response_index": 0.9502
+        }
+      ]
+    },
+    {
+      "channel_key": "Channel2",
+      "channel_name_fa": "پروموشن داخل فروشگاه (POS)",
+      "adstock_decay_alpha": 0.734,
+      "half_life_weeks": 2.25,
+      "saturation_ec50_ratio": 0.35,
+      "current_saturation_pct": 82.8,
+      "bayesian_beta": 0.01,
+      "bayesian_se": 0.0184,
+      "pantry_pullforward_coef": 0.0,
+      "compounding_margin_30d": -29646153.0,
+      "compounding_margin_90d": 124211521.0,
+      "compounding_margin_180d": 205189244.0,
+      "pantry_loading_penalty": 0.0,
+      "verdict_fa": "ارزش‌آفرین",
+      "saturation_curve": [
+        {
+          "spend_multiplier": 0.0,
+          "response_index": 0.0
+        },
+        {
+          "spend_multiplier": 0.1,
+          "response_index": 0.1397
+        },
+        {
+          "spend_multiplier": 0.21,
+          "response_index": 0.3147
+        },
+        {
+          "spend_multiplier": 0.31,
+          "response_index": 0.4576
+        },
+        {
+          "spend_multiplier": 0.42,
+          "response_index": 0.565
+        },
+        {
+          "spend_multiplier": 0.52,
+          "response_index": 0.6448
+        },
+        {
+          "spend_multiplier": 0.62,
+          "response_index": 0.7047
+        },
+        {
+          "spend_multiplier": 0.73,
+          "response_index": 0.7504
+        },
+        {
+          "spend_multiplier": 0.83,
+          "response_index": 0.786
+        },
+        {
+          "spend_multiplier": 0.94,
+          "response_index": 0.8143
+        },
+        {
+          "spend_multiplier": 1.04,
+          "response_index": 0.837
+        },
+        {
+          "spend_multiplier": 1.15,
+          "response_index": 0.8556
+        },
+        {
+          "spend_multiplier": 1.25,
+          "response_index": 0.871
+        },
+        {
+          "spend_multiplier": 1.35,
+          "response_index": 0.8839
+        },
+        {
+          "spend_multiplier": 1.46,
+          "response_index": 0.8948
+        },
+        {
+          "spend_multiplier": 1.56,
+          "response_index": 0.9041
+        },
+        {
+          "spend_multiplier": 1.67,
+          "response_index": 0.9122
+        },
+        {
+          "spend_multiplier": 1.77,
+          "response_index": 0.9192
+        },
+        {
+          "spend_multiplier": 1.88,
+          "response_index": 0.9254
+        },
+        {
+          "spend_multiplier": 1.98,
+          "response_index": 0.9308
+        },
+        {
+          "spend_multiplier": 2.08,
+          "response_index": 0.9356
+        },
+        {
+          "spend_multiplier": 2.19,
+          "response_index": 0.9398
+        },
+        {
+          "spend_multiplier": 2.29,
+          "response_index": 0.9437
+        },
+        {
+          "spend_multiplier": 2.4,
+          "response_index": 0.9471
+        },
+        {
+          "spend_multiplier": 2.5,
+          "response_index": 0.9502
+        }
+      ]
+    },
+    {
+      "channel_key": "Channel3",
+      "channel_name_fa": "تخفیف پیامکی انبوه",
+      "adstock_decay_alpha": 0.281,
+      "half_life_weeks": 0.55,
+      "saturation_ec50_ratio": 0.35,
+      "current_saturation_pct": 82.8,
+      "bayesian_beta": 0.01,
+      "bayesian_se": 0.034,
+      "pantry_pullforward_coef": 0.0,
+      "compounding_margin_30d": -228485507.0,
+      "compounding_margin_90d": 224742715.0,
+      "compounding_margin_180d": 463283885.0,
+      "pantry_loading_penalty": 0.0,
+      "verdict_fa": "خنثی",
+      "saturation_curve": [
+        {
+          "spend_multiplier": 0.0,
+          "response_index": 0.0
+        },
+        {
+          "spend_multiplier": 0.1,
+          "response_index": 0.1397
+        },
+        {
+          "spend_multiplier": 0.21,
+          "response_index": 0.3147
+        },
+        {
+          "spend_multiplier": 0.31,
+          "response_index": 0.4576
+        },
+        {
+          "spend_multiplier": 0.42,
+          "response_index": 0.565
+        },
+        {
+          "spend_multiplier": 0.52,
+          "response_index": 0.6448
+        },
+        {
+          "spend_multiplier": 0.62,
+          "response_index": 0.7047
+        },
+        {
+          "spend_multiplier": 0.73,
+          "response_index": 0.7504
+        },
+        {
+          "spend_multiplier": 0.83,
+          "response_index": 0.786
+        },
+        {
+          "spend_multiplier": 0.94,
+          "response_index": 0.8143
+        },
+        {
+          "spend_multiplier": 1.04,
+          "response_index": 0.837
+        },
+        {
+          "spend_multiplier": 1.15,
+          "response_index": 0.8556
+        },
+        {
+          "spend_multiplier": 1.25,
+          "response_index": 0.871
+        },
+        {
+          "spend_multiplier": 1.35,
+          "response_index": 0.8839
+        },
+        {
+          "spend_multiplier": 1.46,
+          "response_index": 0.8948
+        },
+        {
+          "spend_multiplier": 1.56,
+          "response_index": 0.9041
+        },
+        {
+          "spend_multiplier": 1.67,
+          "response_index": 0.9122
+        },
+        {
+          "spend_multiplier": 1.77,
+          "response_index": 0.9192
+        },
+        {
+          "spend_multiplier": 1.88,
+          "response_index": 0.9254
+        },
+        {
+          "spend_multiplier": 1.98,
+          "response_index": 0.9308
+        },
+        {
+          "spend_multiplier": 2.08,
+          "response_index": 0.9356
+        },
+        {
+          "spend_multiplier": 2.19,
+          "response_index": 0.9398
+        },
+        {
+          "spend_multiplier": 2.29,
+          "response_index": 0.9437
+        },
+        {
+          "spend_multiplier": 2.4,
+          "response_index": 0.9471
+        },
+        {
+          "spend_multiplier": 2.5,
+          "response_index": 0.9502
+        }
+      ]
+    },
+    {
+      "channel_key": "Channel4",
+      "channel_name_fa": "رسانه انبوه (TV/OOH)",
+      "adstock_decay_alpha": 0.88,
+      "half_life_weeks": 5.42,
+      "saturation_ec50_ratio": 0.35,
+      "current_saturation_pct": 82.8,
+      "bayesian_beta": 0.01,
+      "bayesian_se": 0.0465,
+      "pantry_pullforward_coef": 0.0,
+      "compounding_margin_30d": -123645234.0,
+      "compounding_margin_90d": 645281119.0,
+      "compounding_margin_180d": 1049979200.0,
+      "pantry_loading_penalty": 0.0,
+      "verdict_fa": "ارزش‌آفرین",
+      "saturation_curve": [
+        {
+          "spend_multiplier": 0.0,
+          "response_index": 0.0
+        },
+        {
+          "spend_multiplier": 0.1,
+          "response_index": 0.1397
+        },
+        {
+          "spend_multiplier": 0.21,
+          "response_index": 0.3147
+        },
+        {
+          "spend_multiplier": 0.31,
+          "response_index": 0.4576
+        },
+        {
+          "spend_multiplier": 0.42,
+          "response_index": 0.565
+        },
+        {
+          "spend_multiplier": 0.52,
+          "response_index": 0.6448
+        },
+        {
+          "spend_multiplier": 0.62,
+          "response_index": 0.7047
+        },
+        {
+          "spend_multiplier": 0.73,
+          "response_index": 0.7504
+        },
+        {
+          "spend_multiplier": 0.83,
+          "response_index": 0.786
+        },
+        {
+          "spend_multiplier": 0.94,
+          "response_index": 0.8143
+        },
+        {
+          "spend_multiplier": 1.04,
+          "response_index": 0.837
+        },
+        {
+          "spend_multiplier": 1.15,
+          "response_index": 0.8556
+        },
+        {
+          "spend_multiplier": 1.25,
+          "response_index": 0.871
+        },
+        {
+          "spend_multiplier": 1.35,
+          "response_index": 0.8839
+        },
+        {
+          "spend_multiplier": 1.46,
+          "response_index": 0.8948
+        },
+        {
+          "spend_multiplier": 1.56,
+          "response_index": 0.9041
+        },
+        {
+          "spend_multiplier": 1.67,
+          "response_index": 0.9122
+        },
+        {
+          "spend_multiplier": 1.77,
+          "response_index": 0.9192
+        },
+        {
+          "spend_multiplier": 1.88,
+          "response_index": 0.9254
+        },
+        {
+          "spend_multiplier": 1.98,
+          "response_index": 0.9308
+        },
+        {
+          "spend_multiplier": 2.08,
+          "response_index": 0.9356
+        },
+        {
+          "spend_multiplier": 2.19,
+          "response_index": 0.9398
+        },
+        {
+          "spend_multiplier": 2.29,
+          "response_index": 0.9437
+        },
+        {
+          "spend_multiplier": 2.4,
+          "response_index": 0.9471
+        },
+        {
+          "spend_multiplier": 2.5,
+          "response_index": 0.9502
+        }
+      ]
+    }
+  ],
+  "spend_phasing_12w": [
+    {
+      "week": 1,
+      "total_budget_share_pct": 10.17,
+      "expected_response_idx": 0.043,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 2.03,
+        "دیجیتال و ریتیل‌مدیا": 2.03,
+        "پروموشن داخل فروشگاه (POS)": 2.03,
+        "تخفیف پیامکی انبوه": 2.03,
+        "رسانه انبوه (TV/OOH)": 2.03
+      }
+    },
+    {
+      "week": 2,
+      "total_budget_share_pct": 9.5,
+      "expected_response_idx": 0.043,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.9,
+        "دیجیتال و ریتیل‌مدیا": 1.9,
+        "پروموشن داخل فروشگاه (POS)": 1.9,
+        "تخفیف پیامکی انبوه": 1.9,
+        "رسانه انبوه (TV/OOH)": 1.9
+      }
+    },
+    {
+      "week": 3,
+      "total_budget_share_pct": 8.75,
+      "expected_response_idx": 0.042,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.75,
+        "دیجیتال و ریتیل‌مدیا": 1.75,
+        "پروموشن داخل فروشگاه (POS)": 1.75,
+        "تخفیف پیامکی انبوه": 1.75,
+        "رسانه انبوه (TV/OOH)": 1.75
+      }
+    },
+    {
+      "week": 4,
+      "total_budget_share_pct": 7.67,
+      "expected_response_idx": 0.04,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.53,
+        "دیجیتال و ریتیل‌مدیا": 1.53,
+        "پروموشن داخل فروشگاه (POS)": 1.53,
+        "تخفیف پیامکی انبوه": 1.53,
+        "رسانه انبوه (TV/OOH)": 1.53
+      }
+    },
+    {
+      "week": 5,
+      "total_budget_share_pct": 7.33,
+      "expected_response_idx": 0.04,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.47,
+        "دیجیتال و ریتیل‌مدیا": 1.47,
+        "پروموشن داخل فروشگاه (POS)": 1.47,
+        "تخفیف پیامکی انبوه": 1.47,
+        "رسانه انبوه (TV/OOH)": 1.47
+      }
+    },
+    {
+      "week": 6,
+      "total_budget_share_pct": 8.0,
+      "expected_response_idx": 0.041,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.6,
+        "دیجیتال و ریتیل‌مدیا": 1.6,
+        "پروموشن داخل فروشگاه (POS)": 1.6,
+        "تخفیف پیامکی انبوه": 1.6,
+        "رسانه انبوه (TV/OOH)": 1.6
+      }
+    },
+    {
+      "week": 7,
+      "total_budget_share_pct": 9.58,
+      "expected_response_idx": 0.043,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.92,
+        "دیجیتال و ریتیل‌مدیا": 1.92,
+        "پروموشن داخل فروشگاه (POS)": 1.92,
+        "تخفیف پیامکی انبوه": 1.92,
+        "رسانه انبوه (TV/OOH)": 1.92
+      }
+    },
+    {
+      "week": 8,
+      "total_budget_share_pct": 9.83,
+      "expected_response_idx": 0.043,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.97,
+        "دیجیتال و ریتیل‌مدیا": 1.97,
+        "پروموشن داخل فروشگاه (POS)": 1.97,
+        "تخفیف پیامکی انبوه": 1.97,
+        "رسانه انبوه (TV/OOH)": 1.97
+      }
+    },
+    {
+      "week": 9,
+      "total_budget_share_pct": 8.5,
+      "expected_response_idx": 0.042,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.7,
+        "دیجیتال و ریتیل‌مدیا": 1.7,
+        "پروموشن داخل فروشگاه (POS)": 1.7,
+        "تخفیف پیامکی انبوه": 1.7,
+        "رسانه انبوه (TV/OOH)": 1.7
+      }
+    },
+    {
+      "week": 10,
+      "total_budget_share_pct": 7.17,
+      "expected_response_idx": 0.04,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.43,
+        "دیجیتال و ریتیل‌مدیا": 1.43,
+        "پروموشن داخل فروشگاه (POS)": 1.43,
+        "تخفیف پیامکی انبوه": 1.43,
+        "رسانه انبوه (TV/OOH)": 1.43
+      }
+    },
+    {
+      "week": 11,
+      "total_budget_share_pct": 6.83,
+      "expected_response_idx": 0.039,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.37,
+        "دیجیتال و ریتیل‌مدیا": 1.37,
+        "پروموشن داخل فروشگاه (POS)": 1.37,
+        "تخفیف پیامکی انبوه": 1.37,
+        "رسانه انبوه (TV/OOH)": 1.37
+      }
+    },
+    {
+      "week": 12,
+      "total_budget_share_pct": 6.67,
+      "expected_response_idx": 0.039,
+      "channel_shares": {
+        "اینفلوئنسر مارکتینگ": 1.33,
+        "دیجیتال و ریتیل‌مدیا": 1.33,
+        "پروموشن داخل فروشگاه (POS)": 1.33,
+        "تخفیف پیامکی انبوه": 1.33,
+        "رسانه انبوه (TV/OOH)": 1.33
+      }
+    }
+  ],
+  "code_hash": "c7288b5968928683c1409e6a1d60fe713ee749a3ebe79f6d4e72fceceb7bb325",
+  "data_hash": "236a31fdf05779819c036f5b0a616f54e34d70c50436c283c1a2444acaa23795",
+  "config_hash": "b20a20f7af67053c754da8ceb0f09d4adf066d87504b7d1ef4900ebe6f97f75c",
+  "tuned_on_max_date": "2017-07-16",
+  "determinism_profile": {
+    "force_row_wise": true,
+    "deterministic": true,
+    "num_threads": 1,
+    "seed": 42
+  }
+}

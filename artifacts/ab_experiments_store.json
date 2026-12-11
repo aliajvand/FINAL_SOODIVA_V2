@@ -1,0 +1,178 @@
+[
+  {
+    "experiment_id": "EXP-1403-M8-01",
+    "title_fa": "آزمون قیمت‌گذاری بهینه M8 و کف سود نقدی در منطقه تهران-جنوب",
+    "hypothesis_fa": "اعمال سقف افزایش قیمت هوشمند و قفل کف سود نقدی، حاشیه سود خالص ۶۰روزه را حداقل ۴٪ افزایش می‌دهد.",
+    "target_module": "M8",
+    "treatment_regions": [
+      "REG-THR"
+    ],
+    "control_regions": [
+      "REG-ESF",
+      "REG-FRS"
+    ],
+    "propensity_match_score": 0.942,
+    "pre_trend_parallel_ok": true,
+    "spillover_guard_ok": true,
+    "start_date": "2024-06-01",
+    "end_date": "2024-07-31",
+    "start_jalali": "1403/03/12",
+    "end_jalali": "1403/05/10",
+    "status": "RUNNING",
+    "cash_margin_lift_pct": 4.82,
+    "p_value": 0.0084,
+    "ci_95_lower": 3.67,
+    "ci_95_upper": 5.97,
+    "cfo_audit_summary_fa": "رشد حاشیه سود نقدی +4.82% با سطح اطمینان 95% معنادار است.",
+    "daily_series": [
+      {
+        "day": 5,
+        "treatment_margin_idx": 100.0,
+        "control_margin_idx": 100.0
+      },
+      {
+        "day": 10,
+        "treatment_margin_idx": 100.48,
+        "control_margin_idx": 100.06
+      },
+      {
+        "day": 15,
+        "treatment_margin_idx": 100.96,
+        "control_margin_idx": 100.12
+      },
+      {
+        "day": 20,
+        "treatment_margin_idx": 101.44,
+        "control_margin_idx": 100.18
+      },
+      {
+        "day": 25,
+        "treatment_margin_idx": 101.92,
+        "control_margin_idx": 100.24
+      },
+      {
+        "day": 30,
+        "treatment_margin_idx": 102.4,
+        "control_margin_idx": 100.3
+      },
+      {
+        "day": 35,
+        "treatment_margin_idx": 102.88,
+        "control_margin_idx": 100.36
+      },
+      {
+        "day": 40,
+        "treatment_margin_idx": 103.36,
+        "control_margin_idx": 100.42
+      },
+      {
+        "day": 45,
+        "treatment_margin_idx": 103.84,
+        "control_margin_idx": 100.48
+      },
+      {
+        "day": 50,
+        "treatment_margin_idx": 104.32,
+        "control_margin_idx": 100.54
+      },
+      {
+        "day": 55,
+        "treatment_margin_idx": 104.8,
+        "control_margin_idx": 100.6
+      },
+      {
+        "day": 60,
+        "treatment_margin_idx": 105.28,
+        "control_margin_idx": 100.66
+      }
+    ]
+  },
+  {
+    "experiment_id": "EXP-1403-BND-02",
+    "title_fa": "آزمون باندل سودآور کالاهای رسوبی پس از موج تورمی در خراسان",
+    "hypothesis_fa": "جایگزینی تخفیف مستقیم با باندل کالای رسوبی + کالای لنگر، نرخ تخلیه انبار را بدون افت سود افزایش می‌دهد.",
+    "target_module": "M8_BUNDLE",
+    "treatment_regions": [
+      "REG-KHR"
+    ],
+    "control_regions": [
+      "REG-AZE",
+      "REG-KRM"
+    ],
+    "propensity_match_score": 0.916,
+    "pre_trend_parallel_ok": true,
+    "spillover_guard_ok": true,
+    "start_date": "2024-04-01",
+    "end_date": "2024-05-31",
+    "start_jalali": "1403/01/13",
+    "end_jalali": "1403/03/11",
+    "status": "COMPLETED",
+    "cash_margin_lift_pct": 3.96,
+    "p_value": 0.0142,
+    "ci_95_lower": 3.01,
+    "ci_95_upper": 4.91,
+    "cfo_audit_summary_fa": "پایلوت باندل هوشمند با رشد سود نقدی +3.96% تکمیل و تایید شد.",
+    "daily_series": [
+      {
+        "day": 5,
+        "treatment_margin_idx": 100.0,
+        "control_margin_idx": 100.0
+      },
+      {
+        "day": 10,
+        "treatment_margin_idx": 100.41,
+        "control_margin_idx": 100.08
+      },
+      {
+        "day": 15,
+        "treatment_margin_idx": 100.82,
+        "control_margin_idx": 100.16
+      },
+      {
+        "day": 20,
+        "treatment_margin_idx": 101.23,
+        "control_margin_idx": 100.24
+      },
+      {
+        "day": 25,
+        "treatment_margin_idx": 101.64,
+        "control_margin_idx": 100.32
+      },
+      {
+        "day": 30,
+        "treatment_margin_idx": 102.05,
+        "control_margin_idx": 100.4
+      },
+      {
+        "day": 35,
+        "treatment_margin_idx": 102.46,
+        "control_margin_idx": 100.48
+      },
+      {
+        "day": 40,
+        "treatment_margin_idx": 102.87,
+        "control_margin_idx": 100.56
+      },
+      {
+        "day": 45,
+        "treatment_margin_idx": 103.28,
+        "control_margin_idx": 100.64
+      },
+      {
+        "day": 50,
+        "treatment_margin_idx": 103.69,
+        "control_margin_idx": 100.72
+      },
+      {
+        "day": 55,
+        "treatment_margin_idx": 104.1,
+        "control_margin_idx": 100.8
+      },
+      {
+        "day": 60,
+        "treatment_margin_idx": 104.51,
+        "control_margin_idx": 100.88
+      }
+    ]
+  }
+]

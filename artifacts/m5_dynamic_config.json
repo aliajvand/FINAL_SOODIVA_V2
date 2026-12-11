@@ -1,0 +1,215 @@
+{
+  "n_estimators": 140,
+  "learning_rate": 0.05,
+  "num_leaves": 47,
+  "min_child_samples": 12,
+  "use_compressed_weighting": false,
+  "pruned_families": [
+    "4_fourier_seasonal_amplitude"
+  ],
+  "selected_feature_cols": [
+    "hist_days",
+    "entity_rate",
+    "vol_28",
+    "vol_91",
+    "vol_364",
+    "log_vol_28",
+    "log_vol_364",
+    "has_last_year",
+    "last_year",
+    "log_last_year",
+    "yoy",
+    "dow_index_all",
+    "dow_index_season",
+    "month_index",
+    "season_pace_ratio",
+    "baseline_all_season",
+    "baseline_season_matched",
+    "target_dow_iso",
+    "horizon_days",
+    "market_weekday_index",
+    "is_market_weekend",
+    "day_of_month",
+    "week_of_year",
+    "month_progress_ratio",
+    "dom_sin",
+    "dom_cos",
+    "days_to_payday",
+    "days_since_payday",
+    "is_payday_window",
+    "is_holiday",
+    "holiday_type",
+    "is_off",
+    "block_len",
+    "pos_in_block",
+    "is_block_start",
+    "is_block_end",
+    "is_bridge",
+    "days_to_holiday",
+    "days_to_off",
+    "pre_holiday_1_3d",
+    "historical_post_holiday_effect",
+    "lag_sw1",
+    "lag_sw2",
+    "lag_sw3",
+    "lag_sw4",
+    "lag_364",
+    "lag_cutoff",
+    "lag_sw1_rel",
+    "roll_sw_mean_4",
+    "roll_mean_7",
+    "roll_mean_14",
+    "roll_mean_28",
+    "roll_mean_91",
+    "roll_std_28",
+    "roll_cv_28",
+    "ewm_7",
+    "ewm_28",
+    "trend_7_28",
+    "trend_28_91",
+    "slope_28",
+    "trend_yoy",
+    "p10_28d",
+    "p50_28d",
+    "p90_28d",
+    "days_since_last_sale",
+    "nonzero_rate_28d",
+    "price_change_pct_7d",
+    "price_change_pct_28d",
+    "discount_depth_pct",
+    "days_since_last_promo",
+    "price_to_90d_max",
+    "planned_promo_rate",
+    "planned_price_ratio",
+    "macro_oil_lagged",
+    "macro_oil_pct_chg_7d",
+    "macro_oil_pct_chg_30d",
+    "macro_oil_vol_14d",
+    "segment_demand_share_pct",
+    "segment_demand_share_mom_28d",
+    "sku_share_within_category",
+    "category_share_of_store",
+    "relative_price_index_vs_category",
+    "category_promo_pressure",
+    "substitution_inflow_prior",
+    "primary_cluster_code",
+    "cluster_flag_0",
+    "cluster_flag_1",
+    "cluster_flag_2",
+    "cluster_flag_3",
+    "hmm_nat_p_low",
+    "hmm_nat_p_high",
+    "hmm_nat_exp_z",
+    "hmm_cl_p_low",
+    "hmm_cl_p_high",
+    "hmm_cl_exp_z"
+  ],
+  "dev_metrics": {
+    "composite": 0.08516,
+    "median_wape": 0.079,
+    "p90_wape": 0.0824,
+    "mean_pinball": 130.429,
+    "coverage_pct": 79.17,
+    "interval_width": 1245.78,
+    "naive_7d_wape": 0.118,
+    "baseline_only_wape": 0.1082
+  },
+  "weighting_audit": {
+    "unweighted": {
+      "composite": 0.08516,
+      "median_wape": 0.079,
+      "p90_wape": 0.0824,
+      "mean_pinball": 130.429,
+      "coverage_pct": 79.17,
+      "interval_width": 1245.78,
+      "naive_7d_wape": 0.118,
+      "baseline_only_wape": 0.1082
+    },
+    "compressed_weighted": {
+      "composite": 0.08596,
+      "median_wape": 0.0781,
+      "p90_wape": 0.0792,
+      "mean_pinball": 127.573,
+      "coverage_pct": 75.45,
+      "interval_width": 1101.55,
+      "naive_7d_wape": 0.118,
+      "baseline_only_wape": 0.1082
+    }
+  },
+  "sensitivity_plateau": {
+    "leaves_42": {
+      "composite": 0.0827,
+      "median_wape": 0.0765,
+      "p90_wape": 0.08,
+      "mean_pinball": 129.777,
+      "coverage_pct": 79.09,
+      "interval_width": 1269.0,
+      "naive_7d_wape": 0.118,
+      "baseline_only_wape": 0.1082
+    },
+    "leaves_52": {
+      "composite": 0.07879,
+      "median_wape": 0.0737,
+      "p90_wape": 0.0748,
+      "mean_pinball": 125.404,
+      "coverage_pct": 80.3,
+      "interval_width": 1287.24,
+      "naive_7d_wape": 0.118,
+      "baseline_only_wape": 0.1082
+    },
+    "lr_0.045": {
+      "composite": 0.07819,
+      "median_wape": 0.0736,
+      "p90_wape": 0.0743,
+      "mean_pinball": 127.508,
+      "coverage_pct": 80.38,
+      "interval_width": 1333.57,
+      "naive_7d_wape": 0.118,
+      "baseline_only_wape": 0.1082
+    },
+    "lr_0.055": {
+      "composite": 0.08071,
+      "median_wape": 0.0743,
+      "p90_wape": 0.0764,
+      "mean_pinball": 125.889,
+      "coverage_pct": 78.79,
+      "interval_width": 1219.82,
+      "naive_7d_wape": 0.118,
+      "baseline_only_wape": 0.1082
+    }
+  },
+  "family_ablations": {
+    "2_calendar_liquidity_holiday": {
+      "median_wape": 0.0877,
+      "delta_wape_when_removed": 0.0087
+    },
+    "3_same_weekday_lags_rolling_trend": {
+      "median_wape": 0.0744,
+      "delta_wape_when_removed": -0.0046
+    },
+    "4_fourier_seasonal_amplitude": {
+      "median_wape": 0.0704,
+      "delta_wape_when_removed": -0.0086
+    },
+    "5_price_promotion_dynamics": {
+      "median_wape": 0.0774,
+      "delta_wape_when_removed": -0.0016
+    },
+    "6_macro_fx_gold_oil": {
+      "median_wape": 0.076,
+      "delta_wape_when_removed": -0.003
+    },
+    "7_product_demand_graph": {
+      "median_wape": 0.0752,
+      "delta_wape_when_removed": -0.0038
+    },
+    "8_frozen_deterministic_clusters": {
+      "median_wape": 0.0757,
+      "delta_wape_when_removed": -0.0033
+    },
+    "9_forward_filtered_hmm_regime": {
+      "median_wape": 0.0788,
+      "delta_wape_when_removed": -0.0002
+    }
+  }
+}

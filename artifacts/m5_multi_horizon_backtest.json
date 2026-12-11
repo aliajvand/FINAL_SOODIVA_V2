@@ -1,0 +1,293 @@
+{
+  "model_key": "M5_MULTI_HORIZON",
+  "dataset_source": "benchmark_iran_36m (6 categories x 1,096 calendar days, 1401-1403)",
+  "date_span": {
+    "min_date": "2022-03-21",
+    "max_date": "2025-03-20",
+    "total_calendar_days": 1096
+  },
+  "horizons_evaluated": [
+    7,
+    30,
+    90,
+    180,
+    365
+  ],
+  "per_horizon": {
+    "7": {
+      "horizon_days": 7,
+      "n_origins": 5,
+      "n_eval_rows": 114,
+      "wape": 0.1245,
+      "seasonal_naive_wape": 0.1013,
+      "fva": -0.0232,
+      "bias": 0.0323,
+      "cqr_empirical_coverage_pct": 73.68,
+      "mean_band_width_pct": 42.16,
+      "median_band_width_pct": 38.49,
+      "non_crossing_violations": 0,
+      "origins": [
+        {
+          "origin_date": "2023-08-13",
+          "origin_jalali": "1402/05/22",
+          "n_eval_rows": 18,
+          "wape": 0.092,
+          "cqr_coverage_pct": 94.44,
+          "q_cqr": 0.0139
+        },
+        {
+          "origin_date": "2023-12-30",
+          "origin_jalali": "1402/10/09",
+          "n_eval_rows": 36,
+          "wape": 0.1107,
+          "cqr_coverage_pct": 75.0,
+          "q_cqr": -0.0256
+        },
+        {
+          "origin_date": "2024-05-13",
+          "origin_jalali": "1403/02/24",
+          "n_eval_rows": 24,
+          "wape": 0.2053,
+          "cqr_coverage_pct": 54.17,
+          "q_cqr": -0.0446
+        },
+        {
+          "origin_date": "2024-09-25",
+          "origin_jalali": "1403/07/04",
+          "n_eval_rows": 18,
+          "wape": 0.0963,
+          "cqr_coverage_pct": 83.33,
+          "q_cqr": -0.0264
+        },
+        {
+          "origin_date": "2025-02-06",
+          "origin_jalali": "1403/11/18",
+          "n_eval_rows": 18,
+          "wape": 0.1088,
+          "cqr_coverage_pct": 66.67,
+          "q_cqr": -0.0785
+        }
+      ]
+    },
+    "30": {
+      "horizon_days": 30,
+      "n_origins": 5,
+      "n_eval_rows": 552,
+      "wape": 0.1284,
+      "seasonal_naive_wape": 0.1034,
+      "fva": -0.025,
+      "bias": 0.0505,
+      "cqr_empirical_coverage_pct": 77.36,
+      "mean_band_width_pct": 47.41,
+      "median_band_width_pct": 42.3,
+      "non_crossing_violations": 0,
+      "origins": [
+        {
+          "origin_date": "2023-08-13",
+          "origin_jalali": "1402/05/22",
+          "n_eval_rows": 108,
+          "wape": 0.0944,
+          "cqr_coverage_pct": 96.3,
+          "q_cqr": 0.0619
+        },
+        {
+          "origin_date": "2023-12-22",
+          "origin_jalali": "1402/10/01",
+          "n_eval_rows": 108,
+          "wape": 0.143,
+          "cqr_coverage_pct": 78.7,
+          "q_cqr": -0.08
+        },
+        {
+          "origin_date": "2024-05-02",
+          "origin_jalali": "1403/02/13",
+          "n_eval_rows": 108,
+          "wape": 0.1804,
+          "cqr_coverage_pct": 54.63,
+          "q_cqr": -0.0766
+        },
+        {
+          "origin_date": "2024-09-09",
+          "origin_jalali": "1403/06/19",
+          "n_eval_rows": 120,
+          "wape": 0.1171,
+          "cqr_coverage_pct": 75.83,
+          "q_cqr": -0.08
+        },
+        {
+          "origin_date": "2025-01-15",
+          "origin_jalali": "1403/10/26",
+          "n_eval_rows": 108,
+          "wape": 0.1094,
+          "cqr_coverage_pct": 81.48,
+          "q_cqr": -0.08
+        }
+      ]
+    },
+    "90": {
+      "horizon_days": 90,
+      "n_origins": 4,
+      "n_eval_rows": 1380,
+      "wape": 0.1683,
+      "seasonal_naive_wape": 0.1375,
+      "fva": -0.0308,
+      "bias": -0.0788,
+      "cqr_empirical_coverage_pct": 75.14,
+      "mean_band_width_pct": 56.59,
+      "median_band_width_pct": 52.59,
+      "non_crossing_violations": 0,
+      "origins": [
+        {
+          "origin_date": "2023-08-13",
+          "origin_jalali": "1402/05/22",
+          "n_eval_rows": 342,
+          "wape": 0.2443,
+          "cqr_coverage_pct": 64.91,
+          "q_cqr": -0.0233
+        },
+        {
+          "origin_date": "2024-01-14",
+          "origin_jalali": "1402/10/24",
+          "n_eval_rows": 342,
+          "wape": 0.1779,
+          "cqr_coverage_pct": 63.16,
+          "q_cqr": -0.0601
+        },
+        {
+          "origin_date": "2024-06-17",
+          "origin_jalali": "1403/03/28",
+          "n_eval_rows": 348,
+          "wape": 0.1473,
+          "cqr_coverage_pct": 84.48,
+          "q_cqr": -0.08
+        },
+        {
+          "origin_date": "2024-11-19",
+          "origin_jalali": "1403/08/29",
+          "n_eval_rows": 348,
+          "wape": 0.1035,
+          "cqr_coverage_pct": 87.64,
+          "q_cqr": -0.08
+        }
+      ]
+    },
+    "180": {
+      "horizon_days": 180,
+      "n_origins": 3,
+      "n_eval_rows": 2052,
+      "wape": 0.1718,
+      "seasonal_naive_wape": 0.1302,
+      "fva": -0.0417,
+      "bias": -0.0529,
+      "cqr_empirical_coverage_pct": 76.95,
+      "mean_band_width_pct": 62.37,
+      "median_band_width_pct": 58.97,
+      "non_crossing_violations": 0,
+      "origins": [
+        {
+          "origin_date": "2023-08-13",
+          "origin_jalali": "1402/05/22",
+          "n_eval_rows": 678,
+          "wape": 0.1961,
+          "cqr_coverage_pct": 77.29,
+          "q_cqr": -0.0313
+        },
+        {
+          "origin_date": "2024-02-16",
+          "origin_jalali": "1402/11/27",
+          "n_eval_rows": 684,
+          "wape": 0.1558,
+          "cqr_coverage_pct": 76.32,
+          "q_cqr": -0.0742
+        },
+        {
+          "origin_date": "2024-08-21",
+          "origin_jalali": "1403/05/31",
+          "n_eval_rows": 690,
+          "wape": 0.1653,
+          "cqr_coverage_pct": 77.25,
+          "q_cqr": -0.08
+        }
+      ]
+    },
+    "365": {
+      "horizon_days": 365,
+      "n_origins": 2,
+      "n_eval_rows": 2772,
+      "wape": 0.2268,
+      "seasonal_naive_wape": 0.1384,
+      "fva": -0.0884,
+      "bias": -0.1637,
+      "cqr_empirical_coverage_pct": 69.19,
+      "mean_band_width_pct": 77.78,
+      "median_band_width_pct": 72.36,
+      "non_crossing_violations": 0,
+      "origins": [
+        {
+          "origin_date": "2023-08-13",
+          "origin_jalali": "1402/05/22",
+          "n_eval_rows": 1386,
+          "wape": 0.2449,
+          "cqr_coverage_pct": 68.4,
+          "q_cqr": -0.0392
+        },
+        {
+          "origin_date": "2024-02-18",
+          "origin_jalali": "1402/11/29",
+          "n_eval_rows": 1386,
+          "wape": 0.2087,
+          "cqr_coverage_pct": 69.99,
+          "q_cqr": -0.0681
+        }
+      ]
+    }
+  },
+  "blind_30d_wape": 0.1321,
+  "monotonic_band_widening_verified": true,
+  "ramadan_annual_shift_diagnostics": [
+    {
+      "hijri_year": 1443,
+      "jalali_year": 1401,
+      "jalali_date": "1401/01/13",
+      "cal_date": "2022-04-02",
+      "lunar_interval_days": null,
+      "annual_solar_shift_days": null
+    },
+    {
+      "hijri_year": 1444,
+      "jalali_year": 1402,
+      "jalali_date": "1402/01/03",
+      "cal_date": "2023-03-23",
+      "lunar_interval_days": 355,
+      "annual_solar_shift_days": -10
+    },
+    {
+      "hijri_year": 1445,
+      "jalali_year": 1402,
+      "jalali_date": "1402/12/21",
+      "cal_date": "2024-03-11",
+      "lunar_interval_days": 354,
+      "annual_solar_shift_days": -11
+    },
+    {
+      "hijri_year": 1446,
+      "jalali_year": 1403,
+      "jalali_date": "1403/12/11",
+      "cal_date": "2025-03-01",
+      "lunar_interval_days": 355,
+      "annual_solar_shift_days": -11
+    }
+  ],
+  "leakage_audit_status": "VERIFIED_ZERO_LEAK",
+  "elapsed_sec": 11.12,
+  "code_hash": "c7288b5968928683c1409e6a1d60fe713ee749a3ebe79f6d4e72fceceb7bb325",
+  "data_hash": "236a31fdf05779819c036f5b0a616f54e34d70c50436c283c1a2444acaa23795",
+  "config_hash": "b20a20f7af67053c754da8ceb0f09d4adf066d87504b7d1ef4900ebe6f97f75c",
+  "tuned_on_max_date": "2017-07-16",
+  "determinism_profile": {
+    "force_row_wise": true,
+    "deterministic": true,
+    "num_threads": 1,
+    "seed": 42
+  }
+}

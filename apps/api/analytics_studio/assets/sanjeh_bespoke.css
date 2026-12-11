@@ -1,0 +1,200 @@
+/* Offline/Air-Gapped Local Font Stack (Zero External CDN Requests) */
+
+:root {
+  --dash-canvas: #060911;
+  --dash-surface: rgba(12, 18, 32, 0.72);
+  --dash-elevated: rgba(17, 25, 44, 0.90);
+  --dash-border: rgba(255, 255, 255, 0.085);
+  --dash-border-strong: rgba(255, 255, 255, 0.16);
+  --dash-specular: rgba(255, 255, 255, 0.12);
+  --dash-text: #f8fafc;
+  --dash-muted: #8b9bb4;
+  --dash-accent: #ff6b4a;
+  --dash-profit: #10b981;
+  --dash-ai: #38bdf8;
+  --dash-shadow: 0 20px 48px -18px rgba(0, 0, 0, 0.68), 0 2px 10px -2px rgba(0, 0, 0, 0.38);
+  --dash-font-fa: "Dana", "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --dash-font-num: "Dana FaNum", "Inter", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+}
+
+.sanjeh-dash-root[data-theme="light"] {
+  --dash-canvas: #f4f6fa;
+  --dash-surface: rgba(255, 255, 255, 0.80);
+  --dash-elevated: rgba(255, 255, 255, 0.94);
+  --dash-border: rgba(15, 23, 42, 0.085);
+  --dash-border-strong: rgba(15, 23, 42, 0.15);
+  --dash-specular: rgba(255, 255, 255, 0.95);
+  --dash-text: #0b1220;
+  --dash-muted: #52627a;
+  --dash-accent: #d94420;
+  --dash-profit: #047857;
+  --dash-ai: #1d4ed8;
+  --dash-shadow: 0 12px 34px -14px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--dash-font-fa) !important;
+  overflow-x: hidden !important;
+  background: transparent;
+}
+
+.sanjeh-dash-root {
+  background-color: var(--dash-canvas);
+  background-image:
+    radial-gradient(640px circle at 14% 10%, rgba(56, 189, 248, 0.08), transparent 64%),
+    radial-gradient(560px circle at 88% 16%, rgba(255, 107, 74, 0.07), transparent 62%),
+    radial-gradient(600px circle at 74% 88%, rgba(16, 185, 129, 0.06), transparent 64%);
+  color: var(--dash-text);
+  min-height: 100vh;
+  padding: 14px 16px;
+  direction: rtl;
+  transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.sanjeh-dash-root[data-theme="light"] {
+  background-image:
+    radial-gradient(640px circle at 14% 10%, rgba(29, 78, 216, 0.055), transparent 64%),
+    radial-gradient(560px circle at 88% 16%, rgba(217, 68, 32, 0.05), transparent 62%),
+    radial-gradient(600px circle at 74% 88%, rgba(4, 120, 87, 0.045), transparent 64%);
+}
+
+.sanjeh-dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  box-shadow: inset 0 1px 0 var(--dash-specular), var(--dash-shadow);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: 20px;
+}
+
+.sanjeh-dash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sanjeh-dash-kpi-card {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  box-shadow: inset 0 1px 0 var(--dash-specular), var(--dash-shadow);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: 18px;
+  padding: 10px 14px;
+}
+
+.sanjeh-dash-kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dash-muted);
+}
+
+.sanjeh-dash-kpi-value {
+  font-family: var(--dash-font-num);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--dash-ai);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.sanjeh-dash-chart-card {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  box-shadow: inset 0 1px 0 var(--dash-specular), var(--dash-shadow);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: 20px;
+  padding: 12px;
+}
+
+/* Liquid Glass Dropdown Skinning — eliminate Dash 4.x default white chrome */
+.dash-dropdown,
+button.dash-dropdown,
+.dash-dropdown-wrapper button,
+.Select-control {
+  background: var(--dash-elevated) !important;
+  border: 1px solid var(--dash-border-strong) !important;
+  border-radius: 14px !important;
+  color: var(--dash-text) !important;
+  min-height: 36px !important;
+  font-family: var(--dash-font-fa) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: inset 0 1px 0 var(--dash-specular) !important;
+}
+
+.dash-dropdown *,
+button.dash-dropdown *,
+.dash-dropdown-value,
+.dash-dropdown-trigger-icon {
+  color: var(--dash-text) !important;
+}
+
+.dash-dropdown-content,
+[role="listbox"],
+.Select-menu-outer {
+  background: var(--dash-elevated) !important;
+  border: 1px solid var(--dash-border-strong) !important;
+  border-radius: 14px !important;
+  color: var(--dash-text) !important;
+  margin-top: 4px !important;
+  backdrop-filter: blur(24px) saturate(185%) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32) !important;
+  z-index: 99 !important;
+}
+
+.dash-dropdown-option,
+[role="option"] {
+  background: transparent !important;
+  color: var(--dash-text) !important;
+  font-family: var(--dash-font-fa) !important;
+  font-size: 12px !important;
+}
+
+.dash-dropdown-option:hover,
+[role="option"]:hover,
+[role="option"][data-highlighted] {
+  background: rgba(56, 189, 248, 0.14) !important;
+  color: var(--dash-ai) !important;
+}
+
+.Select-value-label,
+.Select-placeholder,
+.Select-input > input {
+  color: var(--dash-text) !important;
+  font-family: var(--dash-font-fa) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.VirtualizedSelectOption {
+  background: transparent !important;
+  color: var(--dash-text) !important;
+  font-size: 12px !important;
+  padding: 8px 12px !important;
+}
+
+.VirtualizedSelectFocusedOption {
+  background: rgba(56, 189, 248, 0.14) !important;
+  color: var(--dash-ai) !important;
+}
+
+/* Hide Plotly modebar & Dash loading spinners completely */
+.modebar,
+.modebar-container,
+._dash-loading {
+  display: none !important;
+  visibility: hidden !important;
+}

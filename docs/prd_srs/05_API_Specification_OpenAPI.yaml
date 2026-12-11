@@ -1,0 +1,292 @@
+openapi: 3.1.0
+info:
+  title: SANJEH 8-Module Decision Intelligence, Analytics & Topology API
+  version: 3.2.0
+  description: >
+    Modular REST API for M1-M8 (Distribution Network & Demand Forecasting +
+    Pricing Optimization & Sales Planning), Customer EDA & Model Diagnostics
+    (Plotly JSON + Mounted Dash Studio), 3-Stage Decision Topology Graph,
+    5-Act Cinematic Briefing, Mobile PWA, and Whisper AI Agent Workflow.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local / Docker FastAPI Server
+
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    DataHealthReport:
+      type: object
+      properties:
+        job_id: { type: string, format: uuid }
+        overall_score: { type: number, minimum: 0, maximum: 100 }
+        row_count: { type: integer }
+        module_readiness:
+          type: object
+          additionalProperties:
+            type: string
+            enum: [READY, DEGRADED, BLOCKED]
+        warnings:
+          type: array
+          items: { type: string }
+
+    PlotlyAnalyticsResponse:
+      type: object
+      properties:
+        scope: { type: string, enum: [CUSTOMER_EDA, MODEL_DIAGNOSTICS, AGENT_GENERATED] }
+        dataset_summary:
+          type: object
+          additionalProperties: true
+        figures:
+          type: array
+          items:
+            type: object
+            properties:
+              chart_id: { type: string }
+              title_fa: { type: string }
+              insight_fa: { type: string }
+              plotly_json: { type: object }
+
+    TopologyGraphResponse:
+      type: object
+      properties:
+        mode: { type: string, enum: [network_churn, demand_shocks, price_cannibalization] }
+        period_month: { type: string }
+        clusters: { type: array, items: { type: object } }
+        nodes: { type: array, items: { type: object } }
+        edges: { type: array, items: { type: object } }
+        impact_ranking: { type: array, items: { type: object } }
+        timeline_months: { type: array, items: { type: string } }
+        focal_dual_wing: { type: object }
+        detail_rows: { type: array, items: { type: object } }
+
+    WhatIfRequest:
+      type: object
+      required: [sku_id, horizon_days, price_change_pct]
+      properties:
+        sku_id: { type: string }
+        region_or_cluster: { type: string }
+        horizon_days: { type: integer, default: 30 }
+        price_change_pct: { type: number, minimum: -0.5, maximum: 1.0 }
+        promo_discount_pct: { type: number, minimum: 0, maximum: 0.6, default: 0 }
+        include_cannibalization: { type: boolean, default: true }
+
+    OptimizeRunRequest:
+      type: object
+      required: [scenario_name, horizon_days, min_portfolio_margin_pct]
+      properties:
+        scenario_name: { type: string }
+        horizon_days: { type: integer, default: 30 }
+        max_price_increase_pct: { type: number, default: 0.12 }
+        max_price_decrease_pct: { type: number, default: 0.05 }
+        min_portfolio_margin_pct: { type: number, default: 0.18 }
+        enable_cannibalization: { type: boolean, default: true }
+        respect_inventory_cap: { type: boolean, default: true }
+        locked_sku_prices:
+          type: object
+          additionalProperties: { type: number }
+
+    WhisperQueryRequest:
+      type: object
+      required: [query]
+      properties:
+        query: { type: string }
+        channel: { type: string, enum: [WEB, ANALYTICS_COPILOT, MOBILE_PWA], default: WEB }
+        active_context:
+          type: object
+          additionalProperties: true
+
+paths:
+  /health:
+    get:
+      summary: Service health, GPU status, Dash studio status, and loaded M1-M8 manifest
+      tags: [Platform]
+      responses:
+        '200': { description: Healthy service status }
+
+  /ingestion/upload:
+    post:
+      summary: Upload customer dataset and run Data Health Gate + auto-refresh EDA cache
+      tags: [Data Ingestion]
+      responses:
+        '202':
+          description: Health report returned
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DataHealthReport' }
+
+  /analytics/customer-eda:
+    get:
+      summary: Interactive Plotly figures analyzing customer raw/uploaded data (Pareto, seasonality, price-volume, stockout)
+      tags: [Analytics Studio - Plotly & Dash]
+      parameters:
+        - name: region
+          in: query
+          schema: { type: string }
+        - name: category
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Plotly JSON figures and executive EDA insights
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PlotlyAnalyticsResponse' }
+
+  /analytics/model-diagnostics:
+    get:
+      summary: Interactive Plotly figures analyzing M1-M8 model outputs (backtest residuals, SHAP, cross-elasticity, saturation)
+      tags: [Analytics Studio - Plotly & Dash]
+      parameters:
+        - name: module
+          in: query
+          schema: { type: string, enum: [ALL, M1, M2, M3, M4, M5, M6, M7, M8], default: ALL }
+      responses:
+        '200':
+          description: Model diagnostic Plotly JSON figures
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PlotlyAnalyticsResponse' }
+
+  /analytics/agent-query:
+    post:
+      summary: AI Agent-assisted dynamic Plotly chart & data insight builder (Polars/DuckDB + Gemini Flash, ZERO LLM math)
+      tags: [Analytics Studio - Plotly & Dash]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WhisperQueryRequest' }
+      responses:
+        '200': { description: Dynamic Plotly figure JSON, Persian analysis, and tool execution trace }
+
+  /topology/graph:
+    get:
+      summary: 3-Stage Interactive Decision Topology Graph (Constellation, Cluster Popover & Dual-Wing Radial Fan for M1-M8)
+      tags: [Decision Topology Graph]
+      parameters:
+        - name: mode
+          in: query
+          schema:
+            type: string
+            enum: [network_churn, demand_shocks, price_cannibalization]
+            default: network_churn
+        - name: focal_id
+          in: query
+          schema: { type: string }
+        - name: period_month
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: 3-stage topology graph payload
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TopologyGraphResponse' }
+
+  /briefing/cinematic:
+    get:
+      summary: Pre-compiled 5-Act Interactive Cinematic Briefing Manifest (M1-M8)
+      tags: [Cinematic Briefing]
+      responses:
+        '200': { description: 5-Act JSON Manifest }
+
+  /network/segments:
+    get:
+      summary: M1 - Inflation-adjusted behavioral clusters, UMAP coordinates, and migration matrix
+      tags: [Track 1 - Network & Demand]
+      responses:
+        '200': { description: M1 segmentation payload }
+
+  /demand/censored:
+    get:
+      summary: M2 - Observed sales vs Quantile-LGBM reconstructed demand and lost sales
+      tags: [Track 1 - Network & Demand]
+      responses:
+        '200': { description: M2 censored demand payload }
+
+  /demand/inflationary:
+    get:
+      summary: M3 - Organic demand vs inflationary forward buying and post-hike dip
+      tags: [Track 1 - Network & Demand]
+      responses:
+        '200': { description: M3 inflationary decomposition payload }
+
+  /network/silent-churn:
+    get:
+      summary: M4 - Ranked silent churn risk alerts with dropped anchor SKUs and TreeSHAP drivers
+      tags: [Track 1 - Network & Demand]
+      responses:
+        '200': { description: M4 silent churn payload }
+
+  /forecast/what-if:
+    post:
+      summary: M5 - Sub-500ms interactive probabilistic demand (P10/P50/P90) and elasticity simulation
+      tags: [Track 2 - Pricing & Sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WhatIfRequest' }
+      responses:
+        '200': { description: M5 probabilistic What-If response }
+
+  /campaigns/attribution:
+    get:
+      summary: M6 & M7 - Channel/Influencer causal uplift, Adstock decay, saturation, and compounding margin
+      tags: [Track 2 - Pricing & Sales]
+      responses:
+        '200': { description: M6 & M7 campaign impact payload }
+
+  /optimize/run:
+    post:
+      summary: M8 - Run constrained Two-Stage Stochastic MILP price & inventory allocation solver
+      tags: [Track 2 - Pricing & Sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OptimizeRunRequest' }
+      responses:
+        '200': { description: Solved optimal price & allocation plan or IIS conflict report }
+
+  /optimize/{scenario_id}/export:
+    get:
+      summary: Export approved price list and allocation plan (UTF-8 BOM CSV/XLSX)
+      tags: [Track 2 - Pricing & Sales]
+      parameters:
+        - name: scenario_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: format
+          in: query
+          schema: { type: string, enum: [xlsx, csv], default: csv }
+      responses:
+        '200': { description: Downloadable plan file }
+
+  /whisper/chat:
+    post:
+      summary: Whisper AI Agent Workflow (Gemini Flash tool-caller wired strictly to M1-M8 + Plotly Analytics)
+      tags: [Whisper AI Agent]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WhisperQueryRequest' }
+      responses:
+        '200': { description: Grounded Persian executive answer, live agent trace, and optional Plotly JSON }
+
+  /mobile/pulse:
+    get:
+      summary: Compact executive snapshot across M1-M8 for Mobile App PWA (/app)
+      tags: [Mobile App]
+      responses:
+        '200': { description: Mobile pulse payload }

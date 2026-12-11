@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "months": 36,
+  "total_days": 1096,
+  "n_skus": 500,
+  "n_outlets": 120,
+  "n_regions": 8,
+  "row_counts": {
+    "dim_products": 500,
+    "dim_outlets": 120,
+    "dim_calendar_macro": 1096,
+    "fact_fmcg_panel": 360000,
+    "fact_transference_events": 12000
+  },
+  "ramadan_day1_shifts": [
+    {
+      "jalali_year": 1401,
+      "jalali_date": "1401/01/13",
+      "cal_date": "2022-04-02"
+    },
+    {
+      "jalali_year": 1402,
+      "jalali_date": "1402/01/03",
+      "cal_date": "2023-03-23"
+    },
+    {
+      "jalali_year": 1402,
+      "jalali_date": "1402/12/21",
+      "cal_date": "2024-03-11"
+    },
+    {
+      "jalali_year": 1403,
+      "jalali_date": "1403/12/11",
+      "cal_date": "2025-03-01"
+    }
+  ],
+  "pandera_validated": true,
+  "build_seconds": 0.501
+}

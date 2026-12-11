@@ -1,0 +1,25 @@
+# Agent Token-Burn Guardrail Exclusions
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+**/out/
+data/raw/
+catboost_info/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+.wrangler/
+**/.wrangler/
+.playwright-mcp/
+experiments/qa_screenshots/
+*.parquet
+*.joblib
+*.pkl
+*.cbm
+*.zip
+*.xlsx
+*.tsv
+.env
+.env.local

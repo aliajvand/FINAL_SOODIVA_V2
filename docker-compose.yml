@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sanjeh}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-sanjeh}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./supabase/migrations/001_sanjeh_v3_2_schema.sql:/docker-entrypoint-initdb.d/001_sanjeh_v3_2_schema.sql:ro
+
+  redis:
+    image: redis:7-alpine
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - .env
+    environment:
+      SANJEH_AIRGAPPED: "${SANJEH_AIRGAPPED:-true}"
+      SANJEH_ENV: "${SANJEH_ENV:-production}"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - postgres
+      - redis
+
+  web:
+    image: node:22-alpine
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
+    working_dir: /app/apps/web
+    volumes:
+      - ./apps/web:/app/apps/web:ro
+    environment:
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
+      NEXT_PUBLIC_DASH_URL: http://127.0.0.1:8000/dash/
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "127.0.0.1:3000:3000"
+    command: sh -c "npm run start"
+    depends_on:
+      - api

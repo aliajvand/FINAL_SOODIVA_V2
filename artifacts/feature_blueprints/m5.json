@@ -1,0 +1,185 @@
+{
+  "module": "M5",
+  "provider": "deterministic_domain_prior",
+  "rationale_fa": "بر اساس پروفایل INTERMITTENT (ADI=7.332, CV²=0.313, نرخ صفر=9.4٪) و نقش‌های ستونی تشخیص‌داده‌شده، عملگرهای ضد-نشت Polars انتخاب شدند.",
+  "syntetos_boylan": {
+    "adi": 7.332,
+    "cv2": 0.313,
+    "zero_share": 0.0939,
+    "regime": "INTERMITTENT",
+    "high_zero_30": false,
+    "ultra_sparse_80": false
+  },
+  "operators": [
+    {
+      "name": "same_dow_lag_ewma",
+      "params": {
+        "max_lag": 364
+      },
+      "priority": 1,
+      "label_fa": "وقفه‌های هم‌روز هفته (lag 1/7/14/21/28/364)، میانگین متحرک ۶۰/۹۰ و EWMA ضد-نشت"
+    },
+    {
+      "name": "promo_split_ewma",
+      "params": {},
+      "priority": 2,
+      "label_fa": "تفکیک روند فروش روزهای پروموشن از روزهای عادی با EWMA علیتی"
+    },
+    {
+      "name": "forward_promo_calendar",
+      "params": {},
+      "priority": 3,
+      "label_fa": "تقویم پروموشن آتی شناخته‌شده (۱۵ روز پیش‌رو و فاصله تا پروموشن بعدی)"
+    },
+    {
+      "name": "intermittency_dynamics",
+      "params": {},
+      "priority": 4,
+      "label_fa": "پویایی تقاضای متناوب (ADI، CV²، روزهای پس از آخرین فروش، دنباله صفرها)"
+    },
+    {
+      "name": "jalali_lunar_macro_calendar",
+      "params": {},
+      "priority": 5,
+      "label_fa": "تقویم شمسی-قمری (رمضان ۳فازی، نوروز، یلدا، حقوق) + اسپرد و نوسان ارز"
+    },
+    {
+      "name": "expanding_hierarchical_target_enc",
+      "params": {
+        "m": 12.0
+      },
+      "priority": 6,
+      "label_fa": "کدگذاری هدف سلسله‌مراتبی m-estimate فقط روی Train و ذخیره در جدول تغییرناپذیر"
+    }
+  ],
+  "gate_a_anti_leakage": {
+    "clean_operators_passed": true,
+    "max_past_diff_on_future_perturb": 0.0,
+    "negative_control_leaky_rejected": true,
+    "negative_control_detected_diff": 389510.8381
+  },
+  "gate_b_ablation": {
+    "dummy_val_wape": 1.3139,
+    "baseline_val_wape": 0.192,
+    "blueprint_val_wape": 0.1263,
+    "ablation_gain_pct": 34.25,
+    "beats_dummy": true,
+    "positive_ablation_gain": true,
+    "features_generated": 51,
+    "features_kept": 44,
+    "kept_feature_names": [
+      "lag_1",
+      "lag_7",
+      "lag_14",
+      "lag_21",
+      "lag_28",
+      "lag_364",
+      "roll_mean_7",
+      "ewma_7",
+      "roll_mean_14",
+      "ewma_14",
+      "ewma_28",
+      "ewma_60",
+      "roll_mean_90",
+      "ewma_90",
+      "roll_std_7",
+      "roll_std_28",
+      "avg_same_dow_6w",
+      "ewma_same_dow_20w",
+      "trend_ewma_7_60",
+      "promo_ewma_10",
+      "nonpromo_ewma_14",
+      "total_promo_next_15d",
+      "days_to_next_promo",
+      "days_since_last_promo",
+      "has_sale_30d",
+      "days_since_last_sale",
+      "rolling_adi_28",
+      "rolling_cv2_28",
+      "zero_sales_streak_len",
+      "days_to_ramadan_start",
+      "ramadan_phase",
+      "days_to_eid_fitr",
+      "post_eid_trough",
+      "post_eid_trough_days",
+      "is_yalda",
+      "is_muharram_peak",
+      "is_payday_subsidy_window",
+      "dow",
+      "cal_month",
+      "cal_day",
+      "cos_yoy",
+      "te_family",
+      "te_cluster",
+      "te_cluster_x_family"
+    ],
+    "top_permutation_features": [
+      {
+        "feature": "te_cluster_x_family",
+        "perm_importance": 556.214,
+        "kept": true
+      },
+      {
+        "feature": "ewma_same_dow_20w",
+        "perm_importance": 273.8319,
+        "kept": true
+      },
+      {
+        "feature": "roll_mean_7",
+        "perm_importance": 271.9312,
+        "kept": true
+      },
+      {
+        "feature": "lag_1",
+        "perm_importance": 154.3551,
+        "kept": true
+      },
+      {
+        "feature": "avg_same_dow_6w",
+        "perm_importance": 55.4799,
+        "kept": true
+      },
+      {
+        "feature": "lag_7",
+        "perm_importance": 35.7344,
+        "kept": true
+      },
+      {
+        "feature": "lag_14",
+        "perm_importance": 12.9438,
+        "kept": true
+      },
+      {
+        "feature": "lag_28",
+        "perm_importance": 12.1928,
+        "kept": true
+      },
+      {
+        "feature": "cal_day",
+        "perm_importance": 10.2944,
+        "kept": true
+      },
+      {
+        "feature": "dow",
+        "perm_importance": 10.24,
+        "kept": true
+      },
+      {
+        "feature": "ewma_14",
+        "perm_importance": 8.3192,
+        "kept": true
+      },
+      {
+        "feature": "roll_std_7",
+        "perm_importance": 7.1134,
+        "kept": true
+      }
+    ]
+  },
+  "gate_c_frozen": true,
+  "immutable_lookup_keys": [
+    "family",
+    "cluster",
+    "cluster_x_family"
+  ]
+}

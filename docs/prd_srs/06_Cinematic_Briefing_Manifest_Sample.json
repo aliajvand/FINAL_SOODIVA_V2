@@ -1,0 +1,146 @@
+{
+  "manifest_version": "3.2",
+  "generated_at": "2026-12-07T00:15:00Z",
+  "jalali_period": "آذر ۱۴۰۵ — گزارش هفتگی اتاق فرمان سَنجه",
+  "total_duration_sec": 105,
+  "theme": "sanjeh-dual-executive",
+  "acts": [
+    {
+      "act_id": 1,
+      "start_sec": 0,
+      "end_sec": 20,
+      "title_fa": "پرده ۱: نبض و گراف شبکه توزیع",
+      "headline_fa": "۴۸۲ نقطه فروش شما در ۵ خوشه رفتاری تعدیل‌شده با تورم عمل می‌کنند",
+      "linked_modules": [
+        "M1"
+      ],
+      "visual_scene": "network_cluster_constellation",
+      "camera_focus": {
+        "zoom": 1.2,
+        "target_cluster": "HIGH_VALUE_VOLATILE"
+      },
+      "interactive_hook": {
+        "allow_pause_inspect": true,
+        "cta_label_fa": "مشاهده در گراف ۳‌مرحله‌ای شبکه",
+        "deep_link": "/topology?mode=network_churn"
+      },
+      "kpis": [
+        {
+          "label_fa": "کل نقاط فعال",
+          "value": "482",
+          "delta": "+3.1%",
+          "tone": "neutral"
+        },
+        {
+          "label_fa": "خوشه طلایی (سودآور)",
+          "value": "114",
+          "delta": "46% کل سود",
+          "tone": "profit"
+        }
+      ]
+    },
+    {
+      "act_id": 2,
+      "start_sec": 20,
+      "end_sec": 45,
+      "title_fa": "پرده ۲: واقعیت پنهان تقاضا",
+      "headline_fa": "۱۸.۴٪ رشد اخیر حباب خرید پیش‌دستانه تورمی بود؛ هم‌زمان ۴۲۰ میلیون تومان فروش به علت کمبود کالا سوخت",
+      "linked_modules": [
+        "M2",
+        "M3"
+      ],
+      "visual_scene": "split_stream_censored_inflation",
+      "interactive_hook": {
+        "allow_pause_inspect": true,
+        "toggle_layers": [
+          "observed",
+          "reconstructed_lost_sales",
+          "forward_buy_spike"
+        ],
+        "cta_label_fa": "کالبدشکافی در استودیوی تحلیل",
+        "deep_link": "/analytics?tab=model-diagnostics"
+      },
+      "kpis": [
+        {
+          "label_fa": "فروش ازدست‌رفته (Stockout)",
+          "value": "420M",
+          "delta": "14 SKU کلیدی",
+          "tone": "risk"
+        },
+        {
+          "label_fa": "موج خرید پیش‌دستانه",
+          "value": "18.4%",
+          "delta": "افت احتمالی هفته بعد",
+          "tone": "warning"
+        }
+      ]
+    },
+    {
+      "act_id": 3,
+      "start_sec": 45,
+      "end_sec": 65,
+      "title_fa": "پرده ۳: رادار ریزش خاموش و افت سبد",
+      "headline_fa": "۲۴ فروشگاه کلیدی بدون قطع خرید، عمق سبد خود را بیش از ۳۵٪ کوچک کرده‌اند",
+      "linked_modules": [
+        "M4"
+      ],
+      "visual_scene": "churn_radar_pulse",
+      "spotlight_node": {
+        "node_id": "SHP-1094",
+        "node_name": "هایپرپخش غرب مرکزی",
+        "risk_score": 84,
+        "top_driver_fa": "حذف ۳ کالای لنگر + افزایش فاصله سفارش از ۸ به ۱۹ روز"
+      },
+      "interactive_hook": {
+        "allow_pause_inspect": true,
+        "cta_label_fa": "باز کردن بال ارتباطات در گراف",
+        "deep_link": "/topology?mode=network_churn&focal=SHP-1094"
+      }
+    },
+    {
+      "act_id": 4,
+      "start_sec": 65,
+      "end_sec": 85,
+      "title_fa": "پرده ۴: آزمایشگاه قیمت، کمپین و سود مرکب",
+      "headline_fa": "کمپین تخفیف ۱۵٪ در افق ۹۰ روزه حاشیه سود را ۲.۴٪ سوزاند، اما کمپین اینفلوئنسر هدفمند +۳.۲x بازده افزایشی داشت",
+      "linked_modules": [
+        "M5",
+        "M6",
+        "M7"
+      ],
+      "visual_scene": "probabilistic_fan_and_adstock",
+      "live_slider_demo": {
+        "sku_id": "SKU-4021",
+        "from_price_delta": 0.0,
+        "to_price_delta": 0.06,
+        "projected_margin_lift": "+4.9%"
+      },
+      "interactive_hook": {
+        "allow_pause_inspect": true,
+        "cta_label_fa": "تست شبیه‌ساز What-If و کمپین‌ها",
+        "deep_link": "/forecast"
+      }
+    },
+    {
+      "act_id": 5,
+      "start_sec": 85,
+      "end_sec": 105,
+      "title_fa": "پرده ۵: گراف هم‌خواری و برنامه بهینه فردا",
+      "headline_fa": "با بهینه‌سازی قیددار قیمت ۱۲ کالا و مهار هم‌خواری سبد، سود خالص ماه آینده ۵.۸٪ رشد می‌کند",
+      "linked_modules": [
+        "M8"
+      ],
+      "visual_scene": "optimization_convergence_diff",
+      "before_vs_after": {
+        "net_margin_lift_pct": "+5.8%",
+        "stockout_reduction_pct": "-23.5%",
+        "cannibalization_protected_value": "195M"
+      },
+      "interactive_hook": {
+        "allow_pause_inspect": true,
+        "cta_label_fa": "ورود به بهینه‌ساز و گراف جانشینی",
+        "deep_link": "/optimizer"
+      }
+    }
+  ]
+}

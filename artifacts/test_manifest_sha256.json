@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-11T09:08:29.732914+00:00",
+  "test_count": 14,
+  "files": {
+    "apps\\api\\tests\\test_p05_moat_and_upgrades.py": "1ce3038e4d04a99ae8b6551d918a635110df88bf2e0b2a661e2148d5e4b37b41",
+    "apps\\api\\tests\\test_p06_multi_horizon.py": "b6651e3923586a08afeee11050354c07341fb45feffb05eeec76eb4b61b08b78",
+    "apps\\api\\tests\\test_p09_core_and_manifest.py": "8d8a3df2128014883c1f8240aa8eb08312ee8843378c95c0eb88a64edc90002b",
+    "apps\\api\\tests\\test_p10_live_wiring.py": "cdd17249e0dc4dfe163c205befdcde66d44687432658ad89773ba8e946f79925",
+    "apps\\api\\tests\\test_p11_security_hardening.py": "486003e77f79d4e4e241f58d1e6ad526d612e683cefcc501b3fdf537b543cb00",
+    "apps\\api\\tests\\test_p12_performance_sla.py": "9b8d42dd65fc0dd289ee981e0b93a088cd764fae4a100851e9df8fc55cbb0e5e",
+    "apps\\api\\tests\\test_p13_mlops_retrain_rollback.py": "f705037d83bbd4daacf31e78bfb60b34ca3d86938fcdc1395b38c8922ab75014",
+    "apps\\api\\tests\\test_p14_erp_data_agents.py": "8a7713d0d29274299fbdbdb61e5c0d9fae52a8efffdad51263ee55dae1e92e2f",
+    "apps\\api\\tests\\test_p15a_regime_and_accuracy.py": "3d55ec663ab490c8cf6dd52f33757ddac97ed0d33f37f95011835f42da6d5edb",
+    "apps\\api\\tests\\test_p15b_scale_drift_coldstart.py": "19a31019375526ff4d352fcb9c94f07c250937f1421438ef6890a5ec6cf38de9",
+    "apps\\api\\tests\\test_p16a_forensic_walkforward_cannibalization.py": "6db718a5517749477b941879120c9bdcda256bac296de4eeee0f41380011a96d",
+    "apps\\api\\tests\\test_sanjeh_ml.py": "9a420f4d841d367afa4695c4d4d57cd4401e50e9de0e879e20a5d54b0ba17e37",
+    "apps\\api\\tests\\test_synthetic_fmcg_builder.py": "2e1c6bc760b41ae2cb199a9e67870f47a03f3841d34aaa8efdf6ea158408dcce",
+    "apps\\api\\tests\\verify_live_stack.py": "4c294cc1e07e76984e9a93cf3bac755346275e21a52ccef10a8053231846ee23"
+  }
+}

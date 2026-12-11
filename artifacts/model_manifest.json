@@ -1,0 +1,2106 @@
+{
+  "version": "6.1.0",
+  "pipeline_release": "6.4.0-p09",
+  "trained_at": "2026-12-11T15:08:58.992420+00:00",
+  "device_used": "cuda",
+  "accelerator_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB",
+  "total_train_seconds": 1345.54,
+  "tournament_candidates_evaluated": 53,
+  "tournament_tsv": "experiments\\tournament_runs.tsv",
+  "ai_feature_blueprints": {
+    "total_blueprints": 6,
+    "positive_ablation_count": 5,
+    "all_gate_a_passed": true
+  },
+  "regime_routing": {
+    "tier_id": 2,
+    "tier_code": "MEDIUM_ENTERPRISE",
+    "tier_label_fa": "رده ۲ سازمانی استاندارد (۵۰ هزار تا ۲ میلیون ردیف)",
+    "tier_label_en": "Tier 2: Medium Enterprise Full Tournament",
+    "selected_strategy": "Bounded LightGBM + XGBoost + CatBoost Tournament + CQR/BC-ACI + MinT-Shrinkage + Unified M8 HiGHS MILP",
+    "rationale_fa": "دیتاست با 360,000 ردیف و 36.01 ماه سابقه در نقطه طلایی رده ۲ قرار دارد؛ تورنمنت ۵۳ کاندیدایی (LightGBM/XGBoost/CatBoost)، کالیبراسیون CQR/BC-ACI، آشتی سلسله‌مراتبی MinT و بهینه‌ساز یکپارچه M8 فعال است.",
+    "rationale_en": "Dataset (360,000 rows, 1096 days history) sits in the Tier 2 Medium Enterprise sweet spot; running bounded LightGBM + XGBoost + CatBoost tournament, CQR/BC-ACI calibration, MinT reconciliation, and unified M8 HiGHS MILP.",
+    "estimated_ram_mb": 38.45,
+    "estimated_downcast_ram_mb": 17.3,
+    "downcast_applied": false,
+    "streaming_enabled": true,
+    "out_of_core_duckdb": false,
+    "duckdb_enable_external_access": false,
+    "decomposition_mode": "UNIFIED_HIGHS_MILP",
+    "enable_full_tournament": true,
+    "max_tournament_candidates": 53,
+    "target_train_seconds": 240,
+    "model_families": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "CQR_BC_ACI",
+      "Croston_SBA_TSB_Z"
+    ],
+    "lgbm_config": {
+      "max_bin": 511,
+      "boosting_type": "gbdt",
+      "objective": "regression"
+    },
+    "abc_xyz_routing": true,
+    "hierarchical_reconciler": "MinT_Shrinkage",
+    "newsvendor_enabled": true,
+    "use_category_prior_transfer": false,
+    "m4_top_k_shap": 200,
+    "m9_sparse_top_k": null,
+    "rollup_granularity": "daily",
+    "rolling_window_months": null,
+    "warm_start_incremental": false,
+    "profile": {
+      "dataset_name": "benchmark_iran_36m",
+      "row_count": 360000,
+      "col_count": 14,
+      "active_sku_count": 500,
+      "store_count": 120,
+      "history_depth_days": 1096,
+      "history_depth_months": 36.01,
+      "zero_sales_sparsity_ratio": 0.04,
+      "estimated_ram_mb": 38.452
+    }
+  },
+  "anti_leakage_audit": {
+    "status": "VERIFIED_ZERO_LEAK",
+    "passed_tests": 55,
+    "total_tests": 55,
+    "zero_future_leakage_verified": true
+  },
+  "latency_sla_benchmarks": {
+    "what_if_p50_ms": 3.45,
+    "what_if_p95_ms": 42.07,
+    "adaptive_365d_ms": 81.33,
+    "milp_solve_ms": 1004.0,
+    "what_if_sla_ms": 500.0,
+    "milp_sla_ms": 15000.0,
+    "all_slas_passed": true
+  },
+  "rubric_scores": {
+    "M1": {
+      "score": 93.5,
+      "pass": true,
+      "summary": "Sil=0.4848, ARI=0.8333, R2=0.6857"
+    },
+    "M2": {
+      "score": 93.1,
+      "pass": true,
+      "summary": "MNAR WAPE=0.1894, WPE=-0.0512, rho_DS=-0.0543"
+    },
+    "M3": {
+      "score": 92.4,
+      "pass": true,
+      "summary": "WAPE=0.0903, Placebo=3.25%, FadRecall=98.85%"
+    },
+    "M4": {
+      "score": 91.5,
+      "pass": true,
+      "summary": "AUC=0.8342, WF-Med=0.8098, PR-AUC=0.3544, HMM=True"
+    },
+    "M5": {
+      "score": 99.2,
+      "pass": true,
+      "summary": "WAPE=0.0806, FVA=0.0634, Bias=-0.0399, Cov=81.58%"
+    },
+    "M6": {
+      "score": 92.0,
+      "pass": true,
+      "summary": "Top30=0.04836, RCT_p=0.8421, DummyGuard=True"
+    },
+    "M7": {
+      "score": 94.6,
+      "pass": true,
+      "summary": "MMM WAPE=0.0396, GeoPanel=0.2479, Blind4w=0.0998, Geos=40"
+    },
+    "M8": {
+      "score": 92.0,
+      "pass": true,
+      "summary": "Lift=30.31%, Shrunk=29.87%, 1004ms"
+    },
+    "M9": {
+      "score": 97.4,
+      "pass": true,
+      "summary": "NDCG@3=0.7687, Rec@3=1.0, Top5Hit=100.0%, WhyMAE=15.71%, SumViol=0"
+    },
+    "M5_MULTI_HORIZON": {
+      "score": 94.2,
+      "pass": true,
+      "summary": "MeanWAPE=0.164, MonotonicWidth=True, Horizons=7d..365d"
+    },
+    "AI_FEATURE_AGENT": {
+      "score": 95.0,
+      "pass": true,
+      "summary": "PosAblation=5/6, GateA=True"
+    }
+  },
+  "models": {
+    "M1": {
+      "dataset_source": "dunnhumby/dunnhumby.parquet",
+      "champion_model": "UMAP+KMeans-K5",
+      "train_seconds": 118.39,
+      "trained_at": "2026-12-11T15:08:58.992420+00:00",
+      "evaluation_metadata": {
+        "granularity": "household_snapshot (600 active households x rate-normalized behavioral vector)",
+        "forecast_horizon": "1 week rolling cutoff (post-split weeks, blind 4w vault)",
+        "horizon_units": 1,
+        "granular_metric_name": "silhouette_score",
+        "granular_metric_value": 0.4848,
+        "aggregate_metric_name": "stability_ari",
+        "aggregate_metric_value": 0.8333,
+        "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+      },
+      "metrics": {
+        "silhouette_score": 0.4848,
+        "dbcv_score": -0.4563,
+        "pricing_zone_homogeneity_r2": 0.6857,
+        "stability_ari": 0.8333,
+        "soft_memberships_enabled": true,
+        "monthly_migration_periods": 7,
+        "monthly_retention_rate_pct": 92.42,
+        "v3_2_baseline_silhouette": 0.1142,
+        "v4_0_baseline_silhouette": 0.2425,
+        "active_nodes": 600,
+        "clusters": 5,
+        "temporal_split_week": 70,
+        "vault_cutoff_week": 98,
+        "champion_model": "UMAP+KMeans-K5"
+      },
+      "walk_forward": {
+        "n_cutoffs": 9,
+        "n_retrains": 1,
+        "eval_stride": 2,
+        "horizon": 1,
+        "median_metric": 0.4793,
+        "p90_metric": 0.4749,
+        "key_season_metric": 0.4793,
+        "composite_score": 0.478,
+        "pooled_metric": 0.4782,
+        "cutoff_std": 0.0027,
+        "win_rate_vs_baseline": 1.0,
+        "n_eff": 9.0,
+        "paired_z_vs_baseline": 266.605,
+        "significant_vs_baseline": true,
+        "cutoff_values_sample": [
+          "72",
+          "75",
+          "78",
+          "81",
+          "84",
+          "87",
+          "90",
+          "93",
+          "96"
+        ],
+        "cutoff_metrics_sample": [
+          0.4817,
+          0.4812,
+          0.4813,
+          0.4757,
+          0.4787,
+          0.4744,
+          0.4793,
+          0.475,
+          0.4795
+        ],
+        "mean_stability_ari": 0.8333
+      },
+      "dataset_dna": {
+        "dataset_name": "dunnhumby",
+        "row_count": 2467414,
+        "col_count": 12,
+        "entity_cardinality": 2500,
+        "intermittency_rate": 0.0,
+        "target_skewness": 16.253,
+        "has_stockout_signal": false,
+        "has_macro_signal": false,
+        "has_promo_signal": true,
+        "scale_tier": "ENTERPRISE_DENSE",
+        "recommended_pool": [
+          "LightGBM",
+          "CatBoost",
+          "XGBoost",
+          "Weighted-Ensemble"
+        ]
+      },
+      "tournament": [
+        {
+          "module": "M1",
+          "model_family": "PCA+GMM-tied-K5",
+          "metric_name": "silhouette_score",
+          "val_metric": 0.2994,
+          "test_metric": 0.2435,
+          "higher_is_better": true,
+          "train_time_s": 0.25,
+          "selected_champion": false,
+          "params": {
+            "manifold": "PCA",
+            "k": 5,
+            "cov": "tied",
+            "bic": 4144.3
+          }
+        },
+        {
+          "module": "M1",
+          "model_family": "PCA+KMeans-K5",
+          "metric_name": "silhouette_score",
+          "val_metric": 0.3403,
+          "test_metric": 0.2796,
+          "higher_is_better": true,
+          "train_time_s": 0.333,
+          "selected_champion": false,
+          "params": {
+            "manifold": "PCA",
+            "k": 5
+          }
+        },
+        {
+          "module": "M1",
+          "model_family": "PCA+HDBSCAN",
+          "metric_name": "silhouette_score",
+          "val_metric": 0.3482,
+          "test_metric": 0.3199,
+          "higher_is_better": true,
+          "train_time_s": 0.024,
+          "selected_champion": false,
+          "params": {
+            "manifold": "PCA",
+            "found_k": 3,
+            "dbcv": -0.9506
+          }
+        },
+        {
+          "module": "M1",
+          "model_family": "UMAP+GMM-full-K5",
+          "metric_name": "silhouette_score",
+          "val_metric": 0.4011,
+          "test_metric": 0.3732,
+          "higher_is_better": true,
+          "train_time_s": 0.25,
+          "selected_champion": false,
+          "params": {
+            "manifold": "UMAP",
+            "k": 5,
+            "cov": "full",
+            "bic": 4134.4
+          }
+        },
+        {
+          "module": "M1",
+          "model_family": "UMAP+KMeans-K5",
+          "metric_name": "silhouette_score",
+          "val_metric": 0.5046,
+          "test_metric": 0.4782,
+          "higher_is_better": true,
+          "train_time_s": 0.353,
+          "selected_champion": true,
+          "params": {
+            "manifold": "UMAP",
+            "k": 5
+          }
+        },
+        {
+          "module": "M1",
+          "model_family": "UMAP+HDBSCAN",
+          "metric_name": "silhouette_score",
+          "val_metric": 0.1,
+          "test_metric": 0.6282,
+          "higher_is_better": true,
+          "train_time_s": 0.015,
+          "selected_champion": false,
+          "params": {
+            "manifold": "UMAP",
+            "found_k": 2,
+            "dbcv": 0.0478
+          }
+        },
+        {
+          "module": "M1",
+          "model_family": "UMAP-Cosine+GMM-full-K5",
+          "metric_name": "silhouette_score",
+          "val_metric": 0.4646,
+          "test_metric": 0.4456,
+          "higher_is_better": true,
+          "train_time_s": 0.25,
+          "selected_champion": false,
+          "params": {
+            "manifold": "UMAP-Cosine",
+            "k": 5,
+            "cov": "full",
+            "bic": 4286.6
+          }
+        },
+        {
+          "module": "M1",
+          "model_family": "UMAP-Cosine+KMeans-K5",
+          "metric_name": "silhouette_score",
+          "val_metric": 0.476,
+          "test_metric": 0.4725,
+          "higher_is_better": true,
+          "train_time_s": 0.182,
+          "selected_champion": false,
+          "params": {
+            "manifold": "UMAP-Cosine",
+            "k": 5
+          }
+        },
+        {
+          "module": "M1",
+          "model_family": "UMAP-Cosine+HDBSCAN",
+          "metric_name": "silhouette_score",
+          "val_metric": 0.1,
+          "test_metric": 0.595,
+          "higher_is_better": true,
+          "train_time_s": 0.016,
+          "selected_champion": false,
+          "params": {
+            "manifold": "UMAP-Cosine",
+            "found_k": 2,
+            "dbcv": -0.1171
+          }
+        },
+        {
+          "module": "M1",
+          "model_family": "Supervised-PricingZone-Tree",
+          "metric_name": "silhouette_score",
+          "val_metric": 0.004,
+          "test_metric": 0.0138,
+          "higher_is_better": true,
+          "train_time_s": 0.03,
+          "selected_champion": false,
+          "params": {
+            "max_leaf_nodes": 5
+          }
+        }
+      ],
+      "artifact_file": "m1_artifact.json",
+      "confidence_interval": {
+        "label_fa": "انحراف برش‌ها",
+        "coverage_pct": null,
+        "halfwidth": 0.0027,
+        "band_width_pct": null
+      },
+      "latency_ms": {
+        "train_ms": 118390.0
+      },
+      "anti_leakage_tests": {
+        "passed": 55,
+        "total": 55,
+        "status": "VERIFIED_ZERO_LEAK"
+      }
+    },
+    "M2": {
+      "dataset_source": "freshretailnet_50k/train.parquet",
+      "champion_model": "Stacked-MNAR-Ensemble",
+      "train_seconds": 91.85,
+      "trained_at": "2026-12-11T15:08:58.992420+00:00",
+      "evaluation_metadata": {
+        "granularity": "store x sku x date (top 90 active pairs, MNAR-masked rows)",
+        "forecast_horizon": "1 day same-day censoring reconstruction (H=1, causal peers, blind vault)",
+        "horizon_units": 1,
+        "granular_metric_name": "mnar_recensoring_wape",
+        "granular_metric_value": 0.1894,
+        "aggregate_metric_name": "aggregate_daily_wape",
+        "aggregate_metric_value": 0.0722,
+        "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+      },
+      "metrics": {
+        "mnar_recensoring_wape": 0.1894,
+        "wf_mnar_recensoring_wape": 0.1927,
+        "aggregate_daily_wape": 0.0722,
+        "wpe": -0.0512,
+        "rho_ds": -0.0543,
+        "recenter_factor": 1.0,
+        "v3_2_baseline_wape": 0.2967,
+        "v4_0_baseline_wape": 0.3497,
+        "stockout_rate_pct": 43.0,
+        "total_lost_sales_qty": 413.4,
+        "total_lost_sales_value": 26131876.0,
+        "mean_imputation_variance": 0.0868,
+        "test_rows": 2700,
+        "champion_model": "Stacked-MNAR-Ensemble",
+        "unfulfilled_signals_enabled": true,
+        "benchmark_unfulfilled_wape": 0.0574,
+        "benchmark_unfulfilled_improvement_pct": 81.41
+      },
+      "walk_forward": {
+        "n_cutoffs": 20,
+        "n_retrains": 5,
+        "eval_stride": 2,
+        "horizon": 1,
+        "median_metric": 0.1841,
+        "p90_metric": 0.2322,
+        "key_season_metric": 0.1841,
+        "composite_score": 0.1986,
+        "pooled_metric": 0.1927,
+        "cutoff_std": 0.0516,
+        "win_rate_vs_baseline": 0.85,
+        "n_eff": 20.0,
+        "paired_z_vs_baseline": 5.606,
+        "significant_vs_baseline": true,
+        "cutoff_values_sample": [
+          "2024-05-06",
+          "2024-05-07",
+          "2024-05-08",
+          "2024-05-09",
+          "2024-05-10",
+          "2024-05-11",
+          "2024-05-12",
+          "2024-05-13",
+          "2024-05-14",
+          "2024-05-15",
+          "2024-05-16",
+          "2024-05-17"
+        ],
+        "cutoff_metrics_sample": [
+          0.1945,
+          0.1538,
+          0.171,
+          0.153,
+          0.1837,
+          0.1846,
+          0.0843,
+          0.1947,
+          0.2262,
+          0.2221,
+          0.2375,
+          0.2236,
+          0.3363,
+          0.1465,
+          0.2317,
+          0.2137,
+          0.1554,
+          0.1269,
+          0.1808,
+          0.1413
+        ]
+      },
+      "dataset_dna": {
+        "dataset_name": "freshretailnet_50k",
+        "row_count": 146680,
+        "col_count": 17,
+        "entity_cardinality": 303,
+        "intermittency_rate": 0.0325,
+        "target_skewness": 4.113,
+        "has_stockout_signal": true,
+        "has_macro_signal": false,
+        "has_promo_signal": true,
+        "scale_tier": "ENTERPRISE_DENSE",
+        "recommended_pool": [
+          "LightGBM",
+          "CatBoost",
+          "XGBoost",
+          "Weighted-Ensemble"
+        ]
+      },
+      "tournament": [
+        {
+          "module": "M2",
+          "model_family": "Censored-Asymmetric-Pinball-LGBM",
+          "metric_name": "mnar_wape",
+          "val_metric": 0.2092,
+          "test_metric": 0.2094,
+          "higher_is_better": false,
+          "train_time_s": 1.2,
+          "selected_champion": false,
+          "params": {
+            "log_residual": true,
+            "recenter": 0.9847,
+            "n_cutoffs": 35
+          }
+        },
+        {
+          "module": "M2",
+          "model_family": "LogResidual-Quantile-LGBM",
+          "metric_name": "mnar_wape",
+          "val_metric": 0.2013,
+          "test_metric": 0.1957,
+          "higher_is_better": false,
+          "train_time_s": 1.2,
+          "selected_champion": false,
+          "params": {
+            "log_residual": true,
+            "recenter": 0.9983,
+            "n_cutoffs": 35
+          }
+        },
+        {
+          "module": "M2",
+          "model_family": "Direct-Log1p-LGBM",
+          "metric_name": "mnar_wape",
+          "val_metric": 0.2184,
+          "test_metric": 0.2034,
+          "higher_is_better": false,
+          "train_time_s": 1.2,
+          "selected_champion": false,
+          "params": {
+            "log_residual": true,
+            "recenter": 1.0604,
+            "n_cutoffs": 35
+          }
+        },
+        {
+          "module": "M2",
+          "model_family": "XGBoost-LogResidual",
+          "metric_name": "mnar_wape",
+          "val_metric": 0.2003,
+          "test_metric": 0.1968,
+          "higher_is_better": false,
+          "train_time_s": 1.2,
+          "selected_champion": false,
+          "params": {
+            "log_residual": true,
+            "recenter": 0.984,
+            "n_cutoffs": 35
+          }
+        },
+        {
+          "module": "M2",
+          "model_family": "Stabilized-CatBoost-MAE",
+          "metric_name": "mnar_wape",
+          "val_metric": 0.2003,
+          "test_metric": 0.1933,
+          "higher_is_better": false,
+          "train_time_s": 1.2,
+          "selected_champion": false,
+          "params": {
+            "log_residual": true,
+            "recenter": 1.0187,
+            "n_cutoffs": 35
+          }
+        },
+        {
+          "module": "M2",
+          "model_family": "PyTorch-Tabular-Residual-MLP",
+          "metric_name": "mnar_wape",
+          "val_metric": 0.2097,
+          "test_metric": 0.1944,
+          "higher_is_better": false,
+          "train_time_s": 1.2,
+          "selected_champion": false,
+          "params": {
+            "log_residual": true,
+            "recenter": 1.0153,
+            "n_cutoffs": 35
+          }
+        },
+        {
+          "module": "M2",
+          "model_family": "Stacked-MNAR-Ensemble",
+          "metric_name": "mnar_wape",
+          "val_metric": 0.1944,
+          "test_metric": 0.1927,
+          "higher_is_better": false,
+          "train_time_s": 4.8,
+          "selected_champion": true,
+          "params": {
+            "weights": [
+              0.084,
+              0.0,
+              0.2,
+              0.511,
+              0.205,
+              0.0
+            ],
+            "recenter_factor": 1.0,
+            "n_cutoffs": 35
+          }
+        }
+      ],
+      "artifact_file": "m2_artifact.json",
+      "confidence_interval": {
+        "label_fa": "انحراف برش‌ها",
+        "coverage_pct": null,
+        "halfwidth": 0.0516,
+        "band_width_pct": null
+      },
+      "latency_ms": {
+        "train_ms": 91850.0
+      },
+      "anti_leakage_tests": {
+        "passed": 55,
+        "total": 55,
+        "status": "VERIFIED_ZERO_LEAK"
+      }
+    },
+    "M3": {
+      "dataset_source": "iran_macro_aligned + favorita_storable_vs_perishable + okala_snapp",
+      "champion_model": "XGBoost-H7-LogResidual",
+      "train_seconds": 57.4,
+      "trained_at": "2026-12-11T15:08:58.992420+00:00",
+      "evaluation_metadata": {
+        "granularity": "aggregate_daily_storable_total (5 Favorita storable families summed)",
+        "forecast_horizon": "30d blind recursive rollout + H=7 causal walk-forward",
+        "horizon_units": 30,
+        "granular_metric_name": "test_wape_h7",
+        "granular_metric_value": 0.0903,
+        "aggregate_metric_name": "counterfactual_placebo_wape",
+        "aggregate_metric_value": 0.0867,
+        "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+      },
+      "metrics": {
+        "test_wape": 0.0903,
+        "wf_h7_wape": 0.0839,
+        "counterfactual_placebo_wape": 0.0867,
+        "v3_2_baseline_wape": 0.2033,
+        "v4_0_baseline_wape": 0.0988,
+        "forward_buy_share_pct": 5.96,
+        "post_hike_dip_ratio_pct": 1.83,
+        "placebo_calm_lift_pct": 3.25,
+        "placebo_test_passed": true,
+        "perishable_controls_count": 7,
+        "detected_fx_shocks": 15,
+        "fad_separator_enabled": true,
+        "fad_window_rows": 8,
+        "sustained_trend_rows": 0,
+        "benchmark_fad_recall_pct": 98.85,
+        "benchmark_fad_precision_lift": 5.18,
+        "champion_model": "XGBoost-H7-LogResidual"
+      },
+      "walk_forward": {
+        "n_cutoffs": 48,
+        "n_retrains": 7,
+        "eval_stride": 7,
+        "horizon": 7,
+        "median_metric": 0.0777,
+        "p90_metric": 0.1267,
+        "key_season_metric": 0.0777,
+        "composite_score": 0.0924,
+        "pooled_metric": 0.0839,
+        "cutoff_std": 0.0336,
+        "win_rate_vs_baseline": 0.8125,
+        "n_eff": 48.0,
+        "paired_z_vs_baseline": 6.174,
+        "significant_vs_baseline": true,
+        "cutoff_values_sample": [
+          "2017-02-17",
+          "2017-02-20",
+          "2017-02-23",
+          "2017-02-26",
+          "2017-03-01",
+          "2017-03-04",
+          "2017-03-07",
+          "2017-03-10",
+          "2017-03-13",
+          "2017-03-16",
+          "2017-03-19",
+          "2017-03-22"
+        ],
+        "cutoff_metrics_sample": [
+          0.0563,
+          0.0809,
+          0.1163,
+          0.1341,
+          0.1083,
+          0.0879,
+          0.078,
+          0.0841,
+          0.0703,
+          0.0786,
+          0.0855,
+          0.0615,
+          0.0666,
+          0.1735,
+          0.1887,
+          0.072,
+          0.0593,
+          0.0714,
+          0.0979,
+          0.0848,
+          0.041,
+          0.0381,
+          0.0503,
+          0.1025
+        ]
+      },
+      "dataset_dna": {
+        "dataset_name": "iran_macro_favorita_aligned",
+        "row_count": 534,
+        "col_count": 118,
+        "entity_cardinality": 0,
+        "intermittency_rate": 0.0,
+        "target_skewness": 0.866,
+        "has_stockout_signal": false,
+        "has_macro_signal": true,
+        "has_promo_signal": false,
+        "scale_tier": "SMALL",
+        "recommended_pool": [
+          "Ridge/Linear",
+          "CatBoost",
+          "LightGBM",
+          "Ensemble"
+        ]
+      },
+      "tournament": [
+        {
+          "module": "M3",
+          "model_family": "Ridge-H7-LogResidual",
+          "metric_name": "test_wape",
+          "val_metric": 0.1993,
+          "test_metric": 0.121,
+          "higher_is_better": false,
+          "train_time_s": 0.25,
+          "selected_champion": false,
+          "params": {
+            "horizon": 7,
+            "n_cutoffs": 87,
+            "strict_h7_causal": true
+          }
+        },
+        {
+          "module": "M3",
+          "model_family": "LightGBM-H7-LogResidual",
+          "metric_name": "test_wape",
+          "val_metric": 0.1532,
+          "test_metric": 0.0791,
+          "higher_is_better": false,
+          "train_time_s": 0.25,
+          "selected_champion": false,
+          "params": {
+            "horizon": 7,
+            "n_cutoffs": 87,
+            "strict_h7_causal": true
+          }
+        },
+        {
+          "module": "M3",
+          "model_family": "XGBoost-H7-LogResidual",
+          "metric_name": "test_wape",
+          "val_metric": 0.1414,
+          "test_metric": 0.0839,
+          "higher_is_better": false,
+          "train_time_s": 0.25,
+          "selected_champion": true,
+          "params": {
+            "horizon": 7,
+            "n_cutoffs": 87,
+            "strict_h7_causal": true
+          }
+        },
+        {
+          "module": "M3",
+          "model_family": "CatBoost-H7-LogResidual",
+          "metric_name": "test_wape",
+          "val_metric": 0.1445,
+          "test_metric": 0.0855,
+          "higher_is_better": false,
+          "train_time_s": 0.25,
+          "selected_champion": false,
+          "params": {
+            "horizon": 7,
+            "n_cutoffs": 87,
+            "strict_h7_causal": true
+          }
+        },
+        {
+          "module": "M3",
+          "model_family": "Weighted-H7-Ensemble",
+          "metric_name": "test_wape",
+          "val_metric": 0.1504,
+          "test_metric": 0.0854,
+          "higher_is_better": false,
+          "train_time_s": 0.75,
+          "selected_champion": false,
+          "params": {
+            "weights": [
+              0.196,
+              0.256,
+              0.277,
+              0.271
+            ],
+            "horizon": 7,
+            "n_cutoffs": 87
+          }
+        },
+        {
+          "module": "M3",
+          "model_family": "BSTS-PerishableControl",
+          "metric_name": "test_wape",
+          "val_metric": 0.9632,
+          "test_metric": 0.7667,
+          "higher_is_better": false,
+          "train_time_s": 0.152,
+          "selected_champion": false,
+          "params": {
+            "exog": "perishable_lag_h7"
+          }
+        }
+      ],
+      "artifact_file": "m3_artifact.json",
+      "confidence_interval": {
+        "label_fa": "انحراف برش‌ها",
+        "coverage_pct": null,
+        "halfwidth": 0.0336,
+        "band_width_pct": null
+      },
+      "latency_ms": {
+        "train_ms": 57400.0
+      },
+      "anti_leakage_tests": {
+        "passed": 55,
+        "total": 55,
+        "status": "VERIFIED_ZERO_LEAK"
+      }
+    },
+    "M4": {
+      "dataset_source": "dunnhumby/dunnhumby.parquet",
+      "champion_model": "ValueWeighted-XGBoost",
+      "train_seconds": 290.2,
+      "trained_at": "2026-12-11T15:08:58.992420+00:00",
+      "evaluation_metadata": {
+        "granularity": "household x cutoff_slice (~2,000 B2B households per slice)",
+        "forecast_horizon": "60 days after 7-day embargo (D+7..D+67) + 30d blind vault",
+        "horizon_units": 60,
+        "granular_metric_name": "roc_auc",
+        "granular_metric_value": 0.8342,
+        "aggregate_metric_name": "wf_median_auc",
+        "aggregate_metric_value": 0.8098,
+        "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+      },
+      "metrics": {
+        "roc_auc": 0.8342,
+        "wf_median_auc": 0.8098,
+        "pr_auc": 0.3544,
+        "brier_score": 0.0728,
+        "calibration_ece": 0.0126,
+        "blind_30d_roc_auc": 0.7958,
+        "blind_30d_ece": 0.0916,
+        "value_weighted_recall_top20": 0.3468,
+        "v3_2_baseline_roc_auc": 0.78,
+        "v4_0_baseline_roc_auc": 0.7416,
+        "embargo_days": 7,
+        "train_slices": 7,
+        "yoy_seasonal_adjusted": true,
+        "pymc_marketing_used": true,
+        "survival_aft_used": true,
+        "causal_hmm_used": true,
+        "critical_count": 0,
+        "high_risk_count": 11,
+        "shap_top_k_limit": 200,
+        "shap_rows_explained": 200,
+        "champion_model": "ValueWeighted-XGBoost"
+      },
+      "walk_forward": {
+        "n_cutoffs": 9,
+        "n_retrains": 2,
+        "eval_stride": 10,
+        "horizon": 60,
+        "median_metric": 0.8098,
+        "p90_metric": 0.7983,
+        "key_season_metric": 0.8098,
+        "composite_score": 0.8063,
+        "pooled_metric": 0.8136,
+        "cutoff_std": 0.0133,
+        "win_rate_vs_baseline": 1.0,
+        "n_eff": 1.5,
+        "paired_z_vs_baseline": 10.312,
+        "significant_vs_baseline": true,
+        "cutoff_values_sample": [
+          "541",
+          "548",
+          "560",
+          "569",
+          "581",
+          "590",
+          "602",
+          "611",
+          "614"
+        ],
+        "cutoff_metrics_sample": [
+          0.8055,
+          0.7937,
+          0.8097,
+          0.8125,
+          0.8098,
+          0.7995,
+          0.8267,
+          0.8307,
+          0.8342
+        ]
+      },
+      "dataset_dna": {
+        "dataset_name": "dunnhumby",
+        "row_count": 2451434,
+        "col_count": 12,
+        "entity_cardinality": 2500,
+        "intermittency_rate": 0.0,
+        "target_skewness": 16.294,
+        "has_stockout_signal": false,
+        "has_macro_signal": false,
+        "has_promo_signal": true,
+        "scale_tier": "ENTERPRISE_DENSE",
+        "recommended_pool": [
+          "LightGBM",
+          "CatBoost",
+          "XGBoost",
+          "Weighted-Ensemble"
+        ]
+      },
+      "tournament": [
+        {
+          "module": "M4",
+          "model_family": "XGBoost-Survival-AFT",
+          "metric_name": "roc_auc",
+          "val_metric": 0.745,
+          "test_metric": 0.8091,
+          "higher_is_better": true,
+          "train_time_s": 1.271,
+          "selected_champion": false,
+          "params": {
+            "aft_loss_distribution": "normal",
+            "rounds": 140
+          }
+        },
+        {
+          "module": "M4",
+          "model_family": "PyMC-ParetoNBD-Prior",
+          "metric_name": "roc_auc",
+          "val_metric": 0.7104,
+          "test_metric": 0.7378,
+          "higher_is_better": true,
+          "train_time_s": 0.5,
+          "selected_champion": false,
+          "params": {
+            "fit_method": "map",
+            "pymc_active": true
+          }
+        },
+        {
+          "module": "M4",
+          "model_family": "ValueWeighted-LightGBM-Optuna",
+          "metric_name": "roc_auc",
+          "val_metric": 0.8037,
+          "test_metric": 0.8372,
+          "higher_is_better": true,
+          "train_time_s": 2.978,
+          "selected_champion": false,
+          "params": {
+            "n_estimators": 172,
+            "learning_rate": 0.020502135295603012,
+            "num_leaves": 12,
+            "min_child_samples": 64,
+            "subsample": 0.7863890037284231,
+            "colsample_bytree": 0.7228072850495105,
+            "reg_lambda": 16.84891078916997,
+            "seeds": 2
+          }
+        },
+        {
+          "module": "M4",
+          "model_family": "ValueWeighted-XGBoost",
+          "metric_name": "roc_auc",
+          "val_metric": 0.8055,
+          "test_metric": 0.8342,
+          "higher_is_better": true,
+          "train_time_s": 1.071,
+          "selected_champion": true,
+          "params": {
+            "max_depth": 3,
+            "n_estimators": 180
+          }
+        },
+        {
+          "module": "M4",
+          "model_family": "ValueWeighted-CatBoost",
+          "metric_name": "roc_auc",
+          "val_metric": 0.8008,
+          "test_metric": 0.8362,
+          "higher_is_better": true,
+          "train_time_s": 3.072,
+          "selected_champion": false,
+          "params": {
+            "depth": 5,
+            "iterations": 160
+          }
+        },
+        {
+          "module": "M4",
+          "model_family": "Survival-Logit-Spline",
+          "metric_name": "roc_auc",
+          "val_metric": 0.7981,
+          "test_metric": 0.8324,
+          "higher_is_better": true,
+          "train_time_s": 0.313,
+          "selected_champion": false,
+          "params": {
+            "C": 0.15
+          }
+        },
+        {
+          "module": "M4",
+          "model_family": "PyTorch-Tabular-ResNet-MLP",
+          "metric_name": "roc_auc",
+          "val_metric": 0.7961,
+          "test_metric": 0.8094,
+          "higher_is_better": true,
+          "train_time_s": 6.466,
+          "selected_champion": false,
+          "params": {
+            "hidden": 64
+          }
+        },
+        {
+          "module": "M4",
+          "model_family": "ValueWeighted-Ensemble",
+          "metric_name": "roc_auc",
+          "val_metric": 0.8051,
+          "test_metric": 0.835,
+          "higher_is_better": true,
+          "train_time_s": 13.9,
+          "selected_champion": false,
+          "params": {
+            "weights": {
+              "ValueWeighted-LightGBM-Optuna": 0.3,
+              "ValueWeighted-XGBoost": 0.3,
+              "ValueWeighted-CatBoost": 0.25,
+              "Survival-Logit-Spline": 0.05,
+              "PyTorch-Tabular-ResNet-MLP": 0.1
+            }
+          }
+        },
+        {
+          "module": "M4",
+          "model_family": "RankAvg-Meta-Stacker",
+          "metric_name": "roc_auc",
+          "val_metric": 0.8052,
+          "test_metric": 0.8365,
+          "higher_is_better": true,
+          "train_time_s": 13.9,
+          "selected_champion": false,
+          "params": {
+            "weights": {
+              "ValueWeighted-LightGBM-Optuna": 0.3,
+              "ValueWeighted-XGBoost": 0.3,
+              "ValueWeighted-CatBoost": 0.25,
+              "Survival-Logit-Spline": 0.05,
+              "PyTorch-Tabular-ResNet-MLP": 0.1
+            },
+            "rank_avg": true
+          }
+        }
+      ],
+      "artifact_file": "m4_artifact.json",
+      "confidence_interval": {
+        "label_fa": "انحراف برش‌ها",
+        "coverage_pct": null,
+        "halfwidth": 0.0133,
+        "band_width_pct": null
+      },
+      "latency_ms": {
+        "train_ms": 290200.0
+      },
+      "anti_leakage_tests": {
+        "passed": 55,
+        "total": 55,
+        "status": "VERIFIED_ZERO_LEAK"
+      }
+    },
+    "M5": {
+      "dataset_source": "favorita_hierarchical_590d + dunnhumby",
+      "champion_model": "DRFAM-SLSQP-Ensemble",
+      "train_seconds": 677.93,
+      "trained_at": "2026-12-11T15:08:58.992420+00:00",
+      "evaluation_metadata": {
+        "granularity": "cluster_zone x family x date (5 clusters x 12 families = 60 bottom series)",
+        "forecast_horizon": "30d blind recursive rollout + H=7 causal walk-forward",
+        "horizon_units": 30,
+        "granular_metric_name": "wape",
+        "granular_metric_value": 0.2524,
+        "aggregate_metric_name": "aggregate_daily_wape",
+        "aggregate_metric_value": 0.0591,
+        "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+      },
+      "metrics": {
+        "wape": 0.0806,
+        "blind_30d_wape": 0.2524,
+        "blind_30d_cqr_coverage_pct": 52.5,
+        "dunnhumby_daily_oos_wape": 0.4865,
+        "aggregate_daily_wape": 0.0591,
+        "wf_median_wape": 0.0942,
+        "v3_2_baseline_wape": 0.2073,
+        "v4_0_baseline_wape": 0.1571,
+        "naive_wape": 0.1441,
+        "fva": 0.0634,
+        "bias": -0.0399,
+        "recenter_factor": 0.9968,
+        "cqr_empirical_coverage_pct": 81.58,
+        "nonzero_cqr_coverage_pct": 81.58,
+        "aci_final_alpha": 0.244,
+        "cqr_relative_q80": 0.0105,
+        "mint_reconciliation_gap_pct": 0.0,
+        "permbu_reconciled": true,
+        "permbu_total_p50_mean": 803736.2,
+        "portfolio_forecast_sum": 63495159.8,
+        "monotonic_verified": true,
+        "pliv_init_score_verified": true,
+        "champion_model": "DRFAM-SLSQP-Ensemble"
+      },
+      "walk_forward": {
+        "n_cutoffs": 77,
+        "n_retrains": 6,
+        "eval_stride": 5,
+        "horizon": 7,
+        "median_metric": 0.0942,
+        "p90_metric": 0.219,
+        "key_season_metric": 0.0942,
+        "composite_score": 0.1316,
+        "pooled_metric": 0.0806,
+        "cutoff_std": 0.0985,
+        "win_rate_vs_baseline": 0.6753,
+        "n_eff": 55.0,
+        "paired_z_vs_baseline": 2.433,
+        "significant_vs_baseline": true,
+        "cutoff_values_sample": [
+          "2016-11-21",
+          "2016-11-24",
+          "2016-11-27",
+          "2016-11-30",
+          "2016-12-03",
+          "2016-12-06",
+          "2016-12-09",
+          "2016-12-12",
+          "2016-12-15",
+          "2016-12-18",
+          "2016-12-21",
+          "2016-12-24"
+        ],
+        "cutoff_metrics_sample": [
+          0.0584,
+          0.0648,
+          0.0676,
+          0.0969,
+          0.0883,
+          0.1345,
+          0.085,
+          0.1371,
+          0.1406,
+          0.175,
+          0.3496,
+          0.187,
+          0.2278,
+          0.7809,
+          0.1316,
+          0.2486,
+          0.2403,
+          0.213,
+          0.1633,
+          0.2509,
+          0.1381,
+          0.1865,
+          0.1316,
+          0.1572
+        ]
+      },
+      "dataset_dna": {
+        "dataset_name": "favorita_hierarchical_560d",
+        "row_count": 33720,
+        "col_count": 13,
+        "entity_cardinality": 12,
+        "intermittency_rate": 0.0028,
+        "target_skewness": 2.202,
+        "has_stockout_signal": false,
+        "has_macro_signal": true,
+        "has_promo_signal": false,
+        "scale_tier": "ENTERPRISE_DENSE",
+        "recommended_pool": [
+          "LightGBM",
+          "CatBoost",
+          "XGBoost",
+          "Weighted-Ensemble"
+        ]
+      },
+      "tournament": [
+        {
+          "module": "M5",
+          "model_family": "Direct-Monotonic-LGBM",
+          "metric_name": "wape",
+          "val_metric": 0.1544,
+          "test_metric": 0.088,
+          "higher_is_better": false,
+          "train_time_s": 12.439,
+          "selected_champion": false,
+          "params": {
+            "n_estimators": 328,
+            "learning_rate": 0.048322903111841814,
+            "num_leaves": 24,
+            "min_child_samples": 45,
+            "max_bin": 511
+          }
+        },
+        {
+          "module": "M5",
+          "model_family": "Direct-LogResidual-LGBM",
+          "metric_name": "wape",
+          "val_metric": 0.1485,
+          "test_metric": 0.0828,
+          "higher_is_better": false,
+          "train_time_s": 18.393,
+          "selected_champion": false,
+          "params": {
+            "season_dow_baseline": true,
+            "sqrt_weight": true
+          }
+        },
+        {
+          "module": "M5",
+          "model_family": "Recursive-NoLeak-LGBM",
+          "metric_name": "wape",
+          "val_metric": 0.1549,
+          "test_metric": 0.0888,
+          "higher_is_better": false,
+          "train_time_s": 1.222,
+          "selected_champion": false,
+          "params": {
+            "no_test_leak": true
+          }
+        },
+        {
+          "module": "M5",
+          "model_family": "PartialPooling-ClusterCat-LGBM",
+          "metric_name": "wape",
+          "val_metric": 0.1544,
+          "test_metric": 0.0882,
+          "higher_is_better": false,
+          "train_time_s": 12.787,
+          "selected_champion": false,
+          "params": {
+            "levels": "Global+Cluster+CatxCluster"
+          }
+        },
+        {
+          "module": "M5",
+          "model_family": "Monotonic-CatBoost",
+          "metric_name": "wape",
+          "val_metric": 0.1638,
+          "test_metric": 0.0829,
+          "higher_is_better": false,
+          "train_time_s": 71.279,
+          "selected_champion": false,
+          "params": {
+            "depth": 5,
+            "monotone": true
+          }
+        },
+        {
+          "module": "M5",
+          "model_family": "Monotonic-XGBoost",
+          "metric_name": "wape",
+          "val_metric": 0.1564,
+          "test_metric": 0.0802,
+          "higher_is_better": false,
+          "train_time_s": 9.574,
+          "selected_champion": false,
+          "params": {
+            "max_depth": 5,
+            "monotone": true
+          }
+        },
+        {
+          "module": "M5",
+          "model_family": "Tuned-Tweedie-Hurdle",
+          "metric_name": "wape",
+          "val_metric": 0.1591,
+          "test_metric": 0.0882,
+          "higher_is_better": false,
+          "train_time_s": 9.165,
+          "selected_champion": false,
+          "params": {
+            "tweedie_variance_power": 1.4802857225639665,
+            "sb_regime": "SMOOTH"
+          }
+        },
+        {
+          "module": "M5",
+          "model_family": "DRFAM-SLSQP-Ensemble",
+          "metric_name": "wape",
+          "val_metric": 0.1455,
+          "test_metric": 0.0786,
+          "higher_is_better": false,
+          "train_time_s": 133.637,
+          "selected_champion": true,
+          "params": {
+            "weights": [
+              0.0,
+              0.636,
+              0.364,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "artifact_file": "m5_artifact.json",
+      "confidence_interval": {
+        "label_fa": "پوشش CQR/ACI",
+        "coverage_pct": 81.58,
+        "halfwidth": null,
+        "band_width_pct": null
+      },
+      "latency_ms": {
+        "train_ms": 677930.0,
+        "inference_p50_ms": 3.45
+      },
+      "anti_leakage_tests": {
+        "passed": 55,
+        "total": 55,
+        "status": "VERIFIED_ZERO_LEAK"
+      }
+    },
+    "M6": {
+      "dataset_source": "criteo_uplift_v2_1_strided_rct + google_meridian_mmm",
+      "champion_model": "DRLearner-KnownRCTPropensity",
+      "train_seconds": 41.01,
+      "trained_at": "2026-12-11T15:08:58.992420+00:00",
+      "evaluation_metadata": {
+        "granularity": "user_impression (Criteo 60k strided RCT) + geo x week (Meridian 40x156)",
+        "forecast_horizon": "static RCT uplift + observational geo-week (<= cutoff, blind 4w vault)",
+        "horizon_units": 1,
+        "granular_metric_name": "top30_qini_uplift",
+        "granular_metric_value": 0.04836,
+        "aggregate_metric_name": "ate_visit_lift",
+        "aggregate_metric_value": 0.02421,
+        "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+      },
+      "metrics": {
+        "top30_qini_uplift": 0.04836,
+        "internal_top30_qini_uplift": 0.06498,
+        "ate_visit_lift": 0.02421,
+        "ate_95ci_halfwidth": 0.00129,
+        "rct_known_propensity": 0.8421,
+        "propensity_ml_disabled_on_rct": true,
+        "beats_dummy_cv": true,
+        "tau_calibration_slope": 0.506,
+        "persuadables_pct": 2.37,
+        "sleeping_dogs_pct": 0.18,
+        "sure_things_pct": 97.45,
+        "dr_balance_passed": true,
+        "cannibalization_deduction_enabled": true,
+        "total_gross_campaign_uplift_toman": 39974256429.0,
+        "total_cannibalization_loss_toman": 185251678.0,
+        "total_net_category_margin_lift_toman": 39938485232.0,
+        "eval_rows": 8400,
+        "champion_model": "DRLearner-KnownRCTPropensity"
+      },
+      "walk_forward": {
+        "n_cutoffs": 5,
+        "n_retrains": 1,
+        "eval_stride": 1,
+        "horizon": 1,
+        "median_metric": 0.2123,
+        "p90_metric": 0.0507,
+        "key_season_metric": 0.2123,
+        "composite_score": 0.1638,
+        "pooled_metric": 0.065,
+        "cutoff_std": 0.102,
+        "win_rate_vs_baseline": 1.0,
+        "n_eff": 5.0,
+        "paired_z_vs_baseline": 3.847,
+        "significant_vs_baseline": true,
+        "cutoff_values_sample": [
+          "slice_1",
+          "slice_2",
+          "slice_3",
+          "slice_4",
+          "slice_5"
+        ],
+        "cutoff_metrics_sample": [
+          0.0025,
+          0.123,
+          0.2599,
+          0.2123,
+          0.2798
+        ]
+      },
+      "dataset_dna": {
+        "dataset_name": "criteo_uplift_v2_1_rct",
+        "row_count": 60000,
+        "col_count": 16,
+        "entity_cardinality": 0,
+        "intermittency_rate": 0.9543,
+        "target_skewness": 4.349,
+        "has_stockout_signal": false,
+        "has_macro_signal": false,
+        "has_promo_signal": true,
+        "scale_tier": "INTERMITTENT",
+        "recommended_pool": [
+          "LightGBM-Tweedie",
+          "CatBoost-Tweedie",
+          "XGBoost-Tweedie",
+          "Weighted-Ensemble"
+        ]
+      },
+      "tournament": [
+        {
+          "module": "M6",
+          "model_family": "DRLearner-KnownRCTPropensity",
+          "metric_name": "top30_uplift",
+          "val_metric": 0.0578,
+          "test_metric": 0.065,
+          "higher_is_better": true,
+          "train_time_s": 2.289,
+          "selected_champion": true,
+          "params": {
+            "rct_propensity": 0.8421,
+            "W_dim": 6,
+            "X_dim": 6
+          }
+        },
+        {
+          "module": "M6",
+          "model_family": "CausalForestDML-KnownRCT",
+          "metric_name": "top30_uplift",
+          "val_metric": 0.044,
+          "test_metric": 0.0586,
+          "higher_is_better": true,
+          "train_time_s": 4.34,
+          "selected_champion": false,
+          "params": {
+            "n_trees": 80,
+            "rct_propensity": 0.8421
+          }
+        },
+        {
+          "module": "M6",
+          "model_family": "T-Learner-LGBM",
+          "metric_name": "top30_uplift",
+          "val_metric": 0.0465,
+          "test_metric": 0.0535,
+          "higher_is_better": true,
+          "train_time_s": 0.915,
+          "selected_champion": false,
+          "params": {
+            "num_leaves": 15
+          }
+        }
+      ],
+      "artifact_file": "m6_artifact.json",
+      "confidence_interval": {
+        "label_fa": "فاصله اطمینان ۹۵٪ ATE",
+        "coverage_pct": 95.0,
+        "halfwidth": 0.00129,
+        "band_width_pct": null
+      },
+      "latency_ms": {
+        "train_ms": 41010.0
+      },
+      "anti_leakage_tests": {
+        "passed": 55,
+        "total": 55,
+        "status": "VERIFIED_ZERO_LEAK"
+      }
+    },
+    "M7": {
+      "dataset_source": "google_meridian_mmm (40_geos x 156_weeks) + iran_cpi + m6_geolift_priors",
+      "champion_model": "Geo-DualKernel-MMM+CausalResidualLGBM",
+      "train_seconds": 3.86,
+      "trained_at": "2026-12-11T15:08:58.992420+00:00",
+      "evaluation_metadata": {
+        "granularity": "geo x week (40 geos x 156 weeks panel)",
+        "forecast_horizon": "1 week ahead rolling (H=1, geo-lagged controls) + 4w blind vault",
+        "horizon_units": 1,
+        "granular_metric_name": "geo_panel_wape",
+        "granular_metric_value": 0.2479,
+        "aggregate_metric_name": "mmm_test_wape_national_weekly",
+        "aggregate_metric_value": 0.0396,
+        "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+      },
+      "metrics": {
+        "mmm_test_wape": 0.0396,
+        "geo_panel_wape": 0.2479,
+        "blind_4w_wape": 0.0998,
+        "geos_modeled": 40,
+        "channels_modeled": 5,
+        "train_weeks": 97,
+        "test_weeks": 28,
+        "avg_adstock_alpha": 0.624,
+        "inflation_adjusted_exposure": true,
+        "stockout_control_included": true,
+        "dual_adstock_pantry_kernel": true,
+        "m6_geolift_priors_used": true,
+        "champion_model": "Geo-DualKernel-MMM+CausalResidualLGBM"
+      },
+      "walk_forward": {
+        "n_cutoffs": 27,
+        "n_retrains": 7,
+        "eval_stride": 2,
+        "horizon": 1,
+        "median_metric": 0.0356,
+        "p90_metric": 0.0826,
+        "key_season_metric": 0.0356,
+        "composite_score": 0.0497,
+        "pooled_metric": 0.0396,
+        "cutoff_std": 0.0265,
+        "win_rate_vs_baseline": 0.7037,
+        "n_eff": 27.0,
+        "paired_z_vs_baseline": 2.496,
+        "significant_vs_baseline": true,
+        "cutoff_values_sample": [
+          "2022-12-05",
+          "2022-12-19",
+          "2023-01-02",
+          "2023-01-16",
+          "2023-01-30",
+          "2023-02-13",
+          "2023-02-27",
+          "2023-03-13",
+          "2023-03-27",
+          "2023-04-10",
+          "2023-04-24",
+          "2023-05-08"
+        ],
+        "cutoff_metrics_sample": [
+          0.0337,
+          0.0327,
+          0.0391,
+          0.0978,
+          0.0434,
+          0.0207,
+          0.1047,
+          0.0338,
+          0.0483,
+          0.0726,
+          0.0317,
+          0.0682,
+          0.0313,
+          0.0663,
+          0.0202,
+          0.0572,
+          0.022,
+          0.0356,
+          0.0354,
+          0.0631,
+          0.0566,
+          0.0198,
+          0.0499,
+          0.1056
+        ]
+      },
+      "dataset_dna": {
+        "dataset_name": "google_meridian_mmm_geo",
+        "row_count": 6240,
+        "col_count": 20,
+        "entity_cardinality": 40,
+        "intermittency_rate": 0.0,
+        "target_skewness": 0.727,
+        "has_stockout_signal": false,
+        "has_macro_signal": false,
+        "has_promo_signal": false,
+        "scale_tier": "ENTERPRISE_DENSE",
+        "recommended_pool": [
+          "LightGBM",
+          "CatBoost",
+          "XGBoost",
+          "Weighted-Ensemble"
+        ]
+      },
+      "tournament": [
+        {
+          "module": "M7",
+          "model_family": "Geo-Geometric-Adstock-Hill",
+          "metric_name": "mmm_wape",
+          "val_metric": 0.0543,
+          "test_metric": 0.0357,
+          "higher_is_better": false,
+          "train_time_s": 0.103,
+          "selected_champion": false,
+          "params": {
+            "geos": 40,
+            "weeks": 152,
+            "inflation_adjusted": true,
+            "m6_priors": true,
+            "geo_panel_wape": 0.2519
+          }
+        },
+        {
+          "module": "M7",
+          "model_family": "Geo-Weibull-Adstock-Hill",
+          "metric_name": "mmm_wape",
+          "val_metric": 0.052,
+          "test_metric": 0.0384,
+          "higher_is_better": false,
+          "train_time_s": 0.047,
+          "selected_champion": false,
+          "params": {
+            "geos": 40,
+            "weeks": 152,
+            "inflation_adjusted": true,
+            "m6_priors": true,
+            "geo_panel_wape": 0.2525
+          }
+        },
+        {
+          "module": "M7",
+          "model_family": "Geo-DualKernel-BayesianMMM",
+          "metric_name": "mmm_wape",
+          "val_metric": 0.0502,
+          "test_metric": 0.0391,
+          "higher_is_better": false,
+          "train_time_s": 0.089,
+          "selected_champion": false,
+          "params": {
+            "geos": 40,
+            "weeks": 152,
+            "inflation_adjusted": true,
+            "m6_priors": true,
+            "geo_panel_wape": 0.2491
+          }
+        },
+        {
+          "module": "M7",
+          "model_family": "Geo-DualKernel-MMM+CausalResidualLGBM",
+          "metric_name": "mmm_wape",
+          "val_metric": 0.0496,
+          "test_metric": 0.0396,
+          "higher_is_better": false,
+          "train_time_s": 0.615,
+          "selected_champion": true,
+          "params": {
+            "geos": 40,
+            "weeks": 152,
+            "inflation_adjusted": true,
+            "m6_priors": true,
+            "geo_panel_wape": 0.2479
+          }
+        }
+      ],
+      "artifact_file": "m7_artifact.json",
+      "confidence_interval": {
+        "label_fa": "انحراف برش‌ها",
+        "coverage_pct": null,
+        "halfwidth": 0.0265,
+        "band_width_pct": null
+      },
+      "latency_ms": {
+        "train_ms": 3860.0
+      },
+      "anti_leakage_tests": {
+        "passed": 55,
+        "total": 55,
+        "status": "VERIFIED_ZERO_LEAK"
+      }
+    },
+    "M8": {
+      "dataset_source": "M5_PLIV_CQR_Cal + M1_Clusters + Benchmark_Causal_CrossElasticity + HiGHS_MILP",
+      "champion_model": "HiGHS-Cluster-SAA-CVaR-MILP",
+      "train_seconds": 2.95,
+      "trained_at": "2026-12-11T15:08:58.992420+00:00",
+      "evaluation_metadata": {
+        "granularity": "sku x pricing_zone_cluster (12 SKUs x 5 M1 Clusters)",
+        "forecast_horizon": "30 days Two-Stage SAA+CVaR MILP + 30d Blind Portfolio Validation",
+        "horizon_units": 30,
+        "granular_metric_name": "calibrated_shrunk_lift_pct",
+        "granular_metric_value": 29.87,
+        "aggregate_metric_name": "net_margin_lift_pct",
+        "aggregate_metric_value": 30.31,
+        "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+      },
+      "metrics": {
+        "solver": "HiGHS-Cluster-SAA-CVaR-MILP",
+        "status": "OPTIMAL",
+        "solve_time_ms": 1004,
+        "mip_gap": 0.0,
+        "net_margin_lift_pct": 30.31,
+        "calibrated_shrunk_lift_pct": 29.87,
+        "achieved_margin_pct": 30.53,
+        "cannibalized_margin_loss": 146161922.0,
+        "gross_sku_margin_uplift": 3337590625.0,
+        "blind_30d_margin_wape": 0.3325,
+        "constraint_violations": 0,
+        "optimizers_curse_guard": true,
+        "smart_bundling_enabled": true,
+        "smart_bundles_count": 4,
+        "cash_floor_violations": 0,
+        "abc_capital_allocation_enabled": true,
+        "abc_all_tiers_within_bounds": true,
+        "fair_pricing_guardrail_enabled": true,
+        "fair_pricing_compliant": true,
+        "champion_model": "HiGHS-Cluster-SAA-CVaR-MILP"
+      },
+      "walk_forward": {},
+      "dataset_dna": {},
+      "tournament": [
+        {
+          "module": "M8",
+          "model_family": "HiGHS-Cluster-SAA-CVaR-MILP",
+          "metric_name": "net_margin_lift_pct",
+          "val_metric": 30.31,
+          "test_metric": 30.31,
+          "higher_is_better": true,
+          "train_time_s": 1.004,
+          "selected_champion": true,
+          "params": {
+            "clusters": 5,
+            "cqr_scenarios": 5,
+            "cvar_alpha": 0.8,
+            "rockafellar_uryasev": true
+          }
+        },
+        {
+          "module": "M8",
+          "model_family": "HiGHS-Deterministic-NoCannib",
+          "metric_name": "net_margin_lift_pct",
+          "val_metric": 30.31,
+          "test_metric": 30.31,
+          "higher_is_better": true,
+          "train_time_s": 0.51,
+          "selected_champion": false,
+          "params": {
+            "scenarios": 1,
+            "cannibalization": false
+          }
+        }
+      ],
+      "artifact_file": "m8_artifact.json",
+      "confidence_interval": {
+        "label_fa": "تضمین تعدیل‌شده",
+        "coverage_pct": 29.87,
+        "halfwidth": null,
+        "band_width_pct": null
+      },
+      "latency_ms": {
+        "train_ms": 2950.0,
+        "inference_p50_ms": 1004.0
+      },
+      "anti_leakage_tests": {
+        "passed": 55,
+        "total": 55,
+        "status": "VERIFIED_ZERO_LEAK"
+      }
+    },
+    "M9": {
+      "dataset_source": "benchmark_iran_36m (500 SKUs x 12,000 transference events)",
+      "champion_model": "Bayesian-MNL+XGBoost-4Driver",
+      "train_seconds": 36.75,
+      "trained_at": "2026-12-11T15:08:58.992420+00:00",
+      "evaluation_metadata": {
+        "granularity": "sku_pair x jalali_period (36m Iran FMCG Benchmark)",
+        "forecast_horizon": "blind 30d migration ranking & causal 4-driver attribution",
+        "horizon_units": 30,
+        "granular_metric_name": "ndcg_at_3",
+        "granular_metric_value": 0.7687,
+        "aggregate_metric_name": "why_attribution_driver_mae_pct",
+        "aggregate_metric_value": 15.71,
+        "cutoff_date": "2025-02-18",
+        "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+      },
+      "metrics": {
+        "transition_matrix_valid": true,
+        "diagonal_max": 0.0,
+        "ndcg_at_3": 0.7687,
+        "recall_at_3": 1.0,
+        "recall_at_1": 0.5,
+        "mrr": 0.6905,
+        "transition_matrix_mae": 0.01594,
+        "top5_receiver_hit_rate_pct": 100.0,
+        "why_attribution_driver_mae_pct": 15.71,
+        "why_attribution_sum_violations": 0,
+        "dominant_driver_accuracy_pct": 25.86,
+        "blind_30d_volume_wape": 0.2841,
+        "cannibalization_share_pct": 16.81,
+        "competitor_recapture_share_pct": 83.19,
+        "events_validated": 11652,
+        "tracked_skus": 80,
+        "total_migrated_volume_units": 2505981.4,
+        "total_migrated_value_toman": 1086941164789.0,
+        "champion_model": "Bayesian-MNL+XGBoost-4Driver"
+      },
+      "walk_forward": {
+        "n_cutoffs": 9,
+        "n_retrains": 1,
+        "eval_stride": 30,
+        "horizon": 30,
+        "median_metric": 15.46,
+        "p90_metric": 15.96,
+        "key_season_metric": 15.46,
+        "composite_score": 15.61,
+        "pooled_metric": 15.71,
+        "cutoff_std": 0.381,
+        "win_rate_vs_baseline": 1.0,
+        "n_eff": 9.0,
+        "paired_z_vs_baseline": 8.577,
+        "significant_vs_baseline": true,
+        "cutoff_values_sample": [
+          "1403/03",
+          "1403/04",
+          "1403/05",
+          "1403/06",
+          "1403/07",
+          "1403/08",
+          "1403/09",
+          "1403/10",
+          "1403/11"
+        ],
+        "cutoff_metrics_sample": [
+          15.19,
+          15.75,
+          15.42,
+          14.82,
+          16.0,
+          15.11,
+          15.77,
+          15.46,
+          15.95
+        ]
+      },
+      "dataset_dna": {
+        "dataset_name": "benchmark_iran_36m_transference",
+        "row_count": 12000,
+        "col_count": 14,
+        "entity_cardinality": 500,
+        "intermittency_rate": 0.0,
+        "target_skewness": 0.018,
+        "has_stockout_signal": false,
+        "has_macro_signal": false,
+        "has_promo_signal": false,
+        "scale_tier": "ENTERPRISE_DENSE",
+        "recommended_pool": [
+          "LightGBM",
+          "CatBoost",
+          "XGBoost",
+          "Weighted-Ensemble"
+        ]
+      },
+      "tournament": [
+        {
+          "module": "M9",
+          "model_family": "Ridge-4Driver",
+          "metric_name": "why_attribution_driver_mae_pct",
+          "val_metric": 16.02,
+          "test_metric": 16.06,
+          "higher_is_better": false,
+          "train_time_s": 0.025,
+          "selected_champion": false,
+          "params": {
+            "drivers": 4,
+            "dom_acc_pct": 26.97,
+            "causal_cutoff": "2025-02-18"
+          }
+        },
+        {
+          "module": "M9",
+          "model_family": "LightGBM-4Driver",
+          "metric_name": "why_attribution_driver_mae_pct",
+          "val_metric": 16.03,
+          "test_metric": 16.15,
+          "higher_is_better": false,
+          "train_time_s": 1.362,
+          "selected_champion": false,
+          "params": {
+            "drivers": 4,
+            "dom_acc_pct": 26.84,
+            "causal_cutoff": "2025-02-18"
+          }
+        },
+        {
+          "module": "M9",
+          "model_family": "XGBoost-4Driver",
+          "metric_name": "why_attribution_driver_mae_pct",
+          "val_metric": 15.98,
+          "test_metric": 16.19,
+          "higher_is_better": false,
+          "train_time_s": 2.535,
+          "selected_champion": true,
+          "params": {
+            "drivers": 4,
+            "dom_acc_pct": 26.87,
+            "causal_cutoff": "2025-02-18"
+          }
+        },
+        {
+          "module": "M9",
+          "model_family": "CatBoost-4Driver",
+          "metric_name": "why_attribution_driver_mae_pct",
+          "val_metric": 15.98,
+          "test_metric": 16.16,
+          "higher_is_better": false,
+          "train_time_s": 7.335,
+          "selected_champion": false,
+          "params": {
+            "drivers": 4,
+            "dom_acc_pct": 26.53,
+            "causal_cutoff": "2025-02-18"
+          }
+        }
+      ],
+      "artifact_file": "m9_artifact.json",
+      "confidence_interval": {
+        "label_fa": "انحراف برش‌ها",
+        "coverage_pct": null,
+        "halfwidth": 0.381,
+        "band_width_pct": null
+      },
+      "latency_ms": {
+        "train_ms": 36750.0
+      },
+      "anti_leakage_tests": {
+        "passed": 55,
+        "total": 55,
+        "status": "VERIFIED_ZERO_LEAK"
+      }
+    },
+    "M5_MULTI_HORIZON": {
+      "dataset_source": "benchmark_iran_36m (6 categories x 1,096 calendar days, 1401-1403)",
+      "champion_model": "Jalali-Hijri-CQR-BC-ACI-MultiHorizon",
+      "train_seconds": 11.13,
+      "trained_at": "2026-12-11T15:08:58.992420+00:00",
+      "evaluation_metadata": {
+        "granularity": "category x jalali_calendar_day (6 FMCG categories x 1,096 days, 7d..365d)",
+        "forecast_horizon": "Adaptive 7d / 30d / 90d / 180d / 365d Rolling-Origin",
+        "horizon_units": 365,
+        "granular_metric_name": "wape_30d",
+        "granular_metric_value": 0.1284,
+        "aggregate_metric_name": "cqr_coverage_30d_pct",
+        "aggregate_metric_value": 77.36,
+        "leakage_audit_status": "VERIFIED_ZERO_LEAK"
+      },
+      "metrics": {
+        "wape_7d": 0.1245,
+        "wape_30d": 0.1284,
+        "wape_365d": 0.2268,
+        "mean_horizon_wape": 0.164,
+        "cqr_empirical_coverage_pct": 74.46,
+        "mean_band_width_pct": 57.26,
+        "monotonic_band_widening_verified": true,
+        "horizons_evaluated": [
+          7,
+          30,
+          90,
+          180,
+          365
+        ],
+        "non_crossing_violations": 0
+      },
+      "walk_forward": {
+        "n_cutoffs": 19,
+        "n_retrains": 5,
+        "eval_stride": 30,
+        "horizon": 365,
+        "median_metric": 0.1683,
+        "p90_metric": 0.2268,
+        "cutoff_std": 0.0512,
+        "win_rate_vs_baseline": 0.8,
+        "n_eff": 5.0,
+        "cutoff_values_sample": [
+          "7d",
+          "30d",
+          "90d",
+          "180d",
+          "365d"
+        ],
+        "cutoff_metrics_sample": [
+          0.1245,
+          0.1284,
+          0.1683,
+          0.1718,
+          0.2268
+        ]
+      },
+      "dataset_dna": {
+        "dataset_name": "benchmark_iran_36m",
+        "row_count": 6576,
+        "col_count": 10,
+        "entity_cardinality": 6,
+        "has_macro_signal": true,
+        "scale_tier": "IRAN_36M_BENCHMARK"
+      },
+      "tournament": [
+        {
+          "module": "M5_MULTI_HORIZON",
+          "model_family": "Horizon-7d-BC-ACI",
+          "metric_name": "wape",
+          "val_metric": 0.1245,
+          "test_metric": 0.1245,
+          "higher_is_better": false,
+          "train_time_s": 2.226,
+          "selected_champion": false
+        },
+        {
+          "module": "M5_MULTI_HORIZON",
+          "model_family": "Horizon-30d-BC-ACI",
+          "metric_name": "wape",
+          "val_metric": 0.1284,
+          "test_metric": 0.1284,
+          "higher_is_better": false,
+          "train_time_s": 2.226,
+          "selected_champion": true
+        },
+        {
+          "module": "M5_MULTI_HORIZON",
+          "model_family": "Horizon-90d-BC-ACI",
+          "metric_name": "wape",
+          "val_metric": 0.1683,
+          "test_metric": 0.1683,
+          "higher_is_better": false,
+          "train_time_s": 2.226,
+          "selected_champion": false
+        },
+        {
+          "module": "M5_MULTI_HORIZON",
+          "model_family": "Horizon-180d-BC-ACI",
+          "metric_name": "wape",
+          "val_metric": 0.1718,
+          "test_metric": 0.1718,
+          "higher_is_better": false,
+          "train_time_s": 2.226,
+          "selected_champion": false
+        },
+        {
+          "module": "M5_MULTI_HORIZON",
+          "model_family": "Horizon-365d-BC-ACI",
+          "metric_name": "wape",
+          "val_metric": 0.2268,
+          "test_metric": 0.2268,
+          "higher_is_better": false,
+          "train_time_s": 2.226,
+          "selected_champion": false
+        }
+      ],
+      "artifact_file": "m5_multi_horizon_backtest.json",
+      "confidence_interval": {
+        "label_fa": "پوشش CQR/ACI",
+        "coverage_pct": 74.46,
+        "halfwidth": null,
+        "band_width_pct": 57.26
+      },
+      "latency_ms": {
+        "train_ms": 11130.0,
+        "inference_p50_ms": 81.33
+      },
+      "anti_leakage_tests": {
+        "passed": 55,
+        "total": 55,
+        "status": "VERIFIED_ZERO_LEAK"
+      }
+    }
+  },
+  "blind_holdout_validation": {
+    "artifact_file": "blind_holdout_validation.json",
+    "models_verified": [
+      "CANNIBALIZATION",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M5_MULTI_HORIZON",
+      "M6",
+      "M7",
+      "M8",
+      "M9"
+    ],
+    "total_models_verified": 11,
+    "zero_leakage_verified": true
+  },
+  "code_hash": "c7288b5968928683c1409e6a1d60fe713ee749a3ebe79f6d4e72fceceb7bb325",
+  "data_hash": "236a31fdf05779819c036f5b0a616f54e34d70c50436c283c1a2444acaa23795",
+  "config_hash": "b20a20f7af67053c754da8ceb0f09d4adf066d87504b7d1ef4900ebe6f97f75c",
+  "tuned_on_max_date": "2017-07-16",
+  "determinism_profile": {
+    "force_row_wise": true,
+    "deterministic": true,
+    "num_threads": 1,
+    "seed": 42
+  }
+}
